@@ -1,0 +1,385 @@
+---
+title: "関水渚（せきみず なぎさ）"
+date: "2026-07-25"
+description: "石原さとみに憧れて芸能界を志し、2015年のホリプロタレントスカウトキャラバンでファイナリストに。演技経験ゼロのまま1000人超のオーディションを勝ち抜いた『町田くんの世界』で、新人賞を4つ手にした。陸上部と野球部マネージャーだった学生時代から、日曜劇場『ザ・ロイヤルファミリー』まで——関水渚の歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+
+export const archiveCategories = [
+  { key: "film", label: "映画・受賞" },
+  { key: "drama", label: "ドラマ" },
+  { key: "media", label: "グラビア・写真集・CM" },
+];
+
+export const archiveItems = [
+  { year: "2015", cat: "media", catLabel: "デビュー前", title: "「第40回ホリプロタレントスカウトキャラバン」ファイナリスト", detail: "石原さとみに憧れて応募し、ファイナリストに選ばれてホリプロに所属。両親は当初、芸能界入りに反対していたが、本人の熱意で認めてもらった。" },
+  { year: "2017.04", cat: "media", catLabel: "CM", title: "日本コカ・コーラ「アクエリアス」CMでデビュー", detail: "同じ年に大学へ進学している。" },
+  { year: "2017.09–11", cat: "media", catLabel: "グラビア", title: "『週刊少年サンデー』『週刊ヤングマガジン』に初登場で表紙", detail: "9月に『週刊少年サンデー』、11月に『週刊ヤングマガジン』で、いずれも初登場で表紙を飾った。" },
+  { year: "2019.06", cat: "film", catLabel: "映画", title: "映画『町田くんの世界』猪原奈々役でヒロイン", detail: "1000人を超えるオーディションから選ばれ、細田佳央太とW主演。演技経験がないまま臨んだ初めての演技作品だった。" },
+  { year: "2019.10", cat: "drama", catLabel: "ドラマ", title: "TBS『4分間のマリーゴールド』阿部志乃役", detail: "初めてのドラマ出演。" },
+  { year: "2019–2020", cat: "film", catLabel: "受賞", title: "『町田くんの世界』で新人賞4冠", detail: "第43回山路ふみ子映画賞 新人女優賞、第74回毎日映画コンクール スポニチグランプリ新人賞、第62回ブルーリボン賞 新人賞、第93回キネマ旬報ベスト・テン 新人女優賞を受賞。" },
+  { year: "2020.01", cat: "film", catLabel: "映画", title: "映画『カイジ ファイナルゲーム』桐野加奈子役", detail: "ヒロインを務めた。同時期に日本テレビ『知らなくていいコト』（小泉愛花役）にも出演。" },
+  { year: "2020.03", cat: "media", catLabel: "写真集", title: "1st写真集『関水渚 First Step』（KADOKAWA）", detail: "女優として注目を集めたタイミングで刊行された最初の写真集。" },
+  { year: "2020.07", cat: "film", catLabel: "映画", title: "映画『コンフィデンスマンJP プリンセス編』コックリ役", detail: "同年9月にはTBS『キワどい2人-K2-池袋署刑事課 神崎・黒木』でヒロインの氏原彩乃役を演じた。" },
+  { year: "2021.07", cat: "drama", catLabel: "ドラマ", title: "テレビ東京『八月は夜のバッティングセンターで。』夏葉舞役", detail: "連続ドラマ初主演（仲村トオルとW主演）。高校時代の野球部マネージャー経験が役に重なった。" },
+  { year: "2022.03", cat: "film", catLabel: "映画", title: "映画『ウェディング・ハイ』新田遥役", detail: "同年10月には映画『いつか、いつも……いつまでも。』でヒロインの亜子役を演じた。" },
+  { year: "2023.01", cat: "drama", catLabel: "ドラマ", title: "NHK大河ドラマ『どうする家康』お田鶴役", detail: "大河ドラマ初出演（第1〜11回）。同時期にテレビ朝日『ハマる男に蹴りたい女』でもヒロインを務めた。" },
+  { year: "2023.02", cat: "media", catLabel: "写真集", title: "2nd写真集『なぎさ日和』（集英社）", detail: "1st写真集から約3年ぶりの写真集。" },
+  { year: "2023.03", cat: "drama", catLabel: "ドラマ", title: "フジテレビ『#who am I』青井茜役で初の単独主演", detail: "4月からはテレビ東京『シガテラ』でヒロインの南雲ゆみ役を演じた。" },
+  { year: "2024", cat: "drama", catLabel: "ドラマ", title: "『彼女と彼氏の明るい未来』『婚活1000本ノック』『伝説の頭 翔』ほか", detail: "W主演の『彼女と彼氏の明るい未来』、トリプル主演の『ブラックガールズトーク』など、1年で多くの連続ドラマに出演した。" },
+  { year: "2025.01", cat: "drama", catLabel: "ドラマ", title: "テレビ東京『家政婦クロミは腐った家族を許さない』黒見白華役で主演", detail: "3月にはNHK BS8K『永遠についての証明』でヒロインの斎藤佐那役を演じた。" },
+  { year: "2025.10", cat: "drama", catLabel: "ドラマ", title: "TBS日曜劇場『ザ・ロイヤルファミリー』山王百合子役", detail: "妻夫木聡主演の日曜劇場に出演した。" },
+  { year: "2026.07", cat: "drama", catLabel: "ドラマ", title: "カンテレ・フジテレビ系『今夜もシリアルキラーと待ち合わせ』黒井ヒナタ役", detail: "横山裕が主演を務める作品でヒロインを担当。12月27日には日本テレビ『特命リサーチ20XX』への出演が控える。" },
+];
+
+export const qaCategories = [
+  { key: "work", label: "お芝居・現場" },
+  { key: "sports", label: "スポーツ・部活" },
+  { key: "routine", label: "日常・習慣" },
+  { key: "mind", label: "価値観" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "work", q: "連続ドラマ初主演が決まったときの気持ちは？", a: "主演と聞いてとてもうれしかったです！" },
+  { num: "Q02", cat: "work", q: "主演のプレッシャーはありましたか？", a: "まず自分が楽しまないと、見ている方に楽しんでもらえないと思いました。" },
+  { num: "Q03", cat: "work", q: "W主演の仲村トオルさんはどんな方？", a: "優しくて、セリフのキャッチボールでいろんなボールを投げてくれる方です。" },
+  { num: "Q04", cat: "routine", q: "クランクイン前日の験担ぎは？", a: "200グラムのステーキを食べること。前の作品のクランクイン前に食べたら楽しく撮影できたので、願掛けのようなものです。" },
+  { num: "Q05", cat: "routine", q: "最近の悩みは？", a: "日々の筋肉痛です。ランニングで無茶をした次の日は太ももが、今は背中が痛いです。" },
+  { num: "Q06", cat: "sports", q: "ストレス発散の方法は？", a: "最近ボルダリングに挑戦して楽しかったです。落ちるのが怖いので、低いところでレベルアップしたいです。" },
+  { num: "Q07", cat: "sports", q: "中学時代の部活は？", a: "陸上部です。友達に誘われて見学に行って入部しました。種目は中距離の800mと1500mでした。" },
+  { num: "Q08", cat: "sports", q: "高校時代の部活は？", a: "野球部のマネージャーです。スコアブックの書き方を覚えるのは難しかったですが、今でもすぐに書けると思います。" },
+  { num: "Q09", cat: "sports", q: "野球の試合に出るならポジションと打順は？", a: "ショートを守って6番くらい。4番はちょっと荷が重そうです。" },
+  { num: "Q10", cat: "sports", q: "東京五輪でいちばん気になる競技は？", a: "やっぱり、いちばん気になるのは野球ですね。" },
+  { num: "Q11", cat: "routine", q: "夏休みにやりたいことは？", a: "花火を見ること、実家の敷地で家族とBBQをすること、それにプロ野球の観戦です。" },
+  { num: "Q12", cat: "work", q: "撮影で初めて行ったバッティングセンターの印象は？", a: "大人が行く場所だと思っていたら子どもがたくさん来ていて、夢のある場所だなぁと思いました。" },
+  { num: "Q13", cat: "work", q: "デビュー前はどんな日々を送っていた？", a: "ホントに平凡な人生を。（『しゃべくり007』出演時、上田晋也の問いに）" },
+  { num: "Q14", cat: "work", q: "『今夜もシリアルキラーと待ち合わせ』座長の横山裕さんは？", a: "心から信頼できる座長です。現場の空気を和ませてくれます。" },
+  { num: "Q15", cat: "work", q: "黒井ヒナタを演じて気づいたことは？", a: "自分で演じてみて、想像していたよりも「子どもっぽいんだな」と気づきました。" },
+  { num: "Q16", cat: "mind", q: "この作品を通して変わったことは？", a: "前よりも少しだけ、自分に対して厳しくなれた気がしています。" },
+  { num: "Q17", cat: "mind", q: "今いちばんのテーマは？", a: "「絶対に諦めない」こと。泥臭くても諦めずに前を向き続ける人でありたいです。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · BASEBALL", text: "プロ野球や高校野球は？", choices: [{ value: "fan", label: "球場で観たいほど好き" }, { value: "none", label: "あまり観ない" }], target: "fan", note: "高校では野球部のマネージャー。夏の楽しみにプロ野球観戦を挙げ、東京ドームで始球式も務めました。" },
+  { tag: "02 · RUNNING", text: "走るのは得意？", choices: [{ value: "runner", label: "長めの距離も走れる" }, { value: "no", label: "走るのは苦手" }], target: "runner", note: "中学時代は陸上部で、800mと1500mの中距離選手でした。" },
+  { tag: "03 · JINX", text: "大事な日の前に験担ぎはする？", choices: [{ value: "yes", label: "決まった験担ぎがある" }, { value: "no", label: "特にしない" }], target: "yes", note: "クランクインの前日には200グラムのステーキを食べて気合を入れるそうです。" },
+  { tag: "04 · SUMMER", text: "夏にしたいことは？", choices: [{ value: "outdoor", label: "花火やBBQで外を満喫" }, { value: "indoor", label: "涼しい部屋でのんびり" }], target: "outdoor", note: "夏休みにやりたいことに、花火と実家の敷地でのBBQを挙げています。" },
+  { tag: "05 · SEA", text: "海のスポーツに興味は？", choices: [{ value: "sea", label: "マリンスポーツが好き" }, { value: "land", label: "陸のほうが落ち着く" }], target: "sea", note: "趣味はウィンドサーフィン。名前の「渚」も、父がウィンドサーフィンをしていた逗子の海にちなみます。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">NAGISA SEKIMIZU — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 神奈川県出身・1998年6月5日生</span>
+  </div>
+  <h1 class="display">関水渚 <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS — ARCHIVE 2015–2026</span>
+  <p class="lede">石原さとみに憧れて芸能界を志し、2015年のホリプロタレントスカウトキャラバンでファイナリストに。演技経験ゼロのまま1000人超のオーディションを勝ち抜いた『町田くんの世界』で、新人賞を4つ手にした。陸上部と野球部マネージャーだった学生時代から、日曜劇場『ザ・ロイヤルファミリー』まで——関水渚の歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1998.06.05</div>
+      <div class="note">ふたご座・O型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T159</div>
+      <div class="note">ホリプロ公式プロフィールより</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">神奈川県 ／ ホリプロ</div>
+      <div class="note">名前の由来は逗子の海</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">NEWCOMER AWARDS</span>
+      <div class="value-ja">新人賞 4冠</div>
+      <div class="note">映画『町田くんの世界』（2019年）</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+{/* SECTION 1: PROFILE */}
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>渚のように人に恵まれるように <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="関水渚 基本プロフィール">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>記録データ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>名前・読み</th>
+            <td>関水渚（せきみず・なぎさ / Sekimizu Nagisa）※本名</td>
+          </tr>
+          <tr>
+            <th>名前の由来</th>
+            <td>父がウィンドサーフィンをしていた逗子の海。「多くの人が集まる渚のように、人に恵まれる人に」という願いから</td>
+          </tr>
+          <tr>
+            <th>生年月日</th>
+            <td>1998年6月5日（ふたご座）</td>
+          </tr>
+          <tr>
+            <th>出身地・血液型</th>
+            <td>神奈川県 ／ O型</td>
+          </tr>
+          <tr>
+            <th>身長</th>
+            <td>159cm（スリーサイズは非公表）</td>
+          </tr>
+          <tr>
+            <th>趣味</th>
+            <td>ウィンドサーフィン</td>
+          </tr>
+          <tr>
+            <th>特技</th>
+            <td>ファッション、読書、アニメ鑑賞、絵を描くこと、美術館巡り</td>
+          </tr>
+          <tr>
+            <th>部活動</th>
+            <td>中学：陸上部（800m・1500m）／ 高校：野球部マネージャー</td>
+          </tr>
+          <tr>
+            <th>所属事務所</th>
+            <td>ホリプロ</td>
+          </tr>
+          <tr>
+            <th>公式SNS</th>
+            <td>{"Instagram: @nagisa_sekimizu"}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <div class="stone-plate">
+        <svg viewBox="0 0 540 330" width="100%" role="img" aria-label="関水渚 新人賞の受賞歴とキャリアの推移の図解">
+          <line x1="56" y1="260" x2="500" y2="260" stroke="var(--outline)" stroke-width="1"/>
+          <text x="56" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">NEWCOMER AWARDS</text>
+          <text x="56" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">『町田くんの世界』で4冠</text>
+          <rect x="56" y="80" width="8" height="8" fill="var(--data-1)"/>
+          <text x="72" y="88" font-family="var(--font-body)" font-size="10" fill="var(--on-surface)">山路ふみ子映画賞</text>
+          <text x="72" y="102" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">第43回 新人女優賞</text>
+          <rect x="56" y="125" width="8" height="8" fill="var(--data-1)"/>
+          <text x="72" y="133" font-family="var(--font-body)" font-size="10" fill="var(--on-surface)">毎日映画コンクール</text>
+          <text x="72" y="147" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">第74回 スポニチグランプリ新人賞</text>
+          <rect x="56" y="170" width="8" height="8" fill="var(--data-2)"/>
+          <text x="72" y="178" font-family="var(--font-body)" font-size="10" fill="var(--on-surface)">ブルーリボン賞</text>
+          <text x="72" y="192" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">第62回 新人賞</text>
+          <rect x="56" y="215" width="8" height="8" fill="var(--data-2)"/>
+          <text x="72" y="223" font-family="var(--font-body)" font-size="10" fill="var(--on-surface)">キネマ旬報ベスト・テン</text>
+          <text x="72" y="237" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">第93回 新人女優賞</text>
+          <line x1="252" y1="30" x2="252" y2="290" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="278" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">CAREER ARC (2015–2026)</text>
+          <text x="278" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">主な転機と出演作</text>
+          <line x1="278" y1="200" x2="500" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="278" y1="140" x2="500" y2="140" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="278" y1="80" x2="500" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+          <polyline points="295,225 345,150 395,130 445,110 490,90" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+          <rect x="291" y="221" width="8" height="8" fill="var(--data-3)"/>
+          <text x="295" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2015</text>
+          <text x="295" y="212" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">キャラバン</text>
+          <rect x="341" y="146" width="8" height="8" fill="var(--data-2)"/>
+          <text x="345" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2019</text>
+          <text x="345" y="134" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">町田くん</text>
+          <rect x="391" y="126" width="8" height="8" fill="var(--data-1)"/>
+          <text x="395" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2021</text>
+          <text x="395" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface)">初主演</text>
+          <rect x="441" y="106" width="8" height="8" fill="var(--data-1)"/>
+          <text x="445" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface)">2023</text>
+          <text x="445" y="94" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface)">大河・単独主演</text>
+          <rect x="486" y="86" width="8" height="8" fill="var(--data-2)"/>
+          <text x="490" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2025</text>
+          <text x="490" y="74" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">日曜劇場</text>
+          <text x="278" y="312" font-family="var(--font-body)" font-size="9.5" fill="var(--on-surface-variant)">※ 縦軸は数値ではなく、活動の広がりを示す目安</text>
+        </svg>
+      </div>
+      <figcaption><span class="label">FIG. 01 — AWARDS &amp; TRAJECTORY</span>初めての演技作品となった『町田くんの世界』で、2019〜2020年に主要な映画新人賞を4つ受賞。その後は連続ドラマを中心に主演・ヒロインを重ね、2023年には大河ドラマ初出演と初の単独主演を果たした。</figcaption>
+    </figure>
+  </div>
+</section>
+
+{/* SECTION 2: CAREER NARRATIVE & WORKS ARCHIVE */}
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>演技経験ゼロのヒロインから日曜劇場へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · ~2017</span>
+      <h3>陸上部、野球部マネージャー、そしてキャラバン</h3>
+      <p>中学時代は友達に誘われて陸上部に入り、800mと1500mの中距離を走った。高校では野球部のマネージャーになり、ジャイアンツファンの父の影響もあって野球を一から勉強した。</p>
+      <p>石原さとみに憧れて芸能界を志し、2015年の「第40回ホリプロタレントスカウトキャラバン」でファイナリストに。大学への進学を望んでいた両親は反対したが、本人の熱意に押されて認めた。2017年に「アクエリアス」のCMでデビューし、同年には『週刊少年サンデー』『週刊ヤングマガジン』に初登場で表紙を飾っている。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2019–2021</span>
+      <h3>『町田くんの世界』で新人賞4冠</h3>
+      <p>2019年、1000人を超えるオーディションから映画『町田くんの世界』のヒロイン・猪原奈々役に選ばれる。演技のレッスンも受けたことがないまま臨んだ初めての演技作品だった。テレビ番組『しゃべくり007』で、それまで何をしていたのかと聞かれ「ホントに平凡な人生を」と答えている。</p>
+      <p>同作で山路ふみ子映画賞、毎日映画コンクール、ブルーリボン賞、キネマ旬報ベスト・テンの新人賞を受賞。2020年には『カイジ ファイナルゲーム』のヒロインも務め、2021年の『八月は夜のバッティングセンターで。』で連続ドラマ初主演を果たした。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2022–2026</span>
+      <h3>大河、単独主演、日曜劇場</h3>
+      <p>2023年はNHK大河ドラマ『どうする家康』のお田鶴役で大河に初出演し、フジテレビ『#who am I』で初の単独主演を務めた。2nd写真集『なぎさ日和』もこの年に刊行している。</p>
+      <p>2025年はテレビ東京『家政婦クロミは腐った家族を許さない』で主演し、秋にはTBS日曜劇場『ザ・ロイヤルファミリー』に出演。2026年夏の『今夜もシリアルキラーと待ち合わせ』ではヒロインの黒井ヒナタを演じ、30代に向けて「絶対に諦めない」ことをテーマに掲げている。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+{/* SECTION 3: PERSONALITY */}
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>野球好きの体育会系と、役に寄り添う誠実さ <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「今の自分の中での一番のテーマは、『絶対に諦めない』ということです。泥臭くても諦めずに前を向き続ける人でありたい」</div>
+    <div class="quote-source">Real Sound 映画部インタビュー（2026年7月）より</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>マネージャー経験が生きた初主演</h3>
+      <p>連続ドラマ初主演作『八月は夜のバッティングセンターで。』は、野球を題材にした作品だった。高校時代に野球部マネージャーとしてスコアブックの書き方を覚えた経験が役に重なり、撮影では毎回、選手の名前を叫ぶための声量づくりにも取り組んだ。2021年6月には東京ドームで始球式も務めている。</p>
+      <p>役づくりでは台本を読み込むことを大切にしていて、<strong>「演じる人物の一番の理解者であり、味方でいたい」</strong>と語る。影響を受けた人物には長澤まさみを挙げている。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">STEAK RITUAL</span>
+          <h3>クランクイン前夜のステーキ</h3>
+          <p class="trait-text">撮影に入る前日は200グラムのステーキを食べて気合を入れる。前の作品のクランクイン前に食べたら楽しく撮影できたことから続けている願掛けだ。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">ATHLETE AT HEART</span>
+          <h3>悩みは「日々の筋肉痛」</h3>
+          <p class="trait-text">ランニングで無茶をしては筋肉痛になり、ストレス発散にはボルダリング。ただし落ちるのが怖いので、低いところからレベルアップしたいという。</p>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <div class="stone-plate">
+        <span class="label">WORKS INDEX — 2017–2026</span>
+        <h3>本ページで確認できた活動の数</h3>
+        <div class="scent-bars">
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>1. 連続ドラマ・ドラマ出演</span>
+              <span class="label is-top">18 TITLES</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill" style="--fill: 100%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>2. 映画出演</span>
+              <span class="label">5 TITLES</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="--fill: 28%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>3. 映画新人賞（『町田くんの世界』）</span>
+              <span class="label">4 AWARDS</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="--fill: 22%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>4. 写真集</span>
+              <span class="label is-muted">2 TITLES</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-stone" style="--fill: 11%"></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="label">FIG. 02 — WORKS INDEX</span>出典に挙げた資料で確認できた作品数を、ドラマ出演数を基準に並べたもの。網羅的な集計ではなく、本ページの記録範囲での目安。</figcaption>
+    </figure>
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">BASEBALL LOVER</span>
+      <h3>守るならショート、打順は6番</h3>
+      <p class="trait-text">東京五輪でいちばん気になる競技は「やっぱり野球」。試合に出るならショートで6番、「4番はちょっと荷が重そう」と笑う。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">FAMILY &amp; SUMMER</span>
+      <h3>実家の敷地でBBQを</h3>
+      <p class="trait-text">夏にやりたいことは、花火、家族と実家の敷地でのBBQ、プロ野球観戦。芸能界入りに反対していた両親も、いまは全面的に応援してくれている。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">BY THE SEA</span>
+      <h3>名前の海と、ウィンドサーフィン</h3>
+      <p class="trait-text">趣味のウィンドサーフィンは、楽しそうに取り組む父の姿を見て始めた。名前の「渚」も、その父がサーフィンをしていた逗子の海に由来する。</p>
+    </div>
+  </div>
+</section>
+
+{/* SECTION 4: Q&A ARCHIVE & FAN AFFINITY CHECK */}
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">インタビュー一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>インタビューから読み解く素顔 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">2021年の Sportiva（初主演ドラマ放送時）、2026年の Real Sound（『今夜もシリアルキラーと待ち合わせ』放送時）のインタビューと、2019年の『しゃべくり007』出演時の発言から、関水渚の答えを一問一答の形にまとめて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：野球、ステーキ、陸上）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="関水渚さんとの「スポーツ・夏の過ごし方」共通点チェック"
+    intro="インタビューやプロフィールで語られた5つの傾向について、自分に近いほうを選ぶと、関水渚さんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。関水渚さんの回答（野球好き／中距離ランナー／クランクイン前のステーキ／夏は花火とBBQ／趣味はウィンドサーフィン）との一致を確認できます。"
+  />
+</section>
+
+{/* SOURCES */}
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されている所属事務所のプロフィール・インタビュー・ニュース報道をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典記事公開時点の記録に基づきます。一問一答は各インタビューの発言を要旨にまとめたものです。</p>
+  </div>
+  <ul class="source-list">
+    <li>ホリプロ 公式プロフィール「関水渚」（2026年12月閲覧）</li>
+    <li>Sportiva（集英社）関水渚インタビュー『八月は夜のバッティングセンターで。』（2021年6月18日）</li>
+    <li>Real Sound 映画部「関水渚の“絶対に諦めない”という決意」（2026年7月29日）</li>
+    <li>モデルプレス「関水渚、演技経験ゼロでヒロイン抜擢」（2019年6月11日）</li>
+    <li>クランクイン！ 関水渚 出演ドラマ一覧</li>
+    <li>Wikipedia「関水渚」（2026年12月閲覧。ダ・ヴィンチWeb、FRaU、vois、WWD JAPAN等の記事を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

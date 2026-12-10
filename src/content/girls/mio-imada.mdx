@@ -1,0 +1,282 @@
+---
+title: "今田美桜（いまだ みお）"
+date: "2026-12-11"
+description: "福岡で見いだされ、「22歳まで」という約束で上京。21歳で出会った『花のち晴れ』を転機に、『東京リベンジャーズ』で日本アカデミー賞新人俳優賞、『悪女（わる）』で連続ドラマ初主演、そして朝ドラ『あんぱん』のヒロインへ。今田美桜の歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+import ProfileFigure from "../../components/monograph/ProfileFigure.astro";
+import WorksIndex from "../../components/monograph/WorksIndex.astro";
+
+export const archiveCategories = [
+  { key: "drama", label: "ドラマ" },
+  { key: "film", label: "映画" },
+  { key: "other", label: "写真集・受賞ほか" },
+];
+
+export const archiveItems = [
+  { year: "2015.10", cat: "film", catLabel: "映画", title: "映画『罪の余白』で初出演", detail: "福岡で活動していたころの映画初出演作。" },
+  { year: "2017.07", cat: "other", catLabel: "グラビア", title: "『週刊プレイボーイ』でグラビアデビュー", detail: "同じ年、フジテレビ月9『民衆の敵』で莉子役を演じた。" },
+  { year: "2017.12", cat: "film", catLabel: "映画", title: "映画『デメキン』アキ役で初ヒロイン", detail: "インタビューでは「仕事に限界を作らず、挑戦していきたい」と語っていた。" },
+  { year: "2018.04", cat: "drama", catLabel: "ドラマ", title: "TBS『花のち晴れ〜花男 Next Season〜』真矢愛莉役", detail: "21歳で出会った大きな転機。上京時に親と約束した「22歳まで」の期限の手前だった。" },
+  { year: "2018.10", cat: "other", catLabel: "写真集", title: "写真集『生命力』（集英社）", detail: "同年12月には「Yahoo!検索大賞2018」女優部門を受賞。" },
+  { year: "2019.01", cat: "drama", catLabel: "ドラマ", title: "日本テレビ『3年A組』諏訪唯月役", detail: "同年10月には『ドクターX』第6シリーズで大間正子役を演じた。" },
+  { year: "2020.01", cat: "other", catLabel: "写真集", title: "写真集『ラストショット』（講談社）", detail: "2024年時点で累計7万部のロングセラー。" },
+  { year: "2021.07", cat: "film", catLabel: "映画", title: "映画『東京リベンジャーズ』橘ヒナタ役", detail: "この役で第45回日本アカデミー賞 新人俳優賞を受賞。同月にはNHK朝ドラ『おかえりモネ』で朝ドラ初出演も果たした。" },
+  { year: "2022.04", cat: "drama", catLabel: "ドラマ", title: "日本テレビ『悪女（わる）』田中麻理鈴役で連続ドラマ初主演", detail: "第112回ザテレビジョンドラマアカデミー賞 主演女優賞を受賞。劇中のマフラーをきっかけに編み物も始めた。" },
+  { year: "2023.03", cat: "film", catLabel: "映画", title: "映画『わたしの幸せな結婚』斎森美世役", detail: "劇中に登場する組紐を、自宅で自ら編んだという。" },
+  { year: "2025.03", cat: "drama", catLabel: "朝ドラ", title: "NHK連続テレビ小説『あんぱん』朝田のぶ役でヒロイン", detail: "2024年2月に主演が発表され、2025年3月から9月まで放送された。" },
+  { year: "2025.09", cat: "other", catLabel: "アンバサダー", title: "世界陸上東京大会 大会アンバサダー", detail: "9月13日〜21日の大会期間中、アンバサダーを務めた。" },
+  { year: "2025.12", cat: "film", catLabel: "映画", title: "映画『ラストマン -FIRST LOVE-』吾妻ゆうき役", detail: "ドラマ『ラストマン』の映画作品に出演。" },
+  { year: "2026.07", cat: "drama", catLabel: "ドラマ", title: "テレビ朝日『クロスロード 〜救命救急の約束〜』春木遥役で主演", detail: "9月には主演映画『白鳥とコウモリ』（白石美令役）も公開された。" },
+  { year: "2026.10", cat: "drama", catLabel: "ドラマ", title: "日本テレビ『メリーベリーラブ』白浜夏凛役", detail: "チ・チャンウクとのW主演。12月まで放送された。" },
+];
+
+export const qaCategories = [
+  { key: "work", label: "お仕事" },
+  { key: "mind", label: "価値観" },
+  { key: "life", label: "暮らし・素顔" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "work", q: "グラビア撮影には慣れましたか？（2017年）", a: "もう、とにかく勉強中です（笑）。" },
+  { num: "Q02", cat: "work", q: "これから挑戦したい仕事は？（2017年）", a: "私的にはNGなしです（笑）。仕事に限界を作らず、挑戦していきたいなと思います。" },
+  { num: "Q03", cat: "mind", q: "周りの人の支えをどう感じている？（2017年）", a: "私1人では、何もできないんです。" },
+  { num: "Q04", cat: "mind", q: "芸名を考えたことは？（2017年）", a: "他の名前にはなりたくなかったです。本名の「今田美桜」で活動している。" },
+  { num: "Q05", cat: "mind", q: "上京を家族にどう認めてもらった？", a: "大学進学を望む親とぶつかったが、担任の先生の提案で「22歳まで」挑戦するという条件で上京した。" },
+  { num: "Q06", cat: "mind", q: "大切にしている言葉は？", a: "事務所の社長から贈られた「7回負けても大きな勝ちがひとつあればいい」。" },
+  { num: "Q07", cat: "work", q: "心に残っている先輩の助言は？", a: "中井貴一さんからの「お前はそれ（自然体）でいけ。30点でいいんだ」。" },
+  { num: "Q08", cat: "life", q: "趣味と特技は？", a: "趣味は語学の勉強。特技は博多弁の早口言葉。" },
+  { num: "Q09", cat: "life", q: "最近始めた手仕事は？", a: "『悪女（わる）』のマフラーをきっかけに編み物を始め、手編みのブランケットをドラマで披露した。" },
+  { num: "Q10", cat: "life", q: "役のために作ったものは？", a: "『わたしの幸せな結婚』の劇中に出てくる組紐を、自宅で編んだ。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · HOMETOWN", text: "地元の言葉は使う？", choices: [{ value: "dialect", label: "方言が自然に出る" }, { value: "standard", label: "ほぼ標準語" }], target: "dialect", note: "福岡出身で、特技は「博多弁の早口言葉」です。" },
+  { tag: "02 · HANDWORK", text: "手を動かす趣味は？", choices: [{ value: "craft", label: "編み物など手仕事が好き" }, { value: "none", label: "細かい作業は苦手" }], target: "craft", note: "ドラマをきっかけに編み物を始め、劇中の組紐も自分で編みました。" },
+  { tag: "03 · LANGUAGE", text: "語学の勉強は？", choices: [{ value: "study", label: "コツコツ続けている" }, { value: "no", label: "特にしていない" }], target: "study", note: "趣味に語学の勉強を挙げています。" },
+  { tag: "04 · CHALLENGE", text: "新しい仕事を頼まれたら？", choices: [{ value: "yes", label: "まずはやってみる" }, { value: "careful", label: "できる範囲を見極める" }], target: "yes", note: "「仕事に限界を作らず、挑戦していきたい」と語っていました。" },
+  { tag: "05 · PROMISE", text: "夢に期限を決めるなら？", choices: [{ value: "deadline", label: "期限を決めて全力で" }, { value: "open", label: "期限は決めずに気長に" }], target: "deadline", note: "「22歳まで」を条件に上京し、21歳で『花のち晴れ』と出会いました。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">MIO IMADA — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 福岡県出身・1997年3月5日生</span>
+  </div>
+  <h1 class="display">今田美桜 <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS — ARCHIVE 2015–2026</span>
+  <p class="lede">福岡で見いだされ、「22歳まで」という約束で上京。21歳で出会った『花のち晴れ』を転機に、『東京リベンジャーズ』で日本アカデミー賞新人俳優賞、『悪女（わる）』で連続ドラマ初主演、そして朝ドラ『あんぱん』のヒロインへ。今田美桜の歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1997.03.05</div>
+      <div class="note">うお座・A型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T157</div>
+      <div class="note">2017年のプロフィールより</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">福岡県 ／ コンテンツ・スリー</div>
+      <div class="note">特技は博多弁の早口言葉</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">MORNING DRAMA</span>
+      <div class="value-ja">『あんぱん』ヒロイン</div>
+      <div class="note">2025年度前期・朝田のぶ役</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>本名のまま、福岡から全国へ <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="今田美桜 基本プロフィール">
+        <thead>
+          <tr><th>項目</th><th>記録データ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>名前・読み</th><td>今田美桜（いまだ・みお / Imada Mio）※本名</td></tr>
+          <tr><th>生年月日</th><td>1997年3月5日（うお座）</td></tr>
+          <tr><th>出身地・血液型</th><td>福岡県福岡市 ／ A型</td></tr>
+          <tr><th>身長</th><td>157cm</td></tr>
+          <tr><th>趣味</th><td>語学の勉強、編み物</td></tr>
+          <tr><th>特技</th><td>博多弁の早口言葉</td></tr>
+          <tr><th>所属事務所</th><td>コンテンツ・スリー</td></tr>
+          <tr><th>公式SNS</th><td>{"Instagram: @imada_mio ／ X: @imanomiofficial"}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ProfileFigure
+      ariaLabel="今田美桜 主な受賞・記録とキャリアの推移の図解"
+      left={{ kind: "list", heading: "AWARDS & RECORDS", title: "主な受賞と記録", items: [
+        { name: "Yahoo!検索大賞2018", sub: "女優部門（2018年）" },
+        { name: "日本アカデミー賞", sub: "第45回 新人俳優賞（東京リベンジャーズ）" },
+        { name: "ザテレビジョンドラマアカデミー賞", sub: "第112回 主演女優賞（悪女）" },
+        { name: "写真集『ラストショット』", sub: "累計7万部（2024年時点）" },
+      ] }}
+      arcHeading="CAREER ARC (2015–2026)"
+      arcTitle="主な転機と出演作"
+      points={[
+        { year: "2015", label: "映画初出演" },
+        { year: "2018", label: "花のち晴れ" },
+        { year: "2021", label: "東リベ・朝ドラ" },
+        { year: "2022", label: "初主演" },
+        { year: "2025", label: "あんぱん" },
+      ]}
+      captionLabel="FIG. 01 — AWARDS & TRAJECTORY"
+      caption="2018年の『花のち晴れ』で広く知られ、2021年の『東京リベンジャーズ』で日本アカデミー賞新人俳優賞を受賞。2022年の初主演を経て、2025年に朝ドラ『あんぱん』のヒロインを務めた。"
+    />
+  </div>
+</section>
+
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>「22歳まで」の約束から朝ドラヒロインへ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · ~2017</span>
+      <h3>担任の提案と、期限つきの上京</h3>
+      <p>福岡でモデル活動を始め、2015年に映画『罪の余白』で初めて映画に出演した。大学進学を望む親と意見がぶつかったが、担任の先生の提案で「22歳まで」挑戦するという条件をつけて上京する。</p>
+      <p>2017年は『週刊プレイボーイ』でのグラビアデビュー、月9『民衆の敵』出演、映画『デメキン』での初ヒロインと続いた。当時のインタビューでは「仕事に限界を作らず、挑戦していきたい」と話している。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2018–2021</span>
+      <h3>『花のち晴れ』から『東京リベンジャーズ』へ</h3>
+      <p>2018年、21歳で出演したTBS『花のち晴れ〜花男 Next Season〜』の真矢愛莉役が転機になった。約束の期限の手前で、女優として広く知られるようになる。同年には写真集『生命力』を出し、Yahoo!検索大賞の女優部門にも選ばれた。</p>
+      <p>『3年A組』『ドクターX』と話題作が続き、2021年には映画『東京リベンジャーズ』の橘ヒナタ役で日本アカデミー賞新人俳優賞を受賞。同じ月に『おかえりモネ』で朝ドラにも初出演した。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2022–2026</span>
+      <h3>初主演、そして『あんぱん』</h3>
+      <p>2022年の『悪女（わる）』で連続ドラマ初主演を果たし、ザテレビジョンドラマアカデミー賞の主演女優賞を受賞。2023年には映画『わたしの幸せな結婚』で斎森美世を演じた。</p>
+      <p>2025年はNHK連続テレビ小説『あんぱん』でヒロインの朝田のぶを演じ、世界陸上東京大会のアンバサダーも務めた。2026年も主演ドラマ『クロスロード』、主演映画『白鳥とコウモリ』、W主演の『メリーベリーラブ』と出演が続いている。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>自然体と、手を動かすことを楽しむ素顔 <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「仕事に限界を作らず、挑戦していきたいなと思います」</div>
+    <div class="quote-source">モデルプレス インタビュー（2017年12月）より</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>「30点でいいんだ」という言葉</h3>
+      <p>共演した中井貴一さんからは「お前はそれ（自然体）でいけ。30点でいいんだ」と声をかけられたという。力みすぎず、そのままの姿で役に向き合う姿勢は、この言葉にも支えられている。</p>
+      <p>座右の銘は、事務所の社長から贈られた<strong>「7回負けても大きな勝ちがひとつあればいい」</strong>。期限つきの上京から朝ドラヒロインまでの道のりは、この言葉をそのまま体現しているようにも見える。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">KNITTING</span>
+          <h3>役から始まった編み物</h3>
+          <p class="trait-text">『悪女（わる）』で使ったマフラーに触発されて編み物を始め、手編みのブランケットをドラマで披露した。『わたしの幸せな結婚』では劇中の組紐を自宅で編んでいる。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">REAL NAME</span>
+          <h3>本名で活動する理由</h3>
+          <p class="trait-text">芸名にすることについて、「他の名前にはなりたくなかったです」と語っている。デビューから今まで、本名の「今田美桜」で活動を続けている。</p>
+        </div>
+      </div>
+    </div>
+    <WorksIndex
+      heading="WORKS INDEX — 2015–2026"
+      items={[
+        { label: "ドラマ（本ページ掲載分）", count: 9, unit: "TITLES" },
+        { label: "映画（本ページ掲載分）", count: 6, unit: "TITLES" },
+        { label: "主な受賞", count: 3, unit: "AWARDS" },
+        { label: "写真集・スタイルブック", count: 3, unit: "BOOKS" },
+      ]}
+    />
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">HAKATA</span>
+      <h3>特技は博多弁の早口言葉</h3>
+      <p class="trait-text">福岡市出身。プロフィールの特技欄には「博多弁の早口言葉」と書かれている。趣味は語学の勉強。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">GRATITUDE</span>
+      <h3>「私1人では、何もできない」</h3>
+      <p class="trait-text">2017年のインタビューで、周りのスタッフの支えについて「私1人では、何もできないんです」と話している。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">NO LIMITS</span>
+      <h3>「NGなし」の姿勢</h3>
+      <p class="trait-text">これからの仕事について「私的にはNGなしです（笑）」と答えた若手時代。その後、医療ドラマから時代劇、ラブコメディまで幅広い役を演じている。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>インタビューとプロフィールから読み解く素顔 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">2017年のモデルプレスのインタビューと、プロフィールや報道で知られているエピソードを、一問一答の形にまとめて収録。Q01〜Q04は本人の発言、Q05以降はエピソードの要旨。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：編み物、博多、上京）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="今田美桜さんとの「暮らし・価値観」共通点チェック"
+    intro="プロフィールやインタビューで知られている5つの傾向について、自分に近いほうを選ぶと、今田美桜さんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。今田美桜さんの傾向（方言が出る／手仕事好き／語学の勉強／まず挑戦する／期限を決めて挑む）との一致を確認できます。"
+  />
+</section>
+
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されているインタビュー・ニュース報道・公式情報をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典の公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>モデルプレス 今田美桜インタビュー（2017年12月1日）</li>
+    <li>モデルプレス（2023年3月15日）</li>
+    <li>マイナビニュース（2017年12月28日）</li>
+    <li>今田美桜 オフィシャルサイト（2026年12月閲覧）</li>
+    <li>Wikipedia「今田美桜」（2026年12月閲覧。各誌のインタビュー記事を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

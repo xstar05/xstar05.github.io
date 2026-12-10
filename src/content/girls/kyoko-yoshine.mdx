@@ -1,0 +1,283 @@
+---
+title: "芳根京子（よしね きょうこ）"
+date: "2026-12-11"
+description: "中学2年でギラン・バレー症候群を経験し、高校1年でスカウトされた。「初めの1年はやる気が全然なくて」と振り返る少女が、朝ドラ『べっぴんさん』のヒロイン、月9『海月姫』の主演を経て、『波うららかに、めおと日和』で数々の主演女優賞を受けるまで。芳根京子の歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+import ProfileFigure from "../../components/monograph/ProfileFigure.astro";
+import WorksIndex from "../../components/monograph/WorksIndex.astro";
+
+export const archiveCategories = [
+  { key: "drama", label: "ドラマ" },
+  { key: "film", label: "映画・舞台" },
+  { key: "other", label: "受賞・写真集" },
+];
+
+export const archiveItems = [
+  { year: "2013.04", cat: "drama", catLabel: "ドラマ", title: "フジテレビ『ラスト♡シンデレラ』武内咲役で女優デビュー", detail: "高校1年でスカウトされて間もないころのデビュー作。" },
+  { year: "2014.08", cat: "drama", catLabel: "朝ドラ", title: "NHK連続テレビ小説『花子とアン』宮本富士子役", detail: "朝ドラに初めて出演した。" },
+  { year: "2015.02", cat: "film", catLabel: "映画", title: "映画『幕が上がる』袴田葵役", detail: "演劇部を描いた青春映画に出演。" },
+  { year: "2015.07", cat: "drama", catLabel: "ドラマ", title: "TBS『表参道高校合唱部!』香川真琴役で連続ドラマ初主演", detail: "第86回ザテレビジョンドラマアカデミー賞 主演女優賞などを受賞した。" },
+  { year: "2016.10", cat: "drama", catLabel: "朝ドラ", title: "NHK連続テレビ小説『べっぴんさん』坂東すみれ役でヒロイン", detail: "ギラン・バレー症候群を乗り越えての朝ドラヒロインとして報じられた。" },
+  { year: "2017.06", cat: "other", catLabel: "写真集", title: "写真集『ネコソガレ』（太田出版）", detail: "同年7月には映画『心が叫びたがってるんだ。』で成瀬順役を演じた。" },
+  { year: "2018.01", cat: "drama", catLabel: "ドラマ", title: "フジテレビ月9『海月姫』倉下月海役で主演", detail: "原作どおりの扮装で臨んだ、初めての本格的なコメディ作品。" },
+  { year: "2018.09", cat: "film", catLabel: "映画", title: "映画『累 -かさね-』淵累役（土屋太鳳とW主演）", detail: "『累』『散り椿』で第42回日本アカデミー賞 新人俳優賞を受賞した。" },
+  { year: "2021.04", cat: "drama", catLabel: "ドラマ", title: "NHK『半径5メートル』前田風未香役で主演", detail: "週刊誌編集部を舞台にしたドラマで主演を務めた。" },
+  { year: "2023.06", cat: "other", catLabel: "写真集", title: "写真集『京』（ワニブックス）", detail: "2冊目の写真集。" },
+  { year: "2024.03", cat: "drama", catLabel: "ドラマ", title: "日本テレビ『テレビ報道記者』和泉令役（江口のりことW主演）", detail: "前年には『それってパクリじゃないですか?』で藤崎亜季役を演じている。" },
+  { year: "2025.04", cat: "drama", catLabel: "ドラマ", title: "フジテレビ『波うららかに、めおと日和』江端なつ美役で主演", detail: "第124回ザテレビジョンドラマアカデミー賞、TV LIFE年間ドラマ大賞2025の主演女優賞などを受賞。2026年10月から続編も放送された。" },
+  { year: "2025.11", cat: "film", catLabel: "映画", title: "映画『君の顔では泣けない』坂平陸役で主演", detail: "髙橋海人と共演した。" },
+  { year: "2026.03", cat: "drama", catLabel: "ドラマ", title: "NHK『有罪、とAIは告げた』高遠寺円役で主演", detail: "同月、ディズニー映画『私がビーバーになる時』で吹き替えの主演（メイベル役）も務めた。" },
+  { year: "2026.06", cat: "film", catLabel: "舞台", title: "舞台『ウェンディ＆ピーターパン』ウェンディ役", detail: "渡辺翔太とのW主演。" },
+];
+
+export const qaCategories = [
+  { key: "start", label: "デビュー" },
+  { key: "work", label: "お芝居" },
+  { key: "mind", label: "性格・価値観" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "start", q: "女優になったきっかけは？", a: "高1のときにスカウトされたのがきっかけ。でも初めの1年はやる気が全然なくて、マネージャーさんの言葉で奮起しました。" },
+  { num: "Q02", cat: "start", q: "それまではどんな生活を？", a: "小中学校は吹奏楽部でフルートを吹いていて、ピアノも習っていました。" },
+  { num: "Q03", cat: "start", q: "音大に進むことは考えなかった？", a: "考えましたが、音楽を嫌いになるのが怖くて、趣味として続ける道を選びました。" },
+  { num: "Q04", cat: "mind", q: "負けず嫌いですか？", a: "勝ち負けよりも、自分の記録に挑む陸上が好きです。" },
+  { num: "Q05", cat: "work", q: "「オーディション荒らし」と呼ばれることについては？", a: "そんなことはなくて、タイミングが重なっただけ。『とと姉ちゃん』は一次審査で落ちました。" },
+  { num: "Q06", cat: "work", q: "『海月姫』の役づくりは？", a: "原作どおりの扮装で臨みました。コメディに本格的に挑戦するのは初めてでした。" },
+  { num: "Q07", cat: "mind", q: "月海のようなオタク気質はある？", a: "ないです。トマトは好きですが、品種には詳しくありません。" },
+  { num: "Q08", cat: "mind", q: "コンプレックスは？", a: "いっぱいあります。すごい人見知りで、頑固で負けず嫌い。そのまま受け止めたいと思っています。" },
+  { num: "Q09", cat: "work", q: "目指す女優像は？", a: "幅広い役ができる女優になれたら理想です。" },
+  { num: "Q10", cat: "mind", q: "将来の家庭像は？", a: "家族の仲が良いので、自分もそういう家庭を築きたいです。" },
+  { num: "Q11", cat: "mind", q: "仕事を始める前の自分は？（2021年）", a: "自信がなくて引っ込み思案でした。今は、本当に全部が運命だなあと思っています。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · KITCHEN", text: "料理やお菓子作りは？", choices: [{ value: "cook", label: "台所に立つのが好き" }, { value: "no", label: "食べる専門" }], target: "cook", note: "趣味は料理とお菓子作り。原点は小学4年ごろ、かっぱ橋で買ったシフォンケーキの型だそうです。" },
+  { tag: "02 · MUSIC", text: "楽器の経験は？", choices: [{ value: "play", label: "楽器を習っていた" }, { value: "no", label: "特にない" }], target: "play", note: "吹奏楽部でフルート、ピアノも習っていました。特技にもピアノとフルートが入っています。" },
+  { tag: "03 · RUNNING", text: "走るのは？", choices: [{ value: "long", label: "持久走は得意" }, { value: "no", label: "長い距離は苦手" }], target: "long", note: "特技に持久走を挙げ、自分の記録に挑む陸上が好きだと話しています。" },
+  { tag: "04 · SHY", text: "初対面の人とは？", choices: [{ value: "shy", label: "人見知りしてしまう" }, { value: "open", label: "すぐ打ち解けられる" }], target: "shy", note: "「すごい人見知りで、初めての人とのコミュニケーションを取るのは得意じゃない」と語っています。" },
+  { tag: "05 · TOMATO", text: "トマトは好き？", choices: [{ value: "love", label: "大好物" }, { value: "no", label: "あまり食べない" }], target: "love", note: "大のトマト好きとして知られています。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">KYOKO YOSHINE — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 東京都出身・1997年2月28日生</span>
+  </div>
+  <h1 class="display">芳根京子 <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS — ARCHIVE 2013–2026</span>
+  <p class="lede">中学2年でギラン・バレー症候群を経験し、高校1年でスカウトされた。「初めの1年はやる気が全然なくて」と振り返る少女が、朝ドラ『べっぴんさん』のヒロイン、月9『海月姫』の主演を経て、『波うららかに、めおと日和』で数々の主演女優賞を受けるまで。芳根京子の歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1997.02.28</div>
+      <div class="note">うお座・A型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T159</div>
+      <div class="note">事務所公式プロフィールより</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">東京都 ／ ジャパン・ミュージックエンターテインメント</div>
+      <div class="note">高校1年でスカウト</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">BEST ACTRESS</span>
+      <div class="value-ja">『めおと日和』</div>
+      <div class="note">2025年、主演女優賞を複数受賞</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>フルートと持久走、引っ込み思案の少女 <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="芳根京子 基本プロフィール">
+        <thead>
+          <tr><th>項目</th><th>記録データ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>名前・読み</th><td>芳根京子（よしね・きょうこ / Yoshine Kyoko）</td></tr>
+          <tr><th>生年月日</th><td>1997年2月28日（うお座）</td></tr>
+          <tr><th>出身地・血液型</th><td>東京都 ／ A型</td></tr>
+          <tr><th>身長</th><td>159cm</td></tr>
+          <tr><th>趣味</th><td>料理、お菓子作り、犬の散歩</td></tr>
+          <tr><th>特技</th><td>ピアノ、フルート、持久走、パソコンの早打ち</td></tr>
+          <tr><th>所属事務所</th><td>ジャパン・ミュージックエンターテインメント</td></tr>
+          <tr><th>公式SNS</th><td>{"Instagram: @yoshinekyoko ／ X: @yoshinekyoko"}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ProfileFigure
+      ariaLabel="芳根京子 主な受賞とキャリアの推移の図解"
+      left={{ kind: "list", heading: "SELECTED AWARDS", title: "主な受賞", items: [
+        { name: "ザテレビジョンドラマアカデミー賞", sub: "第86回 主演女優賞（表参道高校合唱部!）" },
+        { name: "日本アカデミー賞", sub: "第42回 新人俳優賞（累・散り椿）" },
+        { name: "ザテレビジョンドラマアカデミー賞", sub: "第124回 主演女優賞（めおと日和）" },
+        { name: "エランドール賞", sub: "第50回 新人賞" },
+      ] }}
+      arcHeading="CAREER ARC (2013–2026)"
+      arcTitle="主な転機と出演作"
+      points={[
+        { year: "2013", label: "デビュー" },
+        { year: "2016", label: "べっぴんさん" },
+        { year: "2018", label: "海月姫・累" },
+        { year: "2021", label: "半径5m" },
+        { year: "2025", label: "めおと日和" },
+      ]}
+      captionLabel="FIG. 01 — AWARDS & TRAJECTORY"
+      caption="2015年の連続ドラマ初主演で主演女優賞、2018年の映画『累』などで日本アカデミー賞新人俳優賞。2025年の『波うららかに、めおと日和』では、各誌の主演女優賞をまとめて受賞した。"
+    />
+  </div>
+</section>
+
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>やる気のなかった1年目から主演女優賞へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · ~2014</span>
+      <h3>病気を越えて、スカウトへ</h3>
+      <p>中学2年でギラン・バレー症候群を発症し、約1年は学校に通うのも難しかったが克服した。小中学校では吹奏楽部でフルートを吹き、ピアノも習っていた。</p>
+      <p>高校1年でスカウトされ、2013年の『ラスト♡シンデレラ』で女優デビュー。本人は「初めの1年はやる気が全然なくて」と振り返るが、マネージャーの言葉で本気になった。2014年には『花子とアン』で朝ドラに初出演している。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2015–2018</span>
+      <h3>初主演、朝ドラヒロイン、月9主演</h3>
+      <p>2015年の『表参道高校合唱部!』で連続ドラマ初主演を果たし、主演女優賞を受賞。2016年には朝ドラ『べっぴんさん』でヒロインの坂東すみれを演じた。</p>
+      <p>2018年は月9『海月姫』で初めて本格的なコメディに挑み、映画『累 -かさね-』では土屋太鳳とW主演。『累』『散り椿』で日本アカデミー賞新人俳優賞を受賞した。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2019–2026</span>
+      <h3>『めおと日和』と広がる役の幅</h3>
+      <p>NHK『半径5メートル』、日本テレビ『テレビ報道記者』などで主演を重ね、2023年には2冊目の写真集『京』を出した。</p>
+      <p>2025年の『波うららかに、めおと日和』の江端なつ美役で、ザテレビジョンドラマアカデミー賞をはじめ主演女優賞を次々に受賞。2026年はNHK『有罪、とAIは告げた』の主演、ディズニー映画の吹き替え主演、舞台『ウェンディ＆ピーターパン』と活動の場を広げ、10月からは『めおと日和』の続編も放送された。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>人見知りで頑固、だからこそ誠実 <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「私も、この仕事を始める前まで、自信がなくて引っ込み思案だったんです」</div>
+    <div class="quote-source">マイナビニュース インタビュー（2021年8月）より</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>コンプレックスを「そのまま受け止める」</h3>
+      <p>コンプレックスを聞かれると「いっぱいあります」と答え、人見知りで頑固、負けず嫌いなところを挙げた。それを無理に変えるのではなく、そのまま受け止めたいという。</p>
+      <p>負けず嫌いといっても、勝ち負けより<strong>自分の記録に挑む陸上</strong>が好きだというところに、この人らしさがある。特技の欄にも持久走が入っている。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">CHIFFON CAKE</span>
+          <h3>料理の原点はかっぱ橋</h3>
+          <p class="trait-text">料理とお菓子作りが趣味。原点は小学4年ごろ、祖父母と訪れたかっぱ橋で買ったシフォンケーキの型だという。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">MUSIC</span>
+          <h3>音楽を好きでいるために</h3>
+          <p class="trait-text">音大への進学も考えたが、音楽を嫌いになるのが怖くて、趣味として続ける道を選んだ。</p>
+        </div>
+      </div>
+    </div>
+    <WorksIndex
+      heading="WORKS INDEX — 2013–2026"
+      items={[
+        { label: "ドラマ（本ページ掲載分）", count: 10, unit: "TITLES" },
+        { label: "映画・舞台・吹き替え（本ページ掲載分）", count: 6, unit: "TITLES" },
+        { label: "主な受賞（本ページ掲載分）", count: 5, unit: "AWARDS" },
+        { label: "写真集", count: 2, unit: "BOOKS" },
+      ]}
+    />
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">RESILIENCE</span>
+      <h3>難病を乗り越えて</h3>
+      <p class="trait-text">中学2年でギラン・バレー症候群を発症。約1年は通学も難しかったが、克服して女優の道へ進んだことを公表している。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">TOMATO</span>
+      <h3>大のトマト好き</h3>
+      <p class="trait-text">トマト好きとして知られる。ただ『海月姫』の月海のようなオタク気質はなく、「品種には詳しくない」そう。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">DESTINY</span>
+      <h3>「全部が運命」</h3>
+      <p class="trait-text">スカウトから今までの歩みについて、「本当に全部が運命だなあと思っています」と語っている。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>『海月姫』主演のころの素顔 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">Numero TOKYO のインタビュー（2018年2月）の問答を要旨にまとめ、マイナビニュース（2021年8月）の発言を加えて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：フルート、陸上、人見知り）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="芳根京子さんとの「趣味・性格」共通点チェック"
+    intro="プロフィールやインタビューで語られた5つの傾向について、自分に近いほうを選ぶと、芳根京子さんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。芳根京子さんの傾向（料理好き／楽器経験あり／持久走が得意／人見知り／トマト好き）との一致を確認できます。"
+  />
+</section>
+
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されているインタビュー・ニュース報道・公式情報をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典の公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>ジャパン・ミュージックエンターテインメント 公式プロフィール「芳根京子」（2026年12月閲覧）</li>
+    <li>Numero TOKYO「芳根京子インタビュー『コンプレックスもそのまま受け止めたい』」（2018年2月24日）</li>
+    <li>マイナビニュース 芳根京子インタビュー（2021年8月28日）</li>
+    <li>デイリースポーツ「難病乗り越え朝ドラヒロイン」（2016年4月6日）</li>
+    <li>Wikipedia「芳根京子」（2026年12月閲覧。各誌の記事を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

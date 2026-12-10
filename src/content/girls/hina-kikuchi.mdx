@@ -1,0 +1,380 @@
+---
+title: "菊地姫奈（きくち ひな）"
+date: "2026-07-26"
+description: "茨城県で育ち、15歳でスカウトされてデビュー。「ミス週刊少年マガジン」受賞から2年でグラジャパ！アワードの最優秀新人賞とグランプリを続けて手にし、“令和の完売クイーン”と呼ばれるまでになった。non-no専属モデル、ドラマ・映画の女優としても歩みを広げる菊地姫奈の軌跡を記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+  - "Model"
+  - "Gravure"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+
+export const archiveCategories = [
+  { key: "award", label: "受賞・転機" },
+  { key: "photobook", label: "写真集" },
+  { key: "screen", label: "ドラマ・映画" },
+];
+
+export const archiveItems = [
+  { year: "2019.08", cat: "award", catLabel: "コンテスト", title: "「ミス・ティーン・ジャパン2020」関東大会ファイナリスト", detail: "ファイナリストに選ばれたことをきっかけに、現在の事務所（BLUE LABEL）にスカウトされた。" },
+  { year: "2020.07", cat: "screen", catLabel: "ドラマ", title: "テレビ朝日『真夏の少年〜19452020』野崎朝美役", detail: "15歳で女優デビュー。同じ夏に「ミスマガジン2020」ベスト16にも名を連ねた。" },
+  { year: "2020.08", cat: "photobook", catLabel: "デジタル写真集", title: "週プレ PHOTO BOOK『ススメ、夏色女子高生』", detail: "集英社のデジタル写真集。高校生らしい夏の表情を収めた。" },
+  { year: "2020.10", cat: "award", catLabel: "受賞", title: "「ミスマガジン2020」ミス週刊少年マガジン賞", detail: "講談社のミスマガジンで受賞。ここからグラビアでの活躍が本格的に始まる。" },
+  { year: "2021.10", cat: "photobook", catLabel: "1st写真集", title: "1st写真集『はばたき』（講談社）", detail: "撮影はHIROKAZU。自らを「生まれたばかりのひな鳥」と表したデビュー当時から、文字どおりはばたくまでを記録した一冊。" },
+  { year: "2022.01", cat: "screen", catLabel: "ドラマ", title: "テレビ朝日『愛しい嘘〜優しい闇〜』本田玲子（中学時代）役", detail: "ドラマ出演を重ね、同年11月には映画『メイヘムガールズ』（ケイ役）にも出演した。" },
+  { year: "2022.12", cat: "award", catLabel: "受賞", title: "「グラジャパ！アワード2022」最優秀新人賞", detail: "週刊プレイボーイによるグラビアの賞で、その年の最優秀新人に選ばれた。" },
+  { year: "2023.02", cat: "photobook", catLabel: "2nd写真集", title: "2nd写真集『moment』（集英社）", detail: "週プレ PHOTO BOOKとして刊行。撮影は東京祐。" },
+  { year: "2023.07", cat: "screen", catLabel: "ドラマ", title: "日本テレビ『最高の生徒〜余命1年のラストダンス〜』加賀凛役", detail: "同年10月からはTBS『Maybe 恋が聴こえる』で南音羽役を演じた。" },
+  { year: "2023.12", cat: "award", catLabel: "受賞", title: "「グラジャパ！アワード2023」グランプリ", detail: "前年の最優秀新人賞に続き、グランプリを受賞。“令和の完売クイーン”と呼ばれる人気を決定づけた。" },
+  { year: "2024.01", cat: "screen", catLabel: "ドラマ", title: "テレビ東京『チェイサーゲームW』七瀬ふたば役", detail: "同年秋の続編『チェイサーゲームW2』にも出演した。" },
+  { year: "2024.05", cat: "award", catLabel: "転機", title: "ファッション誌『non-no』専属モデルに就任", detail: "グラビア誌とファッション誌の両方でモデルを務めるようになった。" },
+  { year: "2024.10–12", cat: "screen", catLabel: "ドラマ", title: "『ウイングマン』小川美紅役、『【推しの子】』アザミマコ役", detail: "テレビ東京『ウイングマン』でヒロインを務め、Prime Video『【推しの子】』にも出演。NHK『宙わたる教室』第3話にも登場した。" },
+  { year: "2025.01", cat: "screen", catLabel: "映画", title: "映画『遺書、公開。』森本蘭役", detail: "4月には映画『V. MARIA』で単独初主演（マリア役）を果たした。" },
+  { year: "2025.03", cat: "photobook", catLabel: "3rd写真集", title: "3rd写真集『memory』（講談社）", detail: "撮影はTakeo Dec.。テーマは「王道グラビア」で、ロケ地はオーストラリアと故郷の茨城。発売直後に重版し、電子版を含むシリーズ累計は5万部を超えた。" },
+  { year: "2025.07", cat: "screen", catLabel: "ドラマ", title: "関西テレビ・フジテレビ系『僕達はまだその星の校則を知らない』堀麻里佳役", detail: "同じ夏に『海老だって鯛が釣りたい』『FOGDOG』にもゲスト出演した。" },
+  { year: "2026.02", cat: "photobook", catLabel: "写真集", title: "週プレ PHOTO BOOK『夢は終わらない』", detail: "撮影は三瓶康友。同月にはカレンダーブック2026も刊行。" },
+  { year: "2026.04", cat: "photobook", catLabel: "写真集", title: "non-no PHOTO BOOK『Weekender』", detail: "専属モデルを務める『non-no』からの写真集。撮影は東京祐。10月には週プレ PHOTO BOOK『いつだって最高潮』も刊行された。" },
+  { year: "2026.11", cat: "screen", catLabel: "映画", title: "映画『呪いのスマホ』鈴木結役", detail: "ホラー作品への出演を目標に挙げてきた本人にとって、念願のジャンルとなる作品。2027年には映画『ガチャ-廻世界-』（トリプル主演）が控える。" },
+];
+
+export const qaCategories = [
+  { key: "routine", label: "日常・習慣" },
+  { key: "taste", label: "趣味・好み" },
+  { key: "mind", label: "性格・価値観" },
+  { key: "dream", label: "仕事・夢" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "dream", q: "芸能界に入ったきっかけは？", a: "ミスティーンジャパン2020のファイナリストに選ばれて、今の事務所にスカウトされました。" },
+  { num: "Q02", cat: "taste", q: "好きな食べ物と苦手な食べ物は？", a: "好きなのは甘いもの、特にケーキ。3食甘いものになってしまう日もあります。苦手なのは生ものときのこ類です。" },
+  { num: "Q03", cat: "mind", q: "好きな人のタイプは？", a: "優しさや誠実さがある人。" },
+  { num: "Q04", cat: "mind", q: "好きな言葉は？", a: "「夢なきものに成功なし」と「ムリではなくムズカシイである！！」の2つです。" },
+  { num: "Q05", cat: "routine", q: "これだけは他の人に負けないことは？", a: "早起き！" },
+  { num: "Q06", cat: "mind", q: "自分にキャッチコピーをつけるなら？", a: "「生まれたばかりのひな鳥」。まだ経験が浅く、これから学んで羽ばたけるように。名前も「ひな」なので。" },
+  { num: "Q07", cat: "routine", q: "スタイル維持のためにしていることは？", a: "特に決めていませんが、食べ過ぎたと思ったらジョギングをしたり、甘いものを我慢したりしています。" },
+  { num: "Q08", cat: "taste", q: "最近ハマっていることは？", a: "漫画とアニメです。" },
+  { num: "Q09", cat: "routine", q: "最近した初体験は？", a: "部活の弓道で、しっかり的に当てることができました。うれしかったので、試合に向けてもっと練習したいです。" },
+  { num: "Q10", cat: "dream", q: "会ってみたい憧れの人は？", a: "橋本環奈さん。" },
+  { num: "Q11", cat: "dream", q: "今いちばん情熱を注いでいることは？", a: "芸能活動。今年に入ってお仕事が増えたので、経験を積みながら勉強していきたいです。" },
+  { num: "Q12", cat: "routine", q: "今悩んでいることは？", a: "甘いものを食べ過ぎてしまって、食生活が少し心配です。" },
+  { num: "Q13", cat: "taste", q: "最近泣いたことは？", a: "好きな漫画の感動シーンを読んだとき。" },
+  { num: "Q14", cat: "dream", q: "今の夢は？", a: "ドラマや映画に出演すること。モデルやタレントとしても幅広く活動したいですし、声優にも挑戦してみたいです。" },
+  { num: "Q15", cat: "mind", q: "夢を叶える秘訣は？", a: "何事にも全力で取り組むこと。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · MORNING", text: "朝は得意？", choices: [{ value: "early", label: "早起きには自信がある" }, { value: "late", label: "朝はどうしても苦手" }], target: "early", note: "菊地さんは「これだけは他の人に負けない」ことに早起きを挙げています。" },
+  { tag: "02 · SWEETS", text: "甘いものとの付き合い方は？", choices: [{ value: "love", label: "3食甘いものでもいい" }, { value: "little", label: "甘いものはほどほどに" }], target: "love", note: "大好物はケーキ。3食甘いものになる日もあり、食べ過ぎが悩みだと話しています。" },
+  { tag: "03 · OFF TIME", text: "休みの日の過ごし方は？", choices: [{ value: "manga", label: "漫画・アニメに没頭" }, { value: "outdoor", label: "外に出かけて体を動かす" }], target: "manga", note: "最近ハマっていることは漫画とアニメ。好きな漫画の感動シーンで泣いたこともあります。" },
+  { tag: "04 · FOOD", text: "お刺身やきのこ料理は？", choices: [{ value: "avoid", label: "できれば避けたい" }, { value: "like", label: "むしろ好物" }], target: "avoid", note: "苦手な食べ物として、生ものときのこ類を挙げています。" },
+  { tag: "05 · CONDITION", text: "食べ過ぎた翌日はどうする？", choices: [{ value: "jog", label: "ジョギングで取り戻す" }, { value: "nothing", label: "気にせず過ごす" }], target: "jog", note: "スタイル維持は「特に決めていない」としつつ、食べ過ぎたと感じたらジョギングをするそうです。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">HINA KIKUCHI — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 茨城県出身・2004年10月19日生</span>
+  </div>
+  <h1 class="display">菊地姫奈 <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS · MODEL · GRAVURE — ARCHIVE 2019–2026</span>
+  <p class="lede">茨城県で育ち、15歳でスカウトされてデビュー。「ミス週刊少年マガジン」受賞から2年でグラジャパ！アワードの最優秀新人賞とグランプリを続けて手にし、“令和の完売クイーン”と呼ばれるまでになった。non-no専属モデル、ドラマ・映画の女優としても歩みを広げる菊地姫奈の軌跡を記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">2004.10.19</div>
+      <div class="note">てんびん座・O型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">PROPORTIONS</span>
+      <div class="value">T160 / 86-57-83</div>
+      <div class="note">2023年5月時点の公称値</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">茨城県 ／ BLUE LABEL</div>
+      <div class="note">2024年5月から『non-no』専属モデル</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">SELF CATCHPHRASE</span>
+      <div class="value-ja">「生まれたばかりのひな鳥」</div>
+      <div class="note">デビューの年、自分につけたキャッチコピー</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-15q">04 15Q &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+{/* SECTION 1: PROFILE & VISUAL PROPORTIONS */}
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>茨城生まれの“ひな鳥”が羽ばたくまで <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="菊地姫奈 基本プロフィール">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>記録データ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>名前・読み</th>
+            <td>菊地姫奈（きくち・ひな / Kikuchi Hina）</td>
+          </tr>
+          <tr>
+            <th>愛称</th>
+            <td>ひなちゃん</td>
+          </tr>
+          <tr>
+            <th>生年月日</th>
+            <td>2004年10月19日（てんびん座）</td>
+          </tr>
+          <tr>
+            <th>出身地・血液型</th>
+            <td>茨城県 ／ O型</td>
+          </tr>
+          <tr>
+            <th>身長・サイズ</th>
+            <td>160cm ／ B86・W57・H83 cm（2023年5月時点の公称）</td>
+          </tr>
+          <tr>
+            <th>趣味</th>
+            <td>漫画・アニメ、絵を描くこと</td>
+          </tr>
+          <tr>
+            <th>特技・部活</th>
+            <td>大正琴（2020年のプロフィールより）、弓道（高校時代は弓道部）</td>
+          </tr>
+          <tr>
+            <th>好きな食べ物</th>
+            <td>甘いもの、特にケーキ（苦手は生ものときのこ類）</td>
+          </tr>
+          <tr>
+            <th>所属事務所</th>
+            <td>BLUE LABEL（メディアミックス・ジャパン）</td>
+          </tr>
+          <tr>
+            <th>公式SNS</th>
+            <td>{"X: @k_hina_1019 ／ Instagram: @hina_k_1019"}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <div class="stone-plate">
+        <svg viewBox="0 0 540 330" width="100%" role="img" aria-label="菊地姫奈 プロフィール数値と活動の推移の図解">
+          <line x1="56" y1="260" x2="500" y2="260" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="56" y1="200" x2="500" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="56" y1="140" x2="500" y2="140" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="56" y1="80" x2="500" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="56" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">THREE SIZES (CM)</text>
+          <text x="56" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">公称 86 – 57 – 83</text>
+          <rect x="74" y="94" width="24" height="166" fill="var(--data-1)"/>
+          <text x="86" y="84" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--on-surface)">86</text>
+          <text x="86" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">BUST</text>
+          <rect x="128" y="150" width="24" height="110" fill="var(--data-2)"/>
+          <text x="140" y="140" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--secondary)">57</text>
+          <text x="140" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">WAIST</text>
+          <rect x="182" y="100" width="24" height="160" fill="var(--data-1)"/>
+          <text x="194" y="90" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--on-surface)">83</text>
+          <text x="194" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">HIP</text>
+          <line x1="252" y1="30" x2="252" y2="290" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="278" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">CAREER ARC (2020–2026)</text>
+          <text x="278" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">受賞と写真集でたどる転機</text>
+          <polyline points="295,215 360,170 425,100 490,90" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+          <rect x="291" y="211" width="8" height="8" fill="var(--data-3)"/>
+          <text x="295" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2020</text>
+          <text x="295" y="200" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">ミスマガ受賞</text>
+          <rect x="356" y="166" width="8" height="8" fill="var(--data-2)"/>
+          <text x="360" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2022</text>
+          <text x="360" y="153" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">最優秀新人賞</text>
+          <rect x="421" y="96" width="8" height="8" fill="var(--data-1)"/>
+          <text x="425" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface)">2023–24</text>
+          <text x="425" y="83" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface)">グランプリ・non-no</text>
+          <rect x="486" y="86" width="8" height="8" fill="var(--data-2)"/>
+          <text x="490" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2025–26</text>
+          <text x="490" y="73" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">memory・主演</text>
+          <text x="278" y="312" font-family="var(--font-body)" font-size="9.5" fill="var(--on-surface-variant)">※ 縦軸は数値ではなく、活動の広がりを示す目安</text>
+        </svg>
+      </div>
+      <figcaption><span class="label">FIG. 01 — PROPORTIONS &amp; TRAJECTORY</span>身長160cm、B86・W57・H83（2023年5月時点の公称）。2020年のデビュー時は身長159cmと紹介されていた。高校時代に続けた弓道で身についたゆっくりした動きと姿勢が、グラビアのポージングに活きていると本人は語っている。</figcaption>
+    </figure>
+  </div>
+</section>
+
+{/* SECTION 2: CAREER NARRATIVE & WORKS ARCHIVE */}
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>「ミス週刊少年マガジン」から“令和の完売クイーン”へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · 2019–2020</span>
+      <h3>母の勧めと「自分を変えたい」思い</h3>
+      <p>芸能活動を始めたのは母の勧めだったが、本人の中にも「自分を変えたい」という思いがあった。2019年夏、「ミス・ティーン・ジャパン2020」関東大会のファイナリストに選ばれ、それをきっかけにBLUE LABELにスカウトされる。</p>
+      <p>2020年は一気に動いた年だった。テレビ朝日『真夏の少年〜19452020』で女優デビューし、秋には「ミスマガジン2020」でミス週刊少年マガジンを受賞。このとき自分につけたキャッチコピーが「生まれたばかりのひな鳥」だった。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2021–2023</span>
+      <h3>『はばたき』からグランプリへ</h3>
+      <p>2021年に1st写真集『はばたき』（講談社）を発表。2022年には「グラジャパ！アワード2022」最優秀新人賞、翌2023年には同アワードのグランプリと、2年続けて評価を受けた。2nd写真集『moment』（集英社）もこの年に刊行している。</p>
+      <p>グラビアでは一枚の写真を絵のように捉え、構図やポーズを考えるという。並行してドラマ『最高の生徒〜余命1年のラストダンス〜』『Maybe 恋が聴こえる』にも出演し、女優としての経験も積んでいった。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2024–2026</span>
+      <h3>non-no、初主演、そして『memory』</h3>
+      <p>2024年5月にファッション誌『non-no』の専属モデルに就任し、グラビア誌とファッション誌の両方で活躍するようになる。同年は『ウイングマン』のヒロインや実写『【推しの子】』のアザミマコ役でも注目を集めた。</p>
+      <p>2025年3月の3rd写真集『memory』は、テーマを「王道グラビア」に据え、オーストラリアと故郷の茨城で撮影。シリーズ累計5万部を超えた。同年4月には映画『V. MARIA』で単独初主演を果たし、2026年も写真集の刊行と映画出演が続いている。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+{/* SECTION 3: PERSONALITY */}
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>甘いもの好きで早起き、根は努力家 <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「ページをめくるたびに、いろいろな私を感じてもらえたら」</div>
+    <div class="quote-source">3rd写真集『memory』発売に寄せたコメント（TV LIFE／GetNavi web、2025年4月）</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>弓道とグラビアをつなぐ「静」の身のこなし</h3>
+      <p>15歳のときのインタビューでは、最近の初体験として「部活の弓道でしっかりと的に当てる事ができました」と答え、試合に向けてもっと練習したいと話していた。高校時代は弓道部で大会にも出場している。</p>
+      <p>弓道で身についた、ゆっくりとした動きや姿勢は、いまグラビアのポージングに活きているという。一枚を絵のように捉えて構図を考える姿勢も、<strong>絵を描くことが好き</strong>という趣味とつながっている。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">SWEET TOOTH</span>
+          <h3>3食甘いものの日も</h3>
+          <p class="trait-text">好きな食べ物はケーキ。3食とも甘いものになってしまう日があるほどで、悩みは「甘いものの食べ過ぎ」。食べ過ぎたと感じたらジョギングで調整する。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">MANGA &amp; ANIME</span>
+          <h3>漫画で泣ける感受性</h3>
+          <p class="trait-text">最近ハマっていることは漫画とアニメ。最近泣いたことには「好きな漫画の感動シーン」を挙げた。モーニング娘。のファンで、追加メンバーオーディションに応募した経験もある。</p>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <div class="stone-plate">
+        <span class="label">WORKS INDEX — 2019–2026</span>
+        <h3>本ページで確認できた活動の数</h3>
+        <div class="scent-bars">
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>1. ドラマ出演（続編・ゲスト出演を含む）</span>
+              <span class="label is-top">15 TITLES</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill" style="--fill: 100%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>2. 写真集（紙・デジタル）</span>
+              <span class="label">8 TITLES</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="--fill: 53%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>3. 映画出演（2026年までの公開作）</span>
+              <span class="label">6 TITLES</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="--fill: 40%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>4. 主な受賞（ミスマガジン・グラジャパ！）</span>
+              <span class="label is-muted">3 AWARDS</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-stone" style="--fill: 20%"></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="label">FIG. 02 — WORKS INDEX</span>出典に挙げた資料で確認できた作品数を、ドラマ出演数を基準に並べたもの。網羅的な集計ではなく、本ページの記録範囲での目安。</figcaption>
+    </figure>
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">EARLY BIRD</span>
+      <h3>負けないのは「早起き」</h3>
+      <p class="trait-text">「これだけは他の人に負けない」ことを聞かれ、迷わず「早起き！」と回答。撮影の多い生活でも、朝に強いことは大きな武器になっている。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">MOTTO</span>
+      <h3>「ムリではなくムズカシイ」</h3>
+      <p class="trait-text">好きな言葉は「夢なきものに成功なし」と「ムリではなくムズカシイである！！」。夢を叶える秘訣は「何事にも全力で取り組むこと」と話している。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ROLE MODEL</span>
+      <h3>憧れは橋本環奈</h3>
+      <p class="trait-text">会ってみたい人に橋本環奈さんを挙げた。夢はドラマや映画への出演で、声優にも挑戦したいと語っていた。その後、主演映画を持つまでになった。</p>
+    </div>
+  </div>
+</section>
+
+{/* SECTION 4: Q&A ARCHIVE & FAN AFFINITY CHECK */}
+<section id="sec-15q" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">15問15答＆パーソナリティ照合</span>
+    </div>
+    <h2>デビューの年の素顔を読み解く「15問15答」 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">2020年10月公開のモデルプレスのインタビューで、15歳の菊地姫奈が答えた一問一答15問を、要旨にまとめて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：ケーキ、弓道、漫画）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="菊地姫奈さんとの「生活リズム・好み」共通点チェック"
+    intro="上の「15問15答」で語られた5つの傾向について、自分に近いほうを選ぶと、菊地姫奈さんの回答との一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。菊地姫奈さんの回答（早起きが得意／甘いもの好き／漫画・アニメ好き／生ものときのこが苦手／食べ過ぎたらジョギング）との一致を確認できます。"
+  />
+</section>
+
+{/* SOURCES */}
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されている雑誌記事・インタビュー・ニュース報道をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典記事公開時点の記録に基づきます。身長・サイズは時期により公称値が異なります。</p>
+  </div>
+  <ul class="source-list">
+    <li>モデルプレス「“ミスマガ2020”菊地姫奈 インタビュー（一問一答）」（2020年10月16日）</li>
+    <li>デイリースポーツ「菊地姫奈、衣装にまさかの『ハート型の穴』最新写真集で“記憶”に残る限界突破」（2025年2月24日）</li>
+    <li>GetNavi web（TV LIFE）「菊地姫奈写真集『memory』累計5万部突破」（2025年4月5日）</li>
+    <li>講談社 書籍情報『はばたき』『memory』</li>
+    <li>ORICON NEWS（2026年2月16日）</li>
+    <li>Wikipedia「菊地姫奈」（2026年12月閲覧。クランクイン！、MANTANWEB、集英社オンライン等の記事を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

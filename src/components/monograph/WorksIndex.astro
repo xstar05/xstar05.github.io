@@ -1,0 +1,50 @@
+---
+/**
+ * FIG. 02 of a monograph page: horizontal bars of confirmed work counts.
+ * Bar length is relative to the largest count.
+ */
+interface Item {
+    label: string;
+    count: number;
+    unit: string;
+}
+
+interface Props {
+    heading: string;
+    title?: string;
+    items: Item[];
+    captionLabel?: string;
+    caption?: string;
+}
+
+const {
+    heading,
+    title = "本ページで確認できた活動の数",
+    items,
+    captionLabel = "FIG. 02 — WORKS INDEX",
+    caption = "出典に挙げた資料で確認できた件数を、最も多い項目を基準に並べたもの。網羅的な集計ではなく、本ページの記録範囲での目安。",
+} = Astro.props;
+
+const max = Math.max(...items.map((i) => i.count));
+const fillClass = (i: number) => (i === 0 ? "scent-fill" : i === items.length - 1 ? "scent-fill scent-fill-stone" : "scent-fill scent-fill-taupe");
+const labelClass = (i: number) => (i === 0 ? "label is-top" : i === items.length - 1 ? "label is-muted" : "label");
+---
+
+<figure>
+    <div class="stone-plate">
+        <span class="label">{heading}</span>
+        <h3>{title}</h3>
+        <div class="scent-bars">
+            {items.map((item, i) => (
+                <div class="scent-row">
+                    <div class="scent-row-head">
+                        <span>{i + 1}. {item.label}</span>
+                        <span class={labelClass(i)}>{item.count} {item.unit}</span>
+                    </div>
+                    <div class="scent-track"><div class={fillClass(i)} style={`--fill: ${Math.round((item.count / max) * 100)}%`}></div></div>
+                </div>
+            ))}
+        </div>
+    </div>
+    <figcaption><span class="label">{captionLabel}</span>{caption}</figcaption>
+</figure>
