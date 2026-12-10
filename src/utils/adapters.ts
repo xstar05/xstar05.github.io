@@ -4,12 +4,12 @@ function formatDate(dateValue: string | Date | undefined): string | undefined {
     if (!dateValue) return undefined;
     const date = typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
     if (isNaN(date.getTime())) return undefined;
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+    return date.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long' });
 }
 
 export function getListingItem(entry: any, collection?: string): ListingItem {
     const d = entry.data;
-    
+
     return {
         title: d.title,
         description: d.description,
@@ -24,7 +24,7 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
 
 export function getDetailItem(entry: any, collection: string): DetailItem {
     const listing = getListingItem(entry, collection);
-    
+
     return {
         ...listing,
         backHref: collection === 'posts' ? '/posts' : `/${collection}`,
