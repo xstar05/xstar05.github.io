@@ -2,7 +2,7 @@
 title: "菊地姫奈（きくち ひな）"
 date: "2026-07-26"
 description: ""
-author: "Love and Sex"
+author: "xstar05"
 tags:
   - "Actress"
   - "Model"

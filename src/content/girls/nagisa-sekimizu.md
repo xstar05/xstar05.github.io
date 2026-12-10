@@ -2,7 +2,7 @@
 title: "関水渚（せきみず なぎさ）"
 date: "2026-07-25"
 description: ""
-author: "Love and Sex"
+author: "xstar05"
 tags:
   - "Actress"
 ---

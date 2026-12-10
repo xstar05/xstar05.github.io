@@ -1,10 +1,10 @@
 import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "https://lvnsx.github.io/",
-    author: "Love and Sex",
+    website: "https://xstar05.github.io/",
+    author: "xstar05",
     desc: "Share my personal experiences.",
-    title: "Love and Sex",
+    title: "xstar05",
     ogImage: "/shannon.jpg",
     postPerPage: 5,
     favicon: "/favicon.svg",

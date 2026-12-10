@@ -15,6 +15,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: 'https://lvnsx.github.io',
+  site: 'https://xstar05.github.io',
   integrations: [sitemap(), mdx()],
 });
