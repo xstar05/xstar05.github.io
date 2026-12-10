@@ -1,5 +1,5 @@
 ---
-name: "You"
+name: "xstar05"
 avatar: "images/you_and_me.png"
 shortBio: "I like beautiful people and beautiful breasts."
 institution: "Japan"
