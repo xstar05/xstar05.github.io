@@ -1,0 +1,90 @@
+---
+/**
+ * Works archive with a category filter (from public/girls/luna.html).
+ * All items are rendered on the server; the script only toggles `hidden`,
+ * so the full list stays readable without JavaScript.
+ */
+interface ArchiveItem {
+    year: string;
+    cat: string;
+    catLabel: string;
+    title: string;
+    detail: string;
+}
+
+interface Category {
+    key: string;
+    label: string;
+}
+
+interface Props {
+    items: ArchiveItem[];
+    categories: Category[];
+    label?: string;
+    note?: string;
+}
+
+const { items, categories, label = "ARCHIVE INDEX", note = "主要な出演・掲載・作品アーカイブ" } = Astro.props;
+---
+
+<div data-archive>
+    <div class="filter-controls">
+        <div>
+            <span class="label">{label}</span>
+            <span class="label-ja filter-note">{note}（全{items.length}件）</span>
+        </div>
+        <div class="filter-group" role="group" aria-label="活動実績の絞り込み">
+            <button type="button" class="btn-atelier is-active" data-archive-cat="all" aria-pressed="true">すべて</button>
+            {categories.map((c) => (
+                <button type="button" class="btn-atelier" data-archive-cat={c.key} aria-pressed="false">{c.label}</button>
+            ))}
+        </div>
+    </div>
+
+    <div class="label-ja count-note" data-archive-count aria-live="polite">表示中: {items.length}件</div>
+    <div class="archive-grid">
+        {items.map((item) => (
+            <div class="archive-card-wrap" data-cat={item.cat}>
+                <article class="archive-entry">
+                    <div class="archive-meta">
+                        <span class="archive-tag">{item.catLabel}</span>
+                        <span class="archive-year">{item.year}</span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p class="archive-detail">{item.detail}</p>
+                </article>
+            </div>
+        ))}
+    </div>
+</div>
+
+<script>
+    // ClientRouter: run on first load and after every client-side navigation
+    document.addEventListener("astro:page-load", () => {
+        document.querySelectorAll<HTMLElement>("[data-archive]").forEach((root) => {
+            if (root.dataset.ready) return;
+            root.dataset.ready = "true";
+            const buttons = root.querySelectorAll<HTMLButtonElement>("[data-archive-cat]");
+            const cards = root.querySelectorAll<HTMLElement>(".archive-card-wrap");
+            const count = root.querySelector<HTMLElement>("[data-archive-count]");
+
+            buttons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const cat = btn.dataset.archiveCat;
+                    buttons.forEach((b) => {
+                        const active = b === btn;
+                        b.classList.toggle("is-active", active);
+                        b.setAttribute("aria-pressed", String(active));
+                    });
+                    let shown = 0;
+                    cards.forEach((card) => {
+                        const visible = cat === "all" || card.dataset.cat === cat;
+                        card.hidden = !visible;
+                        if (visible) shown++;
+                    });
+                    if (count) count.textContent = `表示中: ${shown}件`;
+                });
+            });
+        });
+    });
+</script>

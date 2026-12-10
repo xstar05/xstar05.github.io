@@ -1,0 +1,386 @@
+---
+title: "澤北るな（さわきた るな）"
+date: "2026-07-26"
+description: "アイドルグループ「スルースキルズ」の佐伯るなとしてステージに立ち、高校卒業直後の2017年春には無名の新人ながら『週刊プレイボーイ』の表紙・巻頭に大抜擢。黒髪の清楚な佇まいと「牛タンBODY」と自ら呼ぶヘルシーなプロポーション、そして公言する「においフェチ」や飾らない天然エピソードまで——澤北るなの多面的な魅力を記録したファンアーカイブ。"
+author: "Love and Sex"
+presentation: monograph
+tags:
+  - "Model"
+  - "Gravure"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+
+export const archiveCategories = [
+  { key: "magazine", label: "雑誌・グラビア" },
+  { key: "photobook", label: "写真集・カレンダー" },
+  { key: "media", label: "TV・CM・Web" },
+];
+
+export const archiveItems = [
+  { year: "2016.05", cat: "media", catLabel: "アイドル活動", title: "アイドルグループ「スルースキルズ」卒業", detail: "田村淳さんプロデュースのアイドルグループに「佐伯るな」名義で在籍し、2016年5月に卒業。その後事務所移籍を経て「澤北るな」名義で活動を開始。" },
+  { year: "2017.03", cat: "media", catLabel: "エピソード", title: "高校卒業＆「逆さま卒業証書」投稿で話題に", detail: "2017年3月5日に高校を卒業。校章にぼかしを入れつつ証書を上下逆さまに持ってTwitterに投稿し、天然かつ愛嬌のあるキャラクターが注目を集めた。" },
+  { year: "2017.04–05", cat: "media", catLabel: "Web CM", title: "グリコ「ポッキー」Web CM（#妄想ツイート）出演", detail: "「ゴールデンウィーク編」「妄想デート編」の2本に出演。同級生とのデートを疑似体験する映像で知名度を一気に広げた。" },
+  { year: "2017.05", cat: "magazine", catLabel: "雑誌・表紙", title: "『週刊プレイボーイ』表紙・巻頭グラビアで鮮烈デビュー", detail: "無名の新人ながらいきなりの表紙・巻頭大抜擢。撮影前は胸の大きさへのコンプレックスもあったが、現場の雰囲気に支えられ楽しく初グラビアをやり切った。" },
+  { year: "2017–2018", cat: "photobook", catLabel: "デジタル写真集", title: "週プレ PHOTO BOOK『超ド新人をいきなり大抜擢！』『台湾物語』", detail: "デビュー時の衝撃を収めた『超ド新人をいきなり大抜擢！』および、台湾ロケの魅力をまとめた『台湾物語』を電子書籍でリリース。" },
+  { year: "2018.03", cat: "magazine", catLabel: "雑誌・Web記事", title: "『Smart FLASH』20問20答特集（写真：野澤亘伸）", detail: "19歳当時の素顔に迫る一問一答企画。「牛タンBODY」のキャッチフレーズや「においフェチ」、タンバリン担当などの個性が広く知られる契機に。" },
+  { year: "2018.04", cat: "magazine", catLabel: "雑誌グラビア", title: "『週刊プレイボーイ』2018年4月2日号 掲載", detail: "デビュー翌年も『週刊プレイボーイ』本誌に再登場し、注目の若手グラビアアイドルとしての存在感を定着させた。" },
+  { year: "2018.05", cat: "media", catLabel: "テレビ出演", title: "読売テレビ『浜ちゃんが!』でバラエティ番組初出演", detail: "ダウンタウンの浜田雅功さんに頭を「パシーン!」と叩かれた瞬間、「やったー!」と感激し、全然痛くなかったと振り返っている。" },
+  { year: "2018.08", cat: "magazine", catLabel: "雑誌・表紙", title: "『サッカーゲームキング』Vol.80（10月号）カバーガール", detail: "人生初のサッカーユニフォームを着用（写真：Takeru Yoshida）。ロシアW杯全試合のリアルタイム観戦や乾貴士選手への注目を熱く語った。" },
+  { year: "2018.10", cat: "magazine", catLabel: "雑誌・Web記事", title: "『Smart FLASH』「わざわざ月まで行かずとも満月バストがここにある」", detail: "写真・藤本和典、ヘアメイク・まめ.による撮り下ろし。19歳から20歳へ向かう瑞々しいカットを披露した。" },
+  { year: "2018.12", cat: "magazine", catLabel: "雑誌・動画", title: "『CARトップ』2019年1月号 表紙＆WEB CARTOPスペシャル動画", detail: "自動車専門誌の表紙を飾り、動画インタビューで「クルマデートなら遊園地に行きたい」と笑顔でコメント。" },
+  { year: "2018.12", cat: "magazine", catLabel: "年間記録", title: "2018年度グラドル年間ランキング 表紙登場4回（38位グループ）", detail: "『ヤングチャンピオン』『FLASH』など各誌の表紙・グラビアを数多く飾り、年間を通して安定した活躍を見せた。" },
+  { year: "2019", cat: "photobook", catLabel: "カレンダー", title: "『澤北るな 2019年カレンダー』（壁掛け B2 CL-234）発売", detail: "自身単独のB2サイズ壁掛けカレンダーをリリースし、モデル・グラビアとしての人気を形にした。" },
+  { year: "2019.01–02", cat: "magazine", catLabel: "雑誌・表紙", title: "『FRIDAY』『ヤングガンガン』表紙＆付録ポスター、『週刊ヤングジャンプ』巻頭", detail: "2019年2/1号の『FRIDAY』掲載や『ヤングガンガン』表紙＋特大両面ポスター、さらに『週刊ヤングジャンプ』巻頭グラビアと年明けから連続登場。" },
+  { year: "2019", cat: "photobook", catLabel: "デジタル写真集", title: "FRIDAYデジタル写真集『ちょっとエッチな海合宿』＆『a-books gravure』", detail: "講談社『FRIDAY』のデジタル写真集に加え、エイベックス・マネジメント発のグラビアアンソロジー『a-books gravure ～anthology～』にも参加。" },
+  { year: "2020.04", cat: "photobook", catLabel: "デジタル写真集", title: "【デジタル限定 YJ PHOTO BOOK】『海開きが待てなくて』", detail: "集英社ヤングジャンプのデジタル写真集として展開。海を舞台にした開放的な表情を収めた一冊。" },
+];
+
+export const qaCategories = [
+  { key: "routine", label: "日常・習慣" },
+  { key: "taste", label: "趣味・好み" },
+  { key: "mind", label: "性格・価値観" },
+  { key: "love", label: "恋愛・人間関係" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "mind", q: "タレントでなかったら何になりたかった？", a: "小学生から、ネイリストに憧れていました。" },
+  { num: "Q02", cat: "taste", q: "スマホの待ち受けの写真は？", a: "元One Directionのゼイン・マリク。2年くらい待ち受けにしています。" },
+  { num: "Q03", cat: "taste", q: "最近観たなかで印象に残っている映画は？", a: "『8年越しの花嫁 奇跡の実話』。月2回は映画館に行きます。" },
+  { num: "Q04", cat: "taste", q: "私、○○フェチなんです", a: "匂いフェチ。柔軟剤が好きです。特にダウニーは外国の匂いがするので気に入っています。" },
+  { num: "Q05", cat: "routine", q: "風呂に入ったときに最初に洗うところは？", a: "顔。まずはお化粧を落とします。" },
+  { num: "Q06", cat: "mind", q: "100万円もらったらしたいことは？", a: "値段を見ずにお買い物。洋服で1万円以上かけるのに抵抗があるんです。人へのプレゼントはケチらないですけど。" },
+  { num: "Q07", cat: "routine", q: "最近買ったいちばん高い物は？", a: "洋服の福袋。それは1万1000円でした（笑）。" },
+  { num: "Q08", cat: "love", q: "コレをされると怒ります。どんなこと？", a: "あんまり怒んないですけど、妹が頻繁に私の服を借りるので、「ちょっと待って」ってなる。" },
+  { num: "Q09", cat: "taste", q: "カラオケで歌う十八番は？", a: "カラオケでは、タンバリン担当です！" },
+  { num: "Q10", cat: "love", q: "初恋はいつ？", a: "保育園年長。相手はちっちゃい元気な子でした。" },
+  { num: "Q11", cat: "taste", q: "最後の晩餐で食べたいものは？", a: "牛タン！" },
+  { num: "Q12", cat: "mind", q: "「変わっているね」と言われる部分は？", a: "笑い方。家族で私だけギャハギャハ笑ってます。" },
+  { num: "Q13", cat: "routine", q: "朝起きて最初にすることは？", a: "歯みがき。" },
+  { num: "Q14", cat: "routine", q: "最近いちばん気になったニュースは？", a: "成人式の振り袖が当日なくなっちゃったやつ。来年成人式を迎えるので、身近に感じました。" },
+  { num: "Q15", cat: "taste", q: "プロフィルに加えたい一行情報は？", a: "趣味はカメラ。かわいいものを撮るのが好きです。" },
+  { num: "Q16", cat: "routine", q: "私の弱点は○○です", a: "朝が弱い。夜もすぐ寝ちゃう。常に眠いです。" },
+  { num: "Q17", cat: "mind", q: "自分にキャッチフレーズをつけてください", a: "「牛タンBODY」。" },
+  { num: "Q18", cat: "taste", q: "いちばん夢中になったマンガは？", a: "『放課後オレンジ』。陸上の走り高跳びの話。ふだんはマンガを読まないんですけど、中学時代に走り高跳びをやっていたので、コレだけは読みました。" },
+  { num: "Q19", cat: "mind", q: "自分を色にたとえると何色？", a: "黒。あまり目立ちたくない性格です。お仕事のときも平気ではないです。" },
+  { num: "Q20", cat: "love", q: "勝負下着は持っている？", a: "なし。持ちたいと思います。いい下着を着てみたい。好きな人ができたら着てみましょう（笑）。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · MORNING", text: "朝の強さと睡眠リズムは？", choices: [{ value: "weak", label: "朝が弱く常に眠い" }, { value: "strong", label: "朝型でスッキリ起きられる" }], target: "weak", note: "澤北さんは「朝が弱い・夜もすぐ寝ちゃう・常に眠い」と回答しています。" },
+  { tag: "02 · SENSES", text: "柔軟剤や香りへのこだわりは？", choices: [{ value: "fetish", label: "かなりのにおいフェチ" }, { value: "normal", label: "あまり気にしない" }], target: "fetish", note: "柔軟剤（ダウニー）や愛犬、スコーンBBQ味の指まで嗅ぐ公言派です。" },
+  { tag: "03 · KARAOKE", text: "カラオケでの立ち位置は？", choices: [{ value: "tambourine", label: "タンバリンなど盛り上げ担当" }, { value: "singer", label: "十八番を熱唱する派" }], target: "tambourine", note: "カラオケでは歌うよりも「タンバリン担当です！」と盛り上げ役を担います。" },
+  { tag: "04 · GAMES", text: "ゲームを遊ぶならどのタイプ？", choices: [{ value: "solo", label: "競わない育成・パズル派" }, { value: "versus", label: "対戦・ランキング競争派" }], target: "solo", note: "「負けず嫌いだから負けるかもしれないゲームは最初からやらない」と語っています。" },
+  { tag: "05 · LAST SUPPER", text: "最後の晩餐に肉料理を選ぶなら？", choices: [{ value: "gyutan", label: "迷わず「牛タン」" }, { value: "other", label: "それ以外の料理" }], target: "gyutan", note: "キャッチフレーズ「牛タンBODY」の由来どおり、最後の晩餐も牛タン一択です。" },
+];
+
+{/* Layout and copy ported from public/girls/luna.html. Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">RUNA SAWAKITA — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 東京都出身・1998年11月11日生</span>
+  </div>
+  <h1 class="display">澤北るな <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">MODEL · GRAVURE · TALENT — ARCHIVE 2016–2020</span>
+  <p class="lede">アイドルグループ「スルースキルズ」の佐伯るなとしてステージに立ち、高校卒業直後の2017年春には無名の新人ながら『週刊プレイボーイ』の表紙・巻頭に大抜擢。黒髪の清楚な佇まいと「牛タンBODY」と自ら呼ぶヘルシーなプロポーション、そして公言する「においフェチ」や飾らない天然エピソードまで——澤北るなの多面的な魅力を記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1998.11.11</div>
+      <div class="note">ポッキーの日生まれ・さそり座</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">PROPORTIONS</span>
+      <div class="value">T162 / 82-58-82</div>
+      <div class="note">身長162cm・足のサイズ24cm</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; BLOOD</span>
+      <div class="value-ja">東京都 ／ A型</div>
+      <div class="note">バスケ・走り高跳び・ダンス経験</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">SELF CATCHPHRASE</span>
+      <div class="value-ja">「牛タンBODY」</div>
+      <div class="note">最後の晩餐に挙げた大好物より</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-20q">04 20Q &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+{/* SECTION 1: PROFILE & VISUAL PROPORTIONS */}
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィールと身体的特徴</span>
+    </div>
+    <h2>黒髪の清楚さとスポーツで培われた均整 <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="澤北るな基本プロフィール">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>記録データ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>名前・読み</th>
+            <td>澤北るな（さわきた・るな / Sawakita Runa）</td>
+          </tr>
+          <tr>
+            <th>旧名義</th>
+            <td>佐伯るな（アイドルグループ「スルースキルズ」時代）</td>
+          </tr>
+          <tr>
+            <th>生年月日</th>
+            <td>1998年11月11日（さそり座・寅年）</td>
+          </tr>
+          <tr>
+            <th>出身地・血液型</th>
+            <td>東京都 ／ A型</td>
+          </tr>
+          <tr>
+            <th>身長・サイズ</th>
+            <td>162cm ／ B82・W58・H82 cm ／ 靴 24cm</td>
+          </tr>
+          <tr>
+            <th>趣味</th>
+            <td>ダンス、カメラ（かわいいものを撮ること）、映画鑑賞（月2回）</td>
+          </tr>
+          <tr>
+            <th>特技・スポーツ歴</th>
+            <td>バスケットボール（小学生時代）、走り高跳び（中学・陸上）</td>
+          </tr>
+          <tr>
+            <th>好きな食べ物</th>
+            <td>牛タン（最後の晩餐にも指名）</td>
+          </tr>
+          <tr>
+            <th>所属事務所</th>
+            <td>フィットワン（後に「フィット」表記）</td>
+          </tr>
+          <tr>
+            <th>公式SNS</th>
+            <td>{"Twitter（現X）: @luna__gl ／ Instagram: @luna_9811"}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <div class="stone-plate">
+        <svg viewBox="0 0 540 330" width="100%" role="img" aria-label="澤北るな プロフィール数値とメディア活動推移の図解">
+          <line x1="56" y1="260" x2="500" y2="260" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="56" y1="200" x2="500" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="56" y1="140" x2="500" y2="140" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="56" y1="80" x2="500" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="56" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">THREE SIZES (CM)</text>
+          <text x="56" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">黄金比 82 – 58 – 82</text>
+          <rect x="74" y="102" width="24" height="158" fill="var(--data-1)"/>
+          <text x="86" y="92" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--on-surface)">82</text>
+          <text x="86" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">BUST</text>
+          <rect x="128" y="148" width="24" height="112" fill="var(--data-2)"/>
+          <text x="140" y="138" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--secondary)">58</text>
+          <text x="140" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">WAIST</text>
+          <rect x="182" y="102" width="24" height="158" fill="var(--data-1)"/>
+          <text x="194" y="92" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--on-surface)">82</text>
+          <text x="194" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">HIP</text>
+          <line x1="252" y1="30" x2="252" y2="290" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="278" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">CAREER ARC (2016–2020)</text>
+          <text x="278" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">主要な転換点と媒体展開</text>
+          <polyline points="295,215 345,145 395,95 445,112 490,130" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+          <rect x="291" y="211" width="8" height="8" fill="var(--data-3)"/>
+          <text x="295" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2016</text>
+          <text x="295" y="200" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">卒業</text>
+          <rect x="341" y="141" width="8" height="8" fill="var(--data-2)"/>
+          <text x="345" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2017</text>
+          <text x="345" y="128" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">週プレ表紙</text>
+          <rect x="391" y="91" width="8" height="8" fill="var(--data-1)"/>
+          <text x="395" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface)">2018</text>
+          <text x="395" y="79" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface)">表紙4回・TV</text>
+          <rect x="441" y="108" width="8" height="8" fill="var(--data-1)"/>
+          <text x="445" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2019</text>
+          <text x="445" y="96" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">YJ・YG・カレンダー</text>
+          <rect x="486" y="126" width="8" height="8" fill="var(--data-2)"/>
+          <text x="490" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2020</text>
+          <text x="490" y="116" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">電子写真集</text>
+          <text x="278" y="312" font-family="var(--font-body)" font-size="9.5" fill="var(--on-surface-variant)">※ 2016年のアイドル卒業から2017年春の大抜擢、2018年の各誌表紙席巻までの歩み</text>
+        </svg>
+      </div>
+      <figcaption><span class="label">FIG. 01 — PROPORTIONS &amp; TRAJECTORY</span>身長162cmに対しB82・W58・H82のバランスを誇る。ダンス（高校時代にロサンゼルスへ1週間のレッスン経験あり）やバスケットボール、走り高跳びで培われた引き締まったラインが各誌で高く評価された。</figcaption>
+    </figure>
+  </div>
+</section>
+
+{/* SECTION 2: CAREER NARRATIVE & WORKS ARCHIVE */}
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>アイドル「佐伯るな」からグラビア界を席巻するまで <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · ~2016</span>
+      <h3>スポーツ少女からアイドルへ</h3>
+      <p>小学生の頃はネイリストに憧れながらバスケットボールに打ち込み、中学時代は陸上の走り高跳びを経験。秋葉原でのアイドル活動や、ロンドンブーツ1号2号の田村淳さんがプロデュースしたグループ「スルースキルズ」では「佐伯るな」名義で活動した（2016年5月卒業）。</p>
+      <p>なお、妹の鈴山ひなさん（2000年2月11日生・身長153cm）も同じく田村淳プロデュースのアイドルユニット「KAGUYA」で緑色担当として活躍するなど、姉妹で表現の道を歩んだ。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2017 SPRING</span>
+      <h3>逆さまの卒業証書と「週プレ」大抜擢</h3>
+      <p>高校3年時のスカウト（アルバイト先／街頭でのスカウトを経て「フィットワン」に所属）を機に「澤北るな」へと改名し、モデル・女優・ソロ活動へ舵を切る。高校時代にはロサンゼルスへ1週間のダンスレッスンに赴くなど表現を磨いた。</p>
+      <p>2017年3月5日の高校卒業時には、卒業証書を逆さまに持った写真をTwitterに投稿し「最後の最後までアホ丸出し」と自虐してファンを和ませた。その直後の4月末にはグリコ「ポッキー」Web CM（妄想ツイート）に出演し、5月には無名の新人ながら『週刊プレイボーイ』表紙・巻頭グラビアに大抜擢され鮮烈なデビューを飾った。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2018–2020</span>
+      <h3>各誌表紙席巻、バラエティと写真集</h3>
+      <p>学生時代は胸の大きさがコンプレックスで海やプールでは羽織って隠していたというが、初グラビアの楽しさを経て各誌へ飛躍。2018年5月には読売テレビ『浜ちゃんが!』でバラエティ初出演を果たし、ダウンタウンの浜田雅功さんに頭を「パシーン!」と叩かれて「やったー!」と喜んだ逸話を残す。</p>
+      <p>『サッカーゲームキング』カバーガールではロシアW杯全試合リアルタイム観戦の熱量や乾貴士選手への憧れを語り、『CARトップ』表紙や2019年カレンダー、さらに『週プレ』『FRIDAY』『ヤングジャンプ』のデジタル写真集を次々と発表した。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+{/* SECTION 3: PERSONALITY, CATCHPHRASE & QUIRKS */}
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>「牛タンBODY」と「においフェチ」が映す等身大のギャップ <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「自分を色にたとえると『黒』。あまり目立ちたくない性格です。お仕事のときも平気ではないです——でも、家族のなかでは私だけギャハギャハ笑っています」</div>
+    <div class="quote-source">Smart FLASH『20問20答』（2018年3月）インタビュー回答より再構成</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>公言する「においフェチ」の独特な世界</h3>
+      <p>グラビアでの大人びた視線とは裏腹に、複数のインタビューで繰り返し語られているのが筋金入りの「においフェチ」である。柔軟剤（とくに外国の香りがするダウニー）や、飼っている愛犬のにおいを嗅ぐと心が落ち着くという。</p>
+      <p>さらにファンを驚かせたのは、運動後の靴下や靴のにおい、そして「一番好きなにおい」として挙げた<strong>スナック菓子『スコーン』のBBQ味を触った指のにおい</strong>だ。この飾らない告白は、清楚なビジュアルとの強烈な「ギャップ萌え」として大きな話題を呼んだ。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">FOOD &amp; BODY</span>
+          <h3>「牛タンBODY」の由来</h3>
+          <p class="trait-text">自身にキャッチフレーズをつけるなら「牛タンBODY」。最後の晩餐で食べたいものも「牛タン」と即答しており、公式Twitterでも食べ物の話題が多い親しみやすい食通の一面を持つ。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">COMPETITIVE SPIRIT</span>
+          <h3>負けず嫌いゆえの「非競争」</h3>
+          <p class="trait-text">ゲームはパズルや育成系など「誰とも競わないもの」を好む。理由は「負けず嫌いだから、負けるかもしれないゲームは最初からやらない」。小学生時代は『オシャレ魔女 ラブandベリー』に熱中した。</p>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <div class="stone-plate">
+        <span class="label">SCENT OBSESSIONS — INDEX</span>
+        <h3>インタビューで語られた「落ち着く・好きなにおい」</h3>
+        <div class="scent-bars">
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>1. スコーン BBQ味を触った指</span>
+              <span class="label is-top">NO.1 FAVORITE</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill" style="--fill: 100%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>2. 柔軟剤（特にダウニー／外国の匂い）</span>
+              <span class="label">DAILY</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="--fill: 84%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>3. 飼っている愛犬のにおい</span>
+              <span class="label">CALMING</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="--fill: 78%"></div></div>
+          </div>
+          <div class="scent-row">
+            <div class="scent-row-head">
+              <span>4. 運動後の靴下・靴のにおい</span>
+              <span class="label is-muted">UNIQUE</span>
+            </div>
+            <div class="scent-track"><div class="scent-fill scent-fill-stone" style="--fill: 66%"></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="label">FIG. 02 — PERSONALITY NOTES</span>『週刊プレイボーイ』および『Smart FLASH』インタビューにて語られた嗜好の記録。バーは「一番好き」と明言されたものを基準に序列を視覚化したもの。</figcaption>
+    </figure>
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">KARAOKE ROLE</span>
+      <h3>歌より「タンバリン担当」</h3>
+      <p class="trait-text">カラオケの十八番を尋ねられると「タンバリン担当です!」と回答。人見知りで少人数向きな一方、場を盛り上げるサービス精神も持ち合わせる。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">VALUE &amp; GIFT</span>
+      <h3>堅実な服選びと気前の良さ</h3>
+      <p class="trait-text">普段は洋服に1万円以上かけるのに抵抗があり、最近買った最高額は1万1000円の福袋。ただし「人へのプレゼントはケチらない」という誠実な一面がある。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">SISTERLY BOND</span>
+      <h3>妹に服を借りられる日常</h3>
+      <p class="trait-text">めったに怒らない性格だが、妹（鈴山ひなさん）が頻繁に自分の服を借りていくときは、思わず「ちょっと待って」と声をかけるという微笑ましい姉妹関係。</p>
+    </div>
+  </div>
+</section>
+
+{/* SECTION 4: 20 QUESTIONS ARCHIVE & FAN AFFINITY CHECK */}
+<section id="sec-20q" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">20問20答＆パーソナリティ照合</span>
+    </div>
+    <h2>素顔を読み解く「20問20答」完全収録 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">2018年3月公開の『Smart FLASH』企画にて19歳の澤北るなが回答した「20問20答」をすべて収録。カテゴリやキーワードで素顔を検索できるほか、後半の共通点チェックで自身のライフスタイルとの重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：牛タン、ダウニー、映画）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="澤北るなさんとの「生活リズム・嗜好」共通点チェック"
+    intro="上記の「20問20答」およびインタビューで語られた5つのライフスタイルについて、あなた自身の傾向を選ぶと、澤北るなの公式回答との一致度と解説が表示されます。"
+    placeholder="ボタンからご自身の傾向を選択してください。澤北るなさんのインタビュー記録（朝は弱い／ダウニー等のにおいフェチ／タンバリン担当／競わないゲーム派／最後の晩餐は牛タン）との一致ポイントを確認できます。"
+  />
+</section>
+
+{/* SOURCES (luna.html footer.colophon) */}
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されている雑誌記事・インタビュー・ニュース報道をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典記事公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>Smart FLASH（光文社）「澤北るな『自分のキャッチフレーズは牛タンBODY』」（2018年3月9日）</li>
+    <li>Smart FLASH「澤北るな『わざわざ月まで行かずとも満月バストがここにある』」（2018年10月29日）</li>
+    <li>サッカーキング / サッカーゲームキング Vol.80「澤北るな『ロシア・ワールドカップでは選手の涙にグッときました』」（2018年8月31日）</li>
+    <li>WEB CARTOP / livedoorニュース「クルマデートで遊園地に行きたい！ CARトップ1月号表紙」（2018年12月11日）</li>
+    <li>エキサイトニュース「澤北るな プロフィール」（2021年3月9日更新）</li>
+    <li>グラビア週刊誌「デジタル限定 YJ PHOTO BOOK『海開きが待てなくて』」（2020年4月19日）</li>
+    <li>サマーネット「澤北るなのwikiや学歴(高校)を調査!」（2017–2018年）</li>
+    <li>その他：週刊プレイボーイ、ヤングガンガン、FRIDAYデジタル写真集、アメーバブログ掲載情報</li>
+  </ul>
+</section>
+
+<MonographReveal />

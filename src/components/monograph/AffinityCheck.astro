@@ -1,0 +1,140 @@
+---
+/**
+ * "How much do you have in common?" check (from public/girls/luna.html).
+ * Each question has two choices; `target` is the subject's own answer.
+ */
+interface Choice {
+    value: string;
+    label: string;
+}
+
+interface Question {
+    tag: string;
+    text: string;
+    choices: Choice[];
+    target: string;
+    note: string;
+}
+
+interface Props {
+    questions: Question[];
+    title: string;
+    intro: string;
+    placeholder: string;
+    label?: string;
+}
+
+const { questions, title, intro, placeholder, label = "INTERACTIVE CHECK — AFFINITY INDEX" } = Astro.props;
+const total = questions.length;
+---
+
+<div class="affinity-panel" data-affinity data-placeholder={placeholder}>
+    <span class="label">{label}</span>
+    <h3>{title}</h3>
+    <p>{intro}</p>
+
+    <div class="affinity-questions">
+        {questions.map((q, i) => (
+            <div class="affinity-q-block" data-q={i} data-target={q.target} data-note={q.note}>
+                <span class="label">{q.tag}</span>
+                <span class="affinity-q-text">{q.text}</span>
+                <div class="affinity-choices" role="group" aria-label={q.text}>
+                    {q.choices.map((c) => (
+                        <button type="button" class="choice-btn" data-val={c.value} aria-pressed="false">{c.label}</button>
+                    ))}
+                </div>
+            </div>
+        ))}
+    </div>
+
+    <div class="affinity-result">
+        <div>
+            <span class="label">MATCH SCORE</span>
+            <div class="affinity-score" data-affinity-score aria-live="polite">0 / {total}</div>
+            <div class="label-ja affinity-status" data-affinity-status>{total}つの質問を選択すると結果が表示されます</div>
+            <button type="button" class="btn-atelier" data-affinity-reset>選択をリセット</button>
+        </div>
+        <div class="affinity-breakdown" data-affinity-breakdown>{placeholder}</div>
+    </div>
+</div>
+
+<script>
+    // ClientRouter: run on first load and after every client-side navigation
+    document.addEventListener("astro:page-load", () => {
+        document.querySelectorAll<HTMLElement>("[data-affinity]").forEach((root) => {
+            if (root.dataset.ready) return;
+            root.dataset.ready = "true";
+            const blocks = Array.from(root.querySelectorAll<HTMLElement>("[data-q]"));
+            const scoreEl = root.querySelector<HTMLElement>("[data-affinity-score]");
+            const statusEl = root.querySelector<HTMLElement>("[data-affinity-status]");
+            const breakdownEl = root.querySelector<HTMLElement>("[data-affinity-breakdown]");
+            const resetBtn = root.querySelector<HTMLButtonElement>("[data-affinity-reset]");
+            const placeholder = root.dataset.placeholder ?? "";
+            const total = blocks.length;
+            const state: (string | null)[] = blocks.map(() => null);
+
+            const update = () => {
+                if (!scoreEl || !statusEl || !breakdownEl) return;
+                let answered = 0;
+                let matched = 0;
+                breakdownEl.replaceChildren();
+
+                blocks.forEach((block, i) => {
+                    const value = state[i];
+                    if (value === null) return;
+                    answered++;
+                    const isMatch = value === block.dataset.target;
+                    if (isMatch) matched++;
+
+                    if (breakdownEl.childNodes.length > 0) breakdownEl.append(document.createElement("br"));
+                    const head = document.createElement("strong");
+                    head.textContent = `${String(i + 1).padStart(2, "0")} [${isMatch ? "一致" : "相違"}]`;
+                    breakdownEl.append(head, `：${block.dataset.note ?? ""}`);
+                });
+
+                scoreEl.textContent = `${matched} / ${total}`;
+
+                if (answered === 0) {
+                    statusEl.textContent = `${total}つの質問を選択すると結果が表示されます`;
+                    breakdownEl.textContent = placeholder;
+                    return;
+                }
+
+                const ratio = matched / total;
+                if (answered < total) {
+                    statusEl.textContent = `現在 ${answered} / ${total} 項目を回答済み（一致 ${matched} 件）`;
+                } else if (ratio >= 0.8) {
+                    statusEl.textContent = "シンクロ率 80%超 — 等身大の感覚が驚くほど近いタイプです";
+                } else if (ratio >= 0.4) {
+                    statusEl.textContent = "共通点あり — バランスの良い親和性です";
+                } else {
+                    statusEl.textContent = "対照的なライフスタイル — 互いのギャップを楽しめる関係です";
+                }
+            };
+
+            blocks.forEach((block, i) => {
+                const buttons = block.querySelectorAll<HTMLButtonElement>(".choice-btn");
+                buttons.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        state[i] = btn.dataset.val ?? null;
+                        buttons.forEach((b) => {
+                            const selected = b === btn;
+                            b.classList.toggle("is-selected", selected);
+                            b.setAttribute("aria-pressed", String(selected));
+                        });
+                        update();
+                    });
+                });
+            });
+
+            resetBtn?.addEventListener("click", () => {
+                state.fill(null);
+                root.querySelectorAll<HTMLButtonElement>(".choice-btn").forEach((b) => {
+                    b.classList.remove("is-selected");
+                    b.setAttribute("aria-pressed", "false");
+                });
+                update();
+            });
+        });
+    });
+</script>

@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import BaseDetail from "../../layouts/BaseDetail.astro";
+import { PAGES } from "../../config";
+
+if (PAGES.girls.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+export async function getStaticPaths() {
+    if (PAGES.girls.isActive === false) return [];
+    const girls = await getCollection("girls");
+    return girls.map((girl: any) => ({
+        params: { id: girl.id },
+        props: { girl },
+    }));
+}
+
+const { id } = Astro.params;
+---
+
+<BaseDetail collection="girls" id={id} />

@@ -1,0 +1,120 @@
+---
+/**
+ * Q&A list with category filter and keyword search (from public/girls/luna.html).
+ * All items are rendered on the server; the script only toggles `hidden`.
+ */
+interface QAItem {
+    num: string;
+    cat: string;
+    q: string;
+    a: string;
+}
+
+interface Category {
+    key: string;
+    label: string;
+}
+
+interface Props {
+    items: QAItem[];
+    categories: Category[];
+    searchLabel?: string;
+}
+
+const { items, categories, searchLabel = "キーワード検索" } = Astro.props;
+const inputId = `qa-search-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div data-qa>
+    <div class="filter-controls">
+        <div class="filter-group" role="group" aria-label="カテゴリの絞り込み">
+            <button type="button" class="btn-atelier is-active" data-qa-cat="all" aria-pressed="true">すべて ({items.length})</button>
+            {categories.map((c) => (
+                <button type="button" class="btn-atelier" data-qa-cat={c.key} aria-pressed="false">{c.label}</button>
+            ))}
+        </div>
+
+        <div class="input-field-wrap">
+            <label for={inputId} class="label-ja">{searchLabel}</label>
+            <input id={inputId} type="search" class="input-atelier" placeholder="語句を入力して絞り込み" data-qa-search />
+        </div>
+    </div>
+
+    <div class="label-ja count-note" data-qa-count aria-live="polite">表示中: {items.length}件</div>
+    <div class="qa-grid">
+        {items.map((item) => (
+            <article class="qa-item" data-cat={item.cat}>
+                <span class="qa-q-num">{item.num}</span>
+                <div class="qa-q-text">{item.q}</div>
+                <div class="qa-a-text">{item.a}</div>
+            </article>
+        ))}
+        <div class="empty-state" data-qa-empty hidden>
+            <p data-qa-empty-text></p>
+            <button type="button" class="btn-atelier" data-qa-reset>検索と絞り込みをリセット</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ClientRouter: run on first load and after every client-side navigation
+    document.addEventListener("astro:page-load", () => {
+        document.querySelectorAll<HTMLElement>("[data-qa]").forEach((root) => {
+            if (root.dataset.ready) return;
+            root.dataset.ready = "true";
+            const buttons = root.querySelectorAll<HTMLButtonElement>("[data-qa-cat]");
+            const items = root.querySelectorAll<HTMLElement>(".qa-item");
+            const input = root.querySelector<HTMLInputElement>("[data-qa-search]");
+            const count = root.querySelector<HTMLElement>("[data-qa-count]");
+            const empty = root.querySelector<HTMLElement>("[data-qa-empty]");
+            const emptyText = root.querySelector<HTMLElement>("[data-qa-empty-text]");
+            const reset = root.querySelector<HTMLButtonElement>("[data-qa-reset]");
+
+            let cat = "all";
+
+            const setActive = (target: string) => {
+                buttons.forEach((b) => {
+                    const active = b.dataset.qaCat === target;
+                    b.classList.toggle("is-active", active);
+                    b.setAttribute("aria-pressed", String(active));
+                });
+            };
+
+            const render = () => {
+                const query = (input?.value ?? "").trim().toLowerCase();
+                let shown = 0;
+                items.forEach((item) => {
+                    const matchCat = cat === "all" || item.dataset.cat === cat;
+                    const matchText = !query || (item.textContent ?? "").toLowerCase().includes(query);
+                    const visible = matchCat && matchText;
+                    item.hidden = !visible;
+                    if (visible) shown++;
+                });
+                if (count) count.textContent = `表示中: ${shown}件`;
+                if (empty) empty.hidden = shown > 0;
+                if (emptyText && shown === 0) {
+                    emptyText.textContent = query
+                        ? `「${input?.value ?? ""}」に一致する質問が見つかりませんでした。`
+                        : "一致する質問が見つかりませんでした。";
+                }
+            };
+
+            buttons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    cat = btn.dataset.qaCat ?? "all";
+                    setActive(cat);
+                    render();
+                });
+            });
+
+            input?.addEventListener("input", render);
+
+            reset?.addEventListener("click", () => {
+                cat = "all";
+                if (input) input.value = "";
+                setActive(cat);
+                render();
+            });
+        });
+    });
+</script>

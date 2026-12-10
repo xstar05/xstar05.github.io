@@ -1,0 +1,51 @@
+---
+import { getEntry, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGES } from "../config";
+
+// Load bio content
+const bioEntry = await getEntry("bio", "bio");
+const bio = bioEntry?.data;
+const { Content: BioContent } = bioEntry
+	? await render(bioEntry)
+	: { Content: null };
+---
+
+<BaseLayout title={PAGES.home.title}>
+	<section class="profile-hero">
+		<div class="profile-hero-text">
+			{PAGES.home.title && (
+				<span class="label">{PAGES.home.title}</span>
+			)}
+			{bio?.name && <h1 class="display mt-4">{bio.name}</h1>}
+			{bio?.institution && (
+				<span class="label kicker">{bio.institution}</span>
+			)}
+			{bio?.shortBio && <p class="lede">{bio.shortBio}</p>}
+			{PAGES.home.subtitle && (
+				<p class="page-subtitle">{PAGES.home.subtitle}</p>
+			)}
+		</div>
+		{bio?.avatar && (
+			<figure class="profile-hero-figure">
+				<Image
+					src={`/${bio.avatar}`}
+					alt={`Avatar of ${bio.name}`}
+					width={320}
+					height={320}
+					densities={[1.5, 2]}
+					format="webp"
+					class="profile-avatar"
+					loading="eager"
+				/>
+			</figure>
+		)}
+	</section>
+
+	<section class="editorial-section">
+		<div class="prose">
+			{BioContent ? <BioContent /> : <p>Loading bio...</p>}
+		</div>
+	</section>
+</BaseLayout>

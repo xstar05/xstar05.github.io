@@ -1,0 +1,33 @@
+---
+import { SITE, SOCIALS, SOCIAL_ICONS } from "../../config";
+import Icon from "../ui/Icon.astro";
+import Navbar from "./Navbar.astro";
+
+const activeSocials = SOCIALS.filter((s) => s.isActive);
+---
+
+<header class="site-header">
+    <div class="top-meta-bar">
+        <a href="/" class="label site-title">{SITE.title}</a>
+        <div class="flex items-center gap-3 flex-wrap">
+            <span class="label-ja max-md:hidden">{SITE.desc}</span>
+            {activeSocials.length > 0 && (
+                <div class="flex items-center gap-1">
+                    {activeSocials.map((social) => (
+                        <a
+                            href={social.href}
+                            aria-label={social.linkTitle}
+                            title={social.linkTitle}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="social-link"
+                        >
+                            <Icon name={SOCIAL_ICONS[social.name] || social.name} size={18} />
+                        </a>
+                    ))}
+                </div>
+            )}
+        </div>
+    </div>
+    <Navbar />
+</header>

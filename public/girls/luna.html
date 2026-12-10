@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="atelier">
+<title>澤北るな — ファンアーカイブ・モノグラフ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Atelier tokens */
+  --background: #fafaf8;
+  --surface-container-low: #ece8e1;
+  --surface-container: #e5e0d8;
+  --surface-container-high: #ddd7cd;
+
+  --on-surface: #111111;
+  --on-surface-variant: #5b5752;
+
+  --outline: #111111;
+  --outline-variant: #d8d3cb;
+
+  --primary: #111111;
+  --on-primary: #fafaf8;
+  --primary-container: #ece8e1;
+  --on-primary-container: #111111;
+  --secondary: #7a5c48;
+  --tertiary: #a89c8c;
+  --error: #9a2b22;
+  --on-error: #fafaf8;
+
+  --data-1: #111111;
+  --data-2: #7a5c48;
+  --data-3: #948a7d;
+  --data-4: #55657a;
+  --data-context: #cfc9bf;
+
+  --font-headline: 'Noto Serif JP', 'Bodoni Moda', serif;
+  --font-display-latin: 'Bodoni Moda', 'Noto Serif JP', serif;
+  --font-body: 'Noto Sans JP', 'Jost', sans-serif;
+  --font-label: 'Jost', 'Noto Sans JP', sans-serif;
+
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  --rule-ink: 1px solid var(--outline);
+  --rule-stone: 1px solid var(--outline-variant);
+  --label-tracking: 0.22em;
+
+  /* 2. Shared foundation tokens */
+  --positive: #3f6246;
+  --warning: #8c6628;
+  --focus: var(--primary);
+
+  /* Narrative type scale */
+  --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.5rem);
+  --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.375rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.09375rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--body-size);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  border-radius: var(--rounded);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography & Atelier treatments */
+.label {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface);
+}
+.label-ja {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--label-size);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--secondary);
+}
+.kicker {
+  color: var(--secondary);
+  margin-top: var(--space-sm);
+  display: block;
+}
+
+.display {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--on-surface);
+}
+.display .latin-em {
+  font-family: var(--font-display-latin);
+  font-style: italic;
+  font-weight: 400;
+}
+
+h2 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--on-surface);
+}
+h2 .latin-em {
+  font-family: var(--font-display-latin);
+  font-style: italic;
+}
+
+h3 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--subhead-size);
+  line-height: 1.35;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+p {
+  margin: 0 0 var(--space-md);
+  max-width: 65ch;
+  color: var(--on-surface);
+}
+p:last-child { margin-bottom: 0; }
+
+.lede {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  line-height: 1.7;
+  max-width: 58ch;
+  color: var(--on-surface);
+  margin-top: var(--space-lg);
+}
+
+/* Header & Gallery Nav */
+.site-header {
+  border-bottom: var(--rule-ink);
+  padding-bottom: var(--space-xl);
+}
+.top-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-stone);
+  padding: var(--space-sm) 0;
+  margin-bottom: var(--space-xl);
+}
+.toc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--rule-stone);
+}
+.toc-link {
+  color: var(--on-surface);
+  text-decoration: none;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: var(--space-sm) 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.toc-link:hover, .toc-link:focus-visible {
+  color: var(--secondary);
+  border-bottom-color: var(--secondary);
+}
+
+/* Ruled-top Key Figures */
+.key-figures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.ruled-top {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-sm);
+  background: transparent;
+}
+.ruled-top .value {
+  font-family: var(--font-display-latin);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+  margin-top: var(--space-xs);
+  color: var(--on-surface);
+}
+.ruled-top .value-ja {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  line-height: 1.25;
+  margin-top: var(--space-xs);
+  color: var(--on-surface);
+}
+.ruled-top .note {
+  color: var(--secondary);
+  font-size: 0.875rem;
+  margin-top: var(--space-xs);
+}
+
+/* Section Layout & Asymmetry */
+.editorial-section {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-xl);
+}
+.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  align-items: start;
+}
+.section-index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.asymmetric-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+.asymmetric-split-reverse {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+/* Atelier Table */
+.atelier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.atelier-table th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: var(--label-size);
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: var(--rule-stone);
+  width: 34%;
+  vertical-align: top;
+}
+.atelier-table td {
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-stone);
+  color: var(--on-surface);
+  vertical-align: top;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.atelier-table thead th {
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  color: var(--on-surface);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+
+/* Exhibition Figure & Caption */
+figure {
+  margin: 0;
+}
+figcaption {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-sm);
+  margin-top: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+figcaption .label {
+  display: block;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+
+/* Stone Plate (rare panel for interactive object / comparison) */
+.stone-plate {
+  background-color: var(--surface-container-low);
+  padding: var(--space-lg);
+}
+.stone-plate-deep {
+  background-color: var(--surface-container);
+  padding: var(--space-lg);
+}
+
+/* Career Story & Interactive Filter Bar */
+.story-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+.story-chapter {
+  border-top: var(--rule-stone);
+  padding-top: var(--space-md);
+}
+.story-chapter h3 {
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-stone);
+  padding: var(--space-md) 0;
+  margin-bottom: var(--space-lg);
+}
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Atelier Buttons */
+.btn-atelier {
+  appearance: none;
+  background: transparent;
+  color: var(--on-surface);
+  border: var(--rule-ink);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.btn-atelier:hover {
+  background-color: var(--surface-container-high);
+}
+.btn-atelier.is-active, .btn-atelier-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: var(--rule-ink);
+}
+.btn-atelier-primary:hover {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+/* Input underline style (Atelier) */
+.input-field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 240px;
+}
+.input-atelier {
+  background: transparent;
+  border: none;
+  border-bottom: var(--rule-ink);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  padding: var(--space-sm) 0;
+  min-height: 44px;
+  width: 100%;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.input-atelier:focus {
+  outline: none;
+  border-bottom: 2px solid var(--secondary);
+}
+
+/* Archive Grid */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.archive-card-wrap {
+  container-type: inline-size;
+}
+.archive-entry {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.archive-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.archive-tag {
+  color: var(--secondary);
+  font-size: var(--label-size);
+  font-family: var(--font-label);
+  letter-spacing: 0.08em;
+}
+.archive-year {
+  font-family: var(--font-display-latin);
+  font-size: 0.9375rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface-variant);
+}
+
+/* Personality & Scent Ranking */
+.trait-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+.quote-callout {
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-stone);
+  padding: var(--space-lg) 0;
+  margin: var(--space-xl) 0;
+}
+.quote-text {
+  font-family: var(--font-headline);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  line-height: 1.45;
+  color: var(--on-surface);
+  max-width: 44ch;
+}
+.quote-source {
+  margin-top: var(--space-sm);
+  color: var(--secondary);
+  font-size: 0.875rem;
+}
+
+/* Scent preference bars */
+.scent-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.scent-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.scent-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.scent-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--outline-variant);
+  position: relative;
+}
+.scent-fill {
+  height: 100%;
+  background-color: var(--data-1);
+}
+.scent-fill-taupe {
+  background-color: var(--data-2);
+}
+.scent-fill-stone {
+  background-color: var(--data-3);
+}
+
+/* 20Q20A Grid */
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg) var(--space-xl);
+}
+.qa-item {
+  border-top: var(--rule-stone);
+  padding-top: var(--space-md);
+}
+.qa-q-num {
+  font-family: var(--font-display-latin);
+  font-size: 0.875rem;
+  color: var(--secondary);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+.qa-q-text {
+  font-weight: 500;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+.qa-a-text {
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.empty-state {
+  border-top: var(--rule-ink);
+  padding: var(--space-xl) 0;
+  color: var(--on-surface-variant);
+}
+
+/* Affinity Check (Interactive Section) */
+.affinity-panel {
+  background-color: var(--surface-container-low);
+  padding: var(--space-xl);
+  border-top: var(--rule-ink);
+  margin-top: var(--space-2xl);
+}
+.affinity-questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.affinity-q-block {
+  border-top: var(--rule-stone);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.affinity-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.choice-btn {
+  appearance: none;
+  background: var(--background);
+  border: var(--rule-stone);
+  color: var(--on-surface);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.choice-btn:hover {
+  background-color: var(--surface-container-high);
+}
+.choice-btn.is-selected {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.affinity-result {
+  margin-top: var(--space-xl);
+  border-top: var(--rule-ink);
+  padding-top: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Footer / Colophon */
+.colophon {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-xl);
+}
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm) var(--space-lg);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.source-list li {
+  border-bottom: var(--rule-stone);
+  padding-bottom: var(--space-xs);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@container (max-width: 340px) {
+  .archive-meta { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 820px) {
+  .section-header,
+  .asymmetric-split,
+  .asymmetric-split-reverse,
+  .affinity-result,
+  .colophon {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .affinity-panel,
+  .stone-plate {
+    padding: var(--space-md);
+  }
+  .toc-nav {
+    gap: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+  <!-- HEADER / EXHIBITION OPENER -->
+  <header class="site-header">
+    <div class="top-meta-bar">
+      <span class="label">RUNA SAWAKITA — EDITORIAL FAN MONOGRAPH</span>
+      <span class="label-ja">独立ファン編集アーカイブ ／ 東京都出身・1998年11月11日生</span>
+    </div>
+
+    <h1 class="display">澤北るな <span class="latin-em">Monograph</span></h1>
+    <span class="label kicker">MODEL · GRAVURE · TALENT — ARCHIVE 2016–2020</span>
+
+    <p class="lede">
+      アイドルグループ「スルースキルズ」の佐伯るなとしてステージに立ち、高校卒業直後の2017年春には無名の新人ながら『週刊プレイボーイ』の表紙・巻頭に大抜擢。黒髪の清楚な佇まいと「牛タンBODY」と自ら呼ぶヘルシーなプロポーション、そして公言する「においフェチ」や飾らない天然エピソードまで——澤北るなの多面的な魅力を記録したファンアーカイブ。
+    </p>
+
+    <div class="key-figures-grid">
+      <div class="ruled-top">
+        <span class="label">BIRTHDATE</span>
+        <div class="value">1998.11.11</div>
+        <div class="note">ポッキーの日生まれ・さそり座</div>
+      </div>
+      <div class="ruled-top">
+        <span class="label">PROPORTIONS</span>
+        <div class="value">T162 / 82-58-82</div>
+        <div class="note">身長162cm・足のサイズ24cm</div>
+      </div>
+      <div class="ruled-top">
+        <span class="label">ORIGINS &amp; BLOOD</span>
+        <div class="value-ja">東京都 ／ A型</div>
+        <div class="note">バスケ・走り高跳び・ダンス経験</div>
+      </div>
+      <div class="ruled-top">
+        <span class="label">SELF CATCHPHRASE</span>
+        <div class="value-ja">「牛タンBODY」</div>
+        <div class="note">最後の晩餐に挙げた大好物より</div>
+      </div>
+    </div>
+
+    <nav class="toc-nav" aria-label="ページ内目次">
+      <a class="toc-link" href="#sec-profile">01 Profile</a>
+      <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+      <a class="toc-link" href="#sec-personality">03 Personality</a>
+      <a class="toc-link" href="#sec-20q">04 20Q &amp; Affinity</a>
+      <a class="toc-link" href="#sec-sources">05 Sources</a>
+    </nav>
+  </header>
+
+  <!-- SECTION 1: PROFILE & VISUAL PROPORTIONS -->
+  <section id="sec-profile" class="editorial-section reveal">
+    <div class="section-header">
+      <div class="section-index">
+        <span class="label">SECTION 01</span>
+        <span class="label-ja">基本プロフィールと身体的特徴</span>
+      </div>
+      <h2>黒髪の清楚さとスポーツで培われた均整 <span class="latin-em">Dossier</span></h2>
+    </div>
+
+    <div class="asymmetric-split">
+      <div>
+        <table class="atelier-table" aria-label="澤北るな基本プロフィール">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>記録データ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>名前・読み</th>
+              <td>澤北るな（さわきた・るな / Sawakita Runa）</td>
+            </tr>
+            <tr>
+              <th>旧名義</th>
+              <td>佐伯るな（アイドルグループ「スルースキルズ」時代）</td>
+            </tr>
+            <tr>
+              <th>生年月日</th>
+              <td>1998年11月11日（さそり座・寅年）</td>
+            </tr>
+            <tr>
+              <th>出身地・血液型</th>
+              <td>東京都 ／ A型</td>
+            </tr>
+            <tr>
+              <th>身長・サイズ</th>
+              <td>162cm ／ B82・W58・H82 cm ／ 靴 24cm</td>
+            </tr>
+            <tr>
+              <th>趣味</th>
+              <td>ダンス、カメラ（かわいいものを撮ること）、映画鑑賞（月2回）</td>
+            </tr>
+            <tr>
+              <th>特技・スポーツ歴</th>
+              <td>バスケットボール（小学生時代）、走り高跳び（中学・陸上）</td>
+            </tr>
+            <tr>
+              <th>好きな食べ物</th>
+              <td>牛タン（最後の晩餐にも指名）</td>
+            </tr>
+            <tr>
+              <th>所属事務所</th>
+              <td>フィットワン（後に「フィット」表記）</td>
+            </tr>
+            <tr>
+              <th>公式SNS</th>
+              <td>Twitter（現X）: @luna__gl ／ Instagram: @luna_9811</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <div class="stone-plate">
+          <svg viewBox="0 0 540 330" width="100%" role="img" aria-label="澤北るな プロフィール数値とメディア活動推移の図解">
+            <!-- Gridlines (Atelier thin stone hairlines) -->
+            <line x1="56" y1="260" x2="500" y2="260" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="56" y1="200" x2="500" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="56" y1="140" x2="500" y2="140" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="56" y1="80" x2="500" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Left Chart: Proportions (B82 / W58 / H82) -->
+            <text x="56" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">THREE SIZES (CM)</text>
+            <text x="56" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">黄金比 82 – 58 – 82</text>
+
+            <!-- Bust 82 -->
+            <rect x="74" y="102" width="24" height="158" fill="var(--data-1)"/>
+            <text x="86" y="92" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--on-surface)">82</text>
+            <text x="86" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">BUST</text>
+
+            <!-- Waist 58 -->
+            <rect x="128" y="148" width="24" height="112" fill="var(--data-2)"/>
+            <text x="140" y="138" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--secondary)">58</text>
+            <text x="140" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">WAIST</text>
+
+            <!-- Hip 82 -->
+            <rect x="182" y="102" width="24" height="158" fill="var(--data-1)"/>
+            <text x="194" y="92" text-anchor="middle" font-family="var(--font-display-latin)" font-size="13" fill="var(--on-surface)">82</text>
+            <text x="194" y="278" text-anchor="middle" font-family="var(--font-label)" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">HIP</text>
+
+            <!-- Vertical Divider -->
+            <line x1="252" y1="30" x2="252" y2="290" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Right Chart: Activity Arc 2016-2020 -->
+            <text x="278" y="34" font-family="var(--font-label)" font-size="10" letter-spacing="2" fill="var(--secondary)">CAREER ARC (2016–2020)</text>
+            <text x="278" y="50" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)">主要な転換点と媒体展開</text>
+
+            <!-- Polyline connecting milestones -->
+            <polyline points="295,215 345,145 395,95 445,112 490,130" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+
+            <!-- Nodes (square Atelier markers) -->
+            <rect x="291" y="211" width="8" height="8" fill="var(--data-3)"/>
+            <text x="295" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2016</text>
+            <text x="295" y="200" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">卒業</text>
+
+            <rect x="341" y="141" width="8" height="8" fill="var(--data-2)"/>
+            <text x="345" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2017</text>
+            <text x="345" y="128" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">週プレ表紙</text>
+
+            <rect x="391" y="91" width="8" height="8" fill="var(--data-1)"/>
+            <text x="395" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface)">2018</text>
+            <text x="395" y="79" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface)">表紙4回・TV</text>
+
+            <rect x="441" y="108" width="8" height="8" fill="var(--data-1)"/>
+            <text x="445" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2019</text>
+            <text x="445" y="96" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">YJ・YG・カレンダー</text>
+
+            <rect x="486" y="126" width="8" height="8" fill="var(--data-2)"/>
+            <text x="490" y="278" text-anchor="middle" font-family="var(--font-display-latin)" font-size="11" fill="var(--on-surface-variant)">2020</text>
+            <text x="490" y="116" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">電子写真集</text>
+
+            <text x="278" y="312" font-family="var(--font-body)" font-size="9.5" fill="var(--on-surface-variant)">※ 2016年のアイドル卒業から2017年春の大抜擢、2018年の各誌表紙席巻までの歩み</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="label">FIG. 01 — PROPORTIONS &amp; TRAJECTORY</span>
+          身長162cmに対しB82・W58・H82のバランスを誇る。ダンス（高校時代にロサンゼルスへ1週間のレッスン経験あり）やバスケットボール、走り高跳びで培われた引き締まったラインが各誌で高く評価された。
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CAREER NARRATIVE & WORKS ARCHIVE -->
+  <section id="sec-career" class="editorial-section reveal">
+    <div class="section-header">
+      <div class="section-index">
+        <span class="label">SECTION 02</span>
+        <span class="label-ja">経歴と主要な活動実績</span>
+      </div>
+      <h2>アイドル「佐伯るな」からグラビア界を席巻するまで <span class="latin-em">Chronicle</span></h2>
+    </div>
+
+    <div class="story-columns">
+      <article class="story-chapter">
+        <span class="label">CHAPTER I · ~2016</span>
+        <h3>スポーツ少女からアイドルへ</h3>
+        <p>
+          小学生の頃はネイリストに憧れながらバスケットボールに打ち込み、中学時代は陸上の走り高跳びを経験。秋葉原でのアイドル活動や、ロンドンブーツ1号2号の田村淳さんがプロデュースしたグループ「スルースキルズ」では「佐伯るな」名義で活動した（2016年5月卒業）。
+        </p>
+        <p>
+          なお、妹の鈴山ひなさん（2000年2月11日生・身長153cm）も同じく田村淳プロデュースのアイドルユニット「KAGUYA」で緑色担当として活躍するなど、姉妹で表現の道を歩んだ。
+        </p>
+      </article>
+
+      <article class="story-chapter">
+        <span class="label">CHAPTER II · 2017 SPRING</span>
+        <h3>逆さまの卒業証書と「週プレ」大抜擢</h3>
+        <p>
+          高校3年時のスカウト（アルバイト先／街頭でのスカウトを経て「フィットワン」に所属）を機に「澤北るな」へと改名し、モデル・女優・ソロ活動へ舵を切る。高校時代にはロサンゼルスへ1週間のダンスレッスンに赴くなど表現を磨いた。
+        </p>
+        <p>
+          2017年3月5日の高校卒業時には、卒業証書を逆さまに持った写真をTwitterに投稿し「最後の最後までアホ丸出し」と自虐してファンを和ませた。その直後の4月末にはグリコ「ポッキー」Web CM（妄想ツイート）に出演し、5月には無名の新人ながら『週刊プレイボーイ』表紙・巻頭グラビアに大抜擢され鮮烈なデビューを飾った。
+        </p>
+      </article>
+
+      <article class="story-chapter">
+        <span class="label">CHAPTER III · 2018–2020</span>
+        <h3>各誌表紙席巻、バラエティと写真集</h3>
+        <p>
+          学生時代は胸の大きさがコンプレックスで海やプールでは羽織って隠していたというが、初グラビアの楽しさを経て各誌へ飛躍。2018年5月には読売テレビ『浜ちゃんが!』でバラエティ初出演を果たし、ダウンタウンの浜田雅功さんに頭を「パシーン!」と叩かれて「やったー!」と喜んだ逸話を残す。
+        </p>
+        <p>
+          『サッカーゲームキング』カバーガールではロシアW杯全試合リアルタイム観戦の熱量や乾貴士選手への憧れを語り、『CARトップ』表紙や2019年カレンダー、さらに『週プレ』『FRIDAY』『ヤングジャンプ』のデジタル写真集を次々と発表した。
+        </p>
+      </article>
+    </div>
+
+    <div class="filter-controls">
+      <div>
+        <span class="label">ARCHIVE INDEX</span>
+        <span class="label-ja" style="display:block; margin-top: var(--space-xs);">主要な出演・掲載・作品アーカイブ（全16件）</span>
+      </div>
+      <div class="filter-group" role="group" aria-label="活動実績の絞り込み">
+        <button type="button" class="btn-atelier is-active" data-archive-cat="all" onclick="filterArchive('all', this)">すべて</button>
+        <button type="button" class="btn-atelier" data-archive-cat="magazine" onclick="filterArchive('magazine', this)">雑誌・グラビア</button>
+        <button type="button" class="btn-atelier" data-archive-cat="photobook" onclick="filterArchive('photobook', this)">写真集・カレンダー</button>
+        <button type="button" class="btn-atelier" data-archive-cat="media" onclick="filterArchive('media', this)">TV・CM・Web</button>
+      </div>
+    </div>
+
+    <div id="archive-count-note" class="label-ja" style="margin-bottom: var(--space-md);">表示中: 16件</div>
+    <div id="archive-grid" class="archive-grid"></div>
+  </section>
+
+  <!-- SECTION 3: PERSONALITY, CATCHPHRASE & QUIRKS -->
+  <section id="sec-personality" class="editorial-section reveal">
+    <div class="section-header">
+      <div class="section-index">
+        <span class="label">SECTION 03</span>
+        <span class="label-ja">魅力とパーソナリティ</span>
+      </div>
+      <h2>「牛タンBODY」と「においフェチ」が映す等身大のギャップ <span class="latin-em">Character</span></h2>
+    </div>
+
+    <div class="quote-callout">
+      <div class="quote-text">
+        「自分を色にたとえると『黒』。あまり目立ちたくない性格です。お仕事のときも平気ではないです——でも、家族のなかでは私だけギャハギャハ笑っています」
+      </div>
+      <div class="quote-source">Smart FLASH『20問20答』（2018年3月）インタビュー回答より再構成</div>
+    </div>
+
+    <div class="asymmetric-split-reverse">
+      <div>
+        <h3>公言する「においフェチ」の独特な世界</h3>
+        <p style="margin-top: var(--space-sm);">
+          グラビアでの大人びた視線とは裏腹に、複数のインタビューで繰り返し語られているのが筋金入りの「においフェチ」である。柔軟剤（とくに外国の香りがするダウニー）や、飼っている愛犬のにおいを嗅ぐと心が落ち着くという。
+        </p>
+        <p>
+          さらにファンを驚かせたのは、運動後の靴下や靴のにおい、そして「一番好きなにおい」として挙げた<strong>スナック菓子『スコーン』のBBQ味を触った指のにおい</strong>だ。この飾らない告白は、清楚なビジュアルとの強烈な「ギャップ萌え」として大きな話題を呼んだ。
+        </p>
+
+        <div class="trait-grid">
+          <div class="ruled-top">
+            <span class="label">FOOD &amp; BODY</span>
+            <h3 style="margin-top: var(--space-xs);">「牛タンBODY」の由来</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+              自身にキャッチフレーズをつけるなら「牛タンBODY」。最後の晩餐で食べたいものも「牛タン」と即答しており、公式Twitterでも食べ物の話題が多い親しみやすい食通の一面を持つ。
+            </p>
+          </div>
+          <div class="ruled-top">
+            <span class="label">COMPETITIVE SPIRIT</span>
+            <h3 style="margin-top: var(--space-xs);">負けず嫌いゆえの「非競争」</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+              ゲームはパズルや育成系など「誰とも競わないもの」を好む。理由は「負けず嫌いだから、負けるかもしれないゲームは最初からやらない」。小学生時代は『オシャレ魔女 ラブandベリー』に熱中した。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="stone-plate">
+          <span class="label">SCENT OBSESSIONS — INDEX</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">インタビューで語られた「落ち着く・好きなにおい」</h3>
+
+          <div class="scent-bars">
+            <div class="scent-row">
+              <div class="scent-row-head">
+                <span>1. スコーン BBQ味を触った指</span>
+                <span class="label" style="color: var(--on-surface);">NO.1 FAVORITE</span>
+              </div>
+              <div class="scent-track"><div class="scent-fill" style="width: 100%;"></div></div>
+            </div>
+
+            <div class="scent-row">
+              <div class="scent-row-head">
+                <span>2. 柔軟剤（特にダウニー／外国の匂い）</span>
+                <span class="label" style="color: var(--secondary);">DAILY</span>
+              </div>
+              <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="width: 84%;"></div></div>
+            </div>
+
+            <div class="scent-row">
+              <div class="scent-row-head">
+                <span>3. 飼っている愛犬のにおい</span>
+                <span class="label" style="color: var(--secondary);">CALMING</span>
+              </div>
+              <div class="scent-track"><div class="scent-fill scent-fill-taupe" style="width: 78%;"></div></div>
+            </div>
+
+            <div class="scent-row">
+              <div class="scent-row-head">
+                <span>4. 運動後の靴下・靴のにおい</span>
+                <span class="label" style="color: var(--on-surface-variant);">UNIQUE</span>
+              </div>
+              <div class="scent-track"><div class="scent-fill scent-fill-stone" style="width: 66%;"></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <span class="label">FIG. 02 — PERSONALITY NOTES</span>
+          『週刊プレイボーイ』および『Smart FLASH』インタビューにて語られた嗜好の記録。バーは「一番好き」と明言されたものを基準に序列を視覚化したもの。
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="trait-grid" style="margin-top: var(--space-2xl);">
+      <div class="ruled-top">
+        <span class="label">KARAOKE ROLE</span>
+        <h3 style="margin-top: var(--space-xs);">歌より「タンバリン担当」</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+          カラオケの十八番を尋ねられると「タンバリン担当です!」と回答。人見知りで少人数向きな一方、場を盛り上げるサービス精神も持ち合わせる。
+        </p>
+      </div>
+      <div class="ruled-top">
+        <span class="label">VALUE &amp; GIFT</span>
+        <h3 style="margin-top: var(--space-xs);">堅実な服選びと気前の良さ</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+          普段は洋服に1万円以上かけるのに抵抗があり、最近買った最高額は1万1000円の福袋。ただし「人へのプレゼントはケチらない」という誠実な一面がある。
+        </p>
+      </div>
+      <div class="ruled-top">
+        <span class="label">SISTERLY BOND</span>
+        <h3 style="margin-top: var(--space-xs);">妹に服を借りられる日常</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+          めったに怒らない性格だが、妹（鈴山ひなさん）が頻繁に自分の服を借りていくときは、思わず「ちょっと待って」と声をかけるという微笑ましい姉妹関係。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 20 QUESTIONS ARCHIVE & FAN AFFINITY CHECK -->
+  <section id="sec-20q" class="editorial-section reveal">
+    <div class="section-header">
+      <div class="section-index">
+        <span class="label">SECTION 04</span>
+        <span class="label-ja">20問20答＆パーソナリティ照合</span>
+      </div>
+      <h2>素顔を読み解く「20問20答」完全収録 <span class="latin-em">Questionnaire</span></h2>
+    </div>
+
+    <p>
+      2018年3月公開の『Smart FLASH』企画にて19歳の澤北るなが回答した「20問20答」をすべて収録。カテゴリやキーワードで素顔を検索できるほか、後半の共通点チェックで自身のライフスタイルとの重なりを確かめられる。
+    </p>
+
+    <div class="filter-controls" style="margin-top: var(--space-lg);">
+      <div class="filter-group" role="group" aria-label="20問20答のカテゴリ絞り込み">
+        <button type="button" class="btn-atelier is-active" data-qa-cat="all" onclick="filterQA('all', this)">すべて (20)</button>
+        <button type="button" class="btn-atelier" data-qa-cat="routine" onclick="filterQA('routine', this)">日常・習慣</button>
+        <button type="button" class="btn-atelier" data-qa-cat="taste" onclick="filterQA('taste', this)">趣味・好み</button>
+        <button type="button" class="btn-atelier" data-qa-cat="mind" onclick="filterQA('mind', this)">性格・価値観</button>
+        <button type="button" class="btn-atelier" data-qa-cat="love" onclick="filterQA('love', this)">恋愛・人間関係</button>
+      </div>
+
+      <div class="input-field-wrap">
+        <label for="qa-search" class="label-ja">キーワード検索（例：牛タン、ダウニー、映画）</label>
+        <input id="qa-search" type="text" class="input-atelier" placeholder="語句を入力して絞り込み" oninput="searchQA(this.value)">
+      </div>
+    </div>
+
+    <div id="qa-count-note" class="label-ja" style="margin-bottom: var(--space-md);">表示中: 20件</div>
+    <div id="qa-grid" class="qa-grid"></div>
+
+    <!-- Interactive Affinity Check -->
+    <div class="affinity-panel">
+      <span class="label">INTERACTIVE CHECK — AFFINITY INDEX</span>
+      <h3 style="margin-top: var(--space-xs);">澤北るなさんとの「生活リズム・嗜好」共通点チェック</h3>
+      <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9375rem;">
+        上記の「20問20答」およびインタビューで語られた5つのライフスタイルについて、あなた自身の傾向を選ぶと、澤北るなの公式回答との一致度と解説が表示されます。
+      </p>
+
+      <div class="affinity-questions">
+        <div class="affinity-q-block">
+          <span class="label">01 · MORNING</span>
+          <span style="font-weight: 500;">朝の強さと睡眠リズムは？</span>
+          <div class="affinity-choices" role="group" aria-label="朝の強さ">
+            <button type="button" class="choice-btn" data-q="0" data-val="weak" onclick="selectAffinity(0, 'weak', this)">朝が弱く常に眠い</button>
+            <button type="button" class="choice-btn" data-q="0" data-val="strong" onclick="selectAffinity(0, 'strong', this)">朝型でスッキリ起きられる</button>
+          </div>
+        </div>
+
+        <div class="affinity-q-block">
+          <span class="label">02 · SENSES</span>
+          <span style="font-weight: 500;">柔軟剤や香りへのこだわりは？</span>
+          <div class="affinity-choices" role="group" aria-label="香りへのこだわり">
+            <button type="button" class="choice-btn" data-q="1" data-val="fetish" onclick="selectAffinity(1, 'fetish', this)">かなりのにおいフェチ</button>
+            <button type="button" class="choice-btn" data-q="1" data-val="normal" onclick="selectAffinity(1, 'normal', this)">あまり気にしない</button>
+          </div>
+        </div>
+
+        <div class="affinity-q-block">
+          <span class="label">03 · KARAOKE</span>
+          <span style="font-weight: 500;">カラオケでの立ち位置は？</span>
+          <div class="affinity-choices" role="group" aria-label="カラオケでの役割">
+            <button type="button" class="choice-btn" data-q="2" data-val="tambourine" onclick="selectAffinity(2, 'tambourine', this)">タンバリンなど盛り上げ担当</button>
+            <button type="button" class="choice-btn" data-q="2" data-val="singer" onclick="selectAffinity(2, 'singer', this)">十八番を熱唱する派</button>
+          </div>
+        </div>
+
+        <div class="affinity-q-block">
+          <span class="label">04 · GAMES</span>
+          <span style="font-weight: 500;">ゲームを遊ぶならどのタイプ？</span>
+          <div class="affinity-choices" role="group" aria-label="ゲームの好み">
+            <button type="button" class="choice-btn" data-q="3" data-val="solo" onclick="selectAffinity(3, 'solo', this)">競わない育成・パズル派</button>
+            <button type="button" class="choice-btn" data-q="3" data-val="versus" onclick="selectAffinity(3, 'versus', this)">対戦・ランキング競争派</button>
+          </div>
+        </div>
+
+        <div class="affinity-q-block">
+          <span class="label">05 · LAST SUPPER</span>
+          <span style="font-weight: 500;">最後の晩餐に肉料理を選ぶなら？</span>
+          <div class="affinity-choices" role="group" aria-label="最後の晩餐">
+            <button type="button" class="choice-btn" data-q="4" data-val="gyutan" onclick="selectAffinity(4, 'gyutan', this)">迷わず「牛タン」</button>
+            <button type="button" class="choice-btn" data-q="4" data-val="other" onclick="selectAffinity(4, 'other', this)">それ以外の料理</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="affinity-result" class="affinity-result">
+        <div>
+          <span class="label">MATCH SCORE</span>
+          <div id="affinity-score-val" style="font-family: var(--font-display-latin); font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); line-height: 1.1; margin-top: var(--space-xs);">0 / 5</div>
+          <div id="affinity-status-note" class="label-ja" style="margin-top: var(--space-xs);">5つの質問を選択すると結果が表示されます</div>
+          <button type="button" class="btn-atelier" style="margin-top: var(--space-md);" onclick="resetAffinity()">選択をリセット</button>
+        </div>
+        <div id="affinity-breakdown" style="font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.75;">
+          左側のボタンからご自身の傾向を選択してください。澤北るなさんのインタビュー記録（朝は弱い／ダウニー等のにおいフェチ／タンバリン担当／競わないゲーム派／最後の晩餐は牛タン）との一致ポイントを確認できます。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / SOURCES COLOPHON -->
+  <footer id="sec-sources" class="colophon reveal">
+    <div>
+      <span class="label">COLOPHON &amp; SOURCES</span>
+      <h3 style="margin-top: var(--space-xs);">出典・参考文献</h3>
+      <p style="margin-top: var(--space-sm); font-size: 0.875rem; color: var(--on-surface-variant);">
+        本ページは公開されている雑誌記事・インタビュー・ニュース報道をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典記事公開時点の記録に基づきます。
+      </p>
+    </div>
+
+    <ul class="source-list">
+      <li>Smart FLASH（光文社）「澤北るな『自分のキャッチフレーズは牛タンBODY』」（2018年3月9日）</li>
+      <li>Smart FLASH「澤北るな『わざわざ月まで行かずとも満月バストがここにある』」（2018年10月29日）</li>
+      <li>サッカーキング / サッカーゲームキング Vol.80「澤北るな『ロシア・ワールドカップでは選手の涙にグッときました』」（2018年8月31日）</li>
+      <li>WEB CARTOP / livedoorニュース「クルマデートで遊園地に行きたい！ CARトップ1月号表紙」（2018年12月11日）</li>
+      <li>エキサイトニュース「澤北るな プロフィール」（2021年3月9日更新）</li>
+      <li>グラビア週刊誌「デジタル限定 YJ PHOTO BOOK『海開きが待てなくて』」（2020年4月19日）</li>
+      <li>サマーネット「澤北るなのwikiや学歴(高校)を調査!」（2017–2018年）</li>
+      <li>その他：週刊プレイボーイ、ヤングガンガン、FRIDAYデジタル写真集、アメーバブログ掲載情報</li>
+    </ul>
+  </footer>
+</main>
+
+<script>
+const ARCHIVE_ITEMS = [
+  {
+    year: `2016.05`,
+    cat: `media`,
+    catLabel: `アイドル活動`,
+    title: `アイドルグループ「スルースキルズ」卒業`,
+    detail: `田村淳さんプロデュースのアイドルグループに「佐伯るな」名義で在籍し、2016年5月に卒業。その後事務所移籍を経て「澤北るな」名義で活動を開始。`
+  },
+  {
+    year: `2017.03`,
+    cat: `media`,
+    catLabel: `エピソード`,
+    title: `高校卒業＆「逆さま卒業証書」投稿で話題に`,
+    detail: `2017年3月5日に高校を卒業。校章にぼかしを入れつつ証書を上下逆さまに持ってTwitterに投稿し、天然かつ愛嬌のあるキャラクターが注目を集めた。`
+  },
+  {
+    year: `2017.04–05`,
+    cat: `media`,
+    catLabel: `Web CM`,
+    title: `グリコ「ポッキー」Web CM（#妄想ツイート）出演`,
+    detail: `「ゴールデンウィーク編」「妄想デート編」の2本に出演。同級生とのデートを疑似体験する映像で知名度を一気に広げた。`
+  },
+  {
+    year: `2017.05`,
+    cat: `magazine`,
+    catLabel: `雑誌・表紙`,
+    title: `『週刊プレイボーイ』表紙・巻頭グラビアで鮮烈デビュー`,
+    detail: `無名の新人ながらいきなりの表紙・巻頭大抜擢。撮影前は胸の大きさへのコンプレックスもあったが、現場の雰囲気に支えられ楽しく初グラビアをやり切った。`
+  },
+  {
+    year: `2017–2018`,
+    cat: `photobook`,
+    catLabel: `デジタル写真集`,
+    title: `週プレ PHOTO BOOK『超ド新人をいきなり大抜擢！』『台湾物語』`,
+    detail: `デビュー時の衝撃を収めた『超ド新人をいきなり大抜擢！』および、台湾ロケの魅力をまとめた『台湾物語』を電子書籍でリリース。`
+  },
+  {
+    year: `2018.03`,
+    cat: `magazine`,
+    catLabel: `雑誌・Web記事`,
+    title: `『Smart FLASH』20問20答特集（写真：野澤亘伸）`,
+    detail: `19歳当時の素顔に迫る一問一答企画。「牛タンBODY」のキャッチフレーズや「においフェチ」、タンバリン担当などの個性が広く知られる契機に。`
+  },
+  {
+    year: `2018.04`,
+    cat: `magazine`,
+    catLabel: `雑誌グラビア`,
+    title: `『週刊プレイボーイ』2018年4月2日号 掲載`,
+    detail: `デビュー翌年も『週刊プレイボーイ』本誌に再登場し、注目の若手グラビアアイドルとしての存在感を定着させた。`
+  },
+  {
+    year: `2018.05`,
+    cat: `media`,
+    catLabel: `テレビ出演`,
+    title: `読売テレビ『浜ちゃんが!』でバラエティ番組初出演`,
+    detail: `ダウンタウンの浜田雅功さんに頭を「パシーン!」と叩かれた瞬間、「やったー!」と感激し、全然痛くなかったと振り返っている。`
+  },
+  {
+    year: `2018.08`,
+    cat: `magazine`,
+    catLabel: `雑誌・表紙`,
+    title: `『サッカーゲームキング』Vol.80（10月号）カバーガール`,
+    detail: `人生初のサッカーユニフォームを着用（写真：Takeru Yoshida）。ロシアW杯全試合のリアルタイム観戦や乾貴士選手への注目を熱く語った。`
+  },
+  {
+    year: `2018.10`,
+    cat: `magazine`,
+    catLabel: `雑誌・Web記事`,
+    title: `『Smart FLASH』「わざわざ月まで行かずとも満月バストがここにある」`,
+    detail: `写真・藤本和典、ヘアメイク・まめ.による撮り下ろし。19歳から20歳へ向かう瑞々しいカットを披露した。`
+  },
+  {
+    year: `2018.12`,
+    cat: `magazine`,
+    catLabel: `雑誌・動画`,
+    title: `『CARトップ』2019年1月号 表紙＆WEB CARTOPスペシャル動画`,
+    detail: `自動車専門誌の表紙を飾り、動画インタビューで「クルマデートなら遊園地に行きたい」と笑顔でコメント。`
+  },
+  {
+    year: `2018.12`,
+    cat: `magazine`,
+    catLabel: `年間記録`,
+    title: `2018年度グラドル年間ランキング 表紙登場4回（38位グループ）`,
+    detail: `『ヤングチャンピオン』『FLASH』など各誌の表紙・グラビアを数多く飾り、年間を通して安定した活躍を見せた。`
+  },
+  {
+    year: `2019`,
+    cat: `photobook`,
+    catLabel: `カレンダー`,
+    title: `『澤北るな 2019年カレンダー』（壁掛け B2 CL-234）発売`,
+    detail: `自身単独のB2サイズ壁掛けカレンダーをリリースし、モデル・グラビアとしての人気を形にした。`
+  },
+  {
+    year: `2019.01–02`,
+    cat: `magazine`,
+    catLabel: `雑誌・表紙`,
+    title: `『FRIDAY』『ヤングガンガン』表紙＆付録ポスター、『週刊ヤングジャンプ』巻頭`,
+    detail: `2019年2/1号の『FRIDAY』掲載や『ヤングガンガン』表紙＋特大両面ポスター、さらに『週刊ヤングジャンプ』巻頭グラビアと年明けから連続登場。`
+  },
+  {
+    year: `2019`,
+    cat: `photobook`,
+    catLabel: `デジタル写真集`,
+    title: `FRIDAYデジタル写真集『ちょっとエッチな海合宿』＆『a-books gravure』`,
+    detail: `講談社『FRIDAY』のデジタル写真集に加え、エイベックス・マネジメント発のグラビアアンソロジー『a-books gravure ～anthology～』にも参加。`
+  },
+  {
+    year: `2020.04`,
+    cat: `photobook`,
+    catLabel: `デジタル写真集`,
+    title: `【デジタル限定 YJ PHOTO BOOK】『海開きが待てなくて』`,
+    detail: `集英社ヤングジャンプのデジタル写真集として展開。海を舞台にした開放的な表情を収めた一冊。`
+  }
+];
+
+const QA_ITEMS = [
+  { num: `Q01`, cat: `mind`, q: `タレントでなかったら何になりたかった？`, a: `小学生から、ネイリストに憧れていました。` },
+  { num: `Q02`, cat: `taste`, q: `スマホの待ち受けの写真は？`, a: `元One Directionのゼイン・マリク。2年くらい待ち受けにしています。` },
+  { num: `Q03`, cat: `taste`, q: `最近観たなかで印象に残っている映画は？`, a: `『8年越しの花嫁 奇跡の実話』。月2回は映画館に行きます。` },
+  { num: `Q04`, cat: `taste`, q: `私、○○フェチなんです`, a: `匂いフェチ。柔軟剤が好きです。特にダウニーは外国の匂いがするので気に入っています。` },
+  { num: `Q05`, cat: `routine`, q: `風呂に入ったときに最初に洗うところは？`, a: `顔。まずはお化粧を落とします。` },
+  { num: `Q06`, cat: `mind`, q: `100万円もらったらしたいことは？`, a: `値段を見ずにお買い物。洋服で1万円以上かけるのに抵抗があるんです。人へのプレゼントはケチらないですけど。` },
+  { num: `Q07`, cat: `routine`, q: `最近買ったいちばん高い物は？`, a: `洋服の福袋。それは1万1000円でした（笑）。` },
+  { num: `Q08`, cat: `love`, q: `コレをされると怒ります。どんなこと？`, a: `あんまり怒んないですけど、妹が頻繁に私の服を借りるので、「ちょっと待って」ってなる。` },
+  { num: `Q09`, cat: `taste`, q: `カラオケで歌う十八番は？`, a: `カラオケでは、タンバリン担当です！` },
+  { num: `Q10`, cat: `love`, q: `初恋はいつ？`, a: `保育園年長。相手はちっちゃい元気な子でした。` },
+  { num: `Q11`, cat: `taste`, q: `最後の晩餐で食べたいものは？`, a: `牛タン！` },
+  { num: `Q12`, cat: `mind`, q: `「変わっているね」と言われる部分は？`, a: `笑い方。家族で私だけギャハギャハ笑ってます。` },
+  { num: `Q13`, cat: `routine`, q: `朝起きて最初にすることは？`, a: `歯みがき。` },
+  { num: `Q14`, cat: `routine`, q: `最近いちばん気になったニュースは？`, a: `成人式の振り袖が当日なくなっちゃったやつ。来年成人式を迎えるので、身近に感じました。` },
+  { num: `Q15`, cat: `taste`, q: `プロフィルに加えたい一行情報は？`, a: `趣味はカメラ。かわいいものを撮るのが好きです。` },
+  { num: `Q16`, cat: `routine`, q: `私の弱点は○○です`, a: `朝が弱い。夜もすぐ寝ちゃう。常に眠いです。` },
+  { num: `Q17`, cat: `mind`, q: `自分にキャッチフレーズをつけてください`, a: `「牛タンBODY」。` },
+  { num: `Q18`, cat: `taste`, q: `いちばん夢中になったマンガは？`, a: `『放課後オレンジ』。陸上の走り高跳びの話。ふだんはマンガを読まないんですけど、中学時代に走り高跳びをやっていたので、コレだけは読みました。` },
+  { num: `Q19`, cat: `mind`, q: `自分を色にたとえると何色？`, a: `黒。あまり目立ちたくない性格です。お仕事のときも平気ではないです。` },
+  { num: `Q20`, cat: `love`, q: `勝負下着は持っている？`, a: `なし。持ちたいと思います。いい下着を着てみたい。好きな人ができたら着てみましょう（笑）。` }
+];
+
+let currentArchiveCat = `all`;
+let currentQaCat = `all`;
+let currentQaQuery = ``;
+const affinityState = [null, null, null, null, null];
+
+const AFFINITY_TARGETS = [
+  { key: `weak`, label: `朝が弱く常に眠い`, note: `澤北さんは「朝が弱い・夜もすぐ寝ちゃう・常に眠い」と回答しています。` },
+  { key: `fetish`, label: `かなりのにおいフェチ`, note: `柔軟剤（ダウニー）や愛犬、スコーンBBQ味の指まで嗅ぐ公言派です。` },
+  { key: `tambourine`, label: `タンバリン担当`, note: `カラオケでは歌うよりも「タンバリン担当です！」と盛り上げ役を担います。` },
+  { key: `solo`, label: `競わない育成・パズル派`, note: `「負けず嫌いだから負けるかもしれないゲームは最初からやらない」と語っています。` },
+  { key: `gyutan`, label: `最後の晩餐は牛タン`, note: `キャッチフレーズ「牛タンBODY」の由来どおり、最後の晩餐も牛タン一択です。` }
+];
+
+function renderArchive() {
+  const grid = document.getElementById(`archive-grid`);
+  const note = document.getElementById(`archive-count-note`);
+  if (!grid || !note) return;
+
+  const filtered = currentArchiveCat === `all`
+    ? ARCHIVE_ITEMS
+    : ARCHIVE_ITEMS.filter(function(item) { return item.cat === currentArchiveCat; });
+
+  note.textContent = `表示中: ${filtered.length}件`;
+
+  grid.innerHTML = filtered.map(function(item) {
+    return `
+      <div class="archive-card-wrap">
+        <article class="archive-entry">
+          <div class="archive-meta">
+            <span class="archive-tag">${item.catLabel}</span>
+            <span class="archive-year">${item.year}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.65;">${item.detail}</p>
+        </article>
+      </div>
+    `;
+  }).join(``);
+}
+
+function filterArchive(cat, btn) {
+  currentArchiveCat = cat;
+  const buttons = document.querySelectorAll(`[data-archive-cat]`);
+  buttons.forEach(function(b) {
+    b.classList.remove(`is-active`);
+  });
+  if (btn) btn.classList.add(`is-active`);
+  renderArchive();
+}
+
+function renderQA() {
+  const grid = document.getElementById(`qa-grid`);
+  const note = document.getElementById(`qa-count-note`);
+  if (!grid || !note) return;
+
+  const qLower = currentQaQuery.trim().toLowerCase();
+  const filtered = QA_ITEMS.filter(function(item) {
+    const matchCat = currentQaCat === `all` || item.cat === currentQaCat;
+    const matchText = !qLower ||
+      item.q.toLowerCase().includes(qLower) ||
+      item.a.toLowerCase().includes(qLower) ||
+      item.num.toLowerCase().includes(qLower);
+    return matchCat && matchText;
+  });
+
+  note.textContent = `表示中: ${filtered.length}件`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <p style="margin-bottom: var(--space-sm);">「${currentQaQuery}」に一致する質問が見つかりませんでした。</p>
+        <button type="button" class="btn-atelier" onclick="resetQASearch()">検索と絞り込みをリセット</button>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(function(item) {
+    return `
+      <article class="qa-item">
+        <span class="qa-q-num">${item.num}</span>
+        <div class="qa-q-text">${item.q}</div>
+        <div class="qa-a-text">${item.a}</div>
+      </article>
+    `;
+  }).join(``);
+}
+
+function filterQA(cat, btn) {
+  currentQaCat = cat;
+  const buttons = document.querySelectorAll(`[data-qa-cat]`);
+  buttons.forEach(function(b) {
+    b.classList.remove(`is-active`);
+  });
+  if (btn) btn.classList.add(`is-active`);
+  renderQA();
+}
+
+function searchQA(val) {
+  currentQaQuery = val;
+  renderQA();
+}
+
+function resetQASearch() {
+  currentQaCat = `all`;
+  currentQaQuery = ``;
+  const input = document.getElementById(`qa-search`);
+  if (input) input.value = ``;
+  const buttons = document.querySelectorAll(`[data-qa-cat]`);
+  buttons.forEach(function(b) {
+    b.classList.toggle(`is-active`, b.dataset.qaCat === `all`);
+  });
+  renderQA();
+}
+
+function selectAffinity(qIdx, val, btn) {
+  affinityState[qIdx] = val;
+  const groupBtns = document.querySelectorAll(`[data-q="${qIdx}"]`);
+  groupBtns.forEach(function(b) {
+    b.classList.remove(`is-selected`);
+  });
+  if (btn) btn.classList.add(`is-selected`);
+  updateAffinityResult();
+}
+
+function updateAffinityResult() {
+  const scoreEl = document.getElementById(`affinity-score-val`);
+  const statusEl = document.getElementById(`affinity-status-note`);
+  const breakdownEl = document.getElementById(`affinity-breakdown`);
+  if (!scoreEl || !statusEl || !breakdownEl) return;
+
+  let answeredCount = 0;
+  let matchCount = 0;
+  const notes = [];
+
+  for (let i = 0; i < affinityState.length; i++) {
+    if (affinityState[i] !== null) {
+      answeredCount++;
+      const isMatch = affinityState[i] === AFFINITY_TARGETS[i].key;
+      if (isMatch) matchCount++;
+      const mark = isMatch ? `一致` : `相違`;
+      notes.push(`<strong>0${i + 1} [${mark}]</strong>：${AFFINITY_TARGETS[i].note}`);
+    }
+  }
+
+  scoreEl.textContent = `${matchCount} / 5`;
+
+  if (answeredCount === 0) {
+    statusEl.textContent = `5つの質問を選択すると結果が表示されます`;
+    breakdownEl.innerHTML = `左側のボタンからご自身の傾向を選択してください。澤北るなさんのインタビュー記録（朝は弱い／ダウニー等のにおいフェチ／タンバリン担当／競わないゲーム派／最後の晩餐は牛タン）との一致ポイントを確認できます。`;
+    return;
+  }
+
+  let summaryTitle = ``;
+  if (answeredCount < 5) {
+    summaryTitle = `現在 ${answeredCount} / 5 項目を回答済み（一致 ${matchCount} 件）`;
+  } else if (matchCount >= 4) {
+    summaryTitle = `シンクロ率 80%超 — 等身大の感覚が驚くほど近いタイプです`;
+  } else if (matchCount >= 2) {
+    summaryTitle = `共通点あり — バランスの良い親和性です`;
+  } else {
+    summaryTitle = `対照的なライフスタイル — 互いのギャップを楽しめる関係です`;
+  }
+
+  statusEl.textContent = summaryTitle;
+  breakdownEl.innerHTML = notes.join(`<br>`);
+}
+
+function resetAffinity() {
+  for (let i = 0; i < affinityState.length; i++) {
+    affinityState[i] = null;
+  }
+  const allBtns = document.querySelectorAll(`.choice-btn`);
+  allBtns.forEach(function(b) {
+    b.classList.remove(`is-selected`);
+  });
+  updateAffinityResult();
+}
+
+function setupScrollReveal() {
+  const els = document.querySelectorAll(`.reveal`);
+  if (!(`IntersectionObserver` in window)) {
+    els.forEach(function(el) { el.classList.add(`is-visible`); });
+    return;
+  }
+  const obs = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(`is-visible`);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  els.forEach(function(el) { obs.observe(el); });
+}
+
+document.addEventListener(`DOMContentLoaded`, function() {
+  renderArchive();
+  renderQA();
+  setupScrollReveal();
+});
+</script>
+</body>
+</html>
