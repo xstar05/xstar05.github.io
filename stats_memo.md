@@ -75,7 +75,21 @@ By Generation（03）、Ranking（04）、Correlation（05）、Birth Month（06
 
 → これで年代・属性フィルタは 01〜08 の全セクションに反映される。残りの論点は下の「未解決・注意点」を参照
 
-※ B−W 区分のフィルタ・URL クエリへの保存（上記ステップ2-3の案）を、この年代・属性フィルタと合わせるかは未決定。
+5. ✅ **URL クエリへの保存（年代・属性）**（2026-12-12 JST）
+   - 形式：`?age=30s,40s&attr=俳優,歌手`。全部チェックされている欄はパラメータなし、全部外した欄は空の値（`age=`）。知らない値は無視する
+   - 「適用」で `history.replaceState` を使って URL を更新する。読み込み時は URL にどちらかのパラメータがあればそれをチェック欄に反映し（ないほうの欄は全員）、なければ従来どおりブラウザが復元したチェック状態を使う
+   - 変更は `stats.astro` の `createGroupFilter()`（`writeUrl` / `readUrl`）と `applyIfRestored()` だけ
+   - 確認：`npm run build` 成功。ブラウザで 30代→`?age=30s`（288人）、俳優・歌手を追加→188人、その URL を開き直すとチェック欄・KPI・一覧表の行数（188）が同じになり「未適用」も出ない、`?age=40s,zzz&attr=` で 40代だけ・属性なし（0件）になる、全部チェックして適用するとパラメータが消える
+   - 注意：dev サーバーを起動した直後の初回の読み込みで、Vite の依存関係の最適化と重なってスクリプトが動かないことがある（再読み込みで直る）
+
+6. ✅ **B−W 区分フィルタ**（2026-12-12 JST、ユーザー指示で追加）
+   - チェック欄の並び：年代 → B−W（cm）→ 属性。区分は `〜19 / 20〜24 / 25〜29 / 30〜 / 不明`（値は BW_GROUPS のキーと "unknown"）
+   - B−W の欄の下に「推定指標」の注記（`GroupFilters.astro` の `note`、CSS `.stats-filter-note`）
+   - `GroupSelection` に `bw` を追加し、`matchGroups` で判定。`RankedRow` に `bwGroup` を追加し、05 Ranking と 08 All Data の行に `data-bw` を付けた
+   - URL は `bw=`（例 `?age=30s&bw=30-`）
+   - 確認：`npm run build` 成功、`data-bw` の件数は `data-age-group` と同じ（5553）。ブラウザで 30〜 のみ→113人（一覧表 113行・Ranking もすべて 30〜）、30代×30〜→50人、不明のみ→234人。`?age=30s&bw=30-,zzz` を開くと 30代・30〜 が復元され、知らない値は無視される（適用後の URL から消える）。コンソールエラーなし
+
+→ 年代・B−W・属性の絞り込みと URL への保存はここまでで完了。未コミット（変更：`stats.astro` / `GroupFilters.astro` / `RankingTable.astro` / `profileStats.ts` / `statsSections.ts` / `global.css`）
 
 ## 公式サイトのリンク（2026-12-12 JST 完了）
 - `profile.json` の各レコードの `youtube` の直後に `official`（URL または null）を追加した。`use: false` の人は null

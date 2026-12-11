@@ -2589,6 +2589,13 @@ html:has(.lightbox[open]) {
     color: var(--on-surface-variant);
 }
 
+/* 欄の補足（B−W の「推定指標」など）。チェック項目の下に1行で置く */
+.stats-filter-note {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--on-surface-variant);
+}
+
 .stats-attrs {
     font-size: 0.8125rem;
     white-space: nowrap;

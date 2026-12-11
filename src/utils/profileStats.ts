@@ -258,6 +258,8 @@ export interface RankedRow {
     birthday: string;
     /** 現在の年齢層（AGE_GROUPS の key）。誕生日が不明なら null */
     ageGroup: string | null;
+    /** B−W 区分（BW_GROUPS の key）。B か W が不明なら null */
+    bwGroup: string | null;
     attributes: string[];
     /** 極端な外れ値（3×IQR の外）か、memo に疑いの記述がある */
     suspect: boolean;
@@ -284,6 +286,7 @@ export function ranking(def: RankingDef, limit = 20, list: Profile[] = PROFILES)
             value: r.v,
             birthday: r.p.birthday,
             ageGroup: ageGroup(r.p),
+            bwGroup: bwGroup(r.p),
             attributes: r.p.attributes ?? [],
             suspect: r.v < lo || r.v > hi || isDoubtful(r.p),
         });

@@ -1,5 +1,5 @@
 ---
-import { AGE_GROUPS, ATTRIBUTES } from "../../utils/profileStats";
+import { AGE_GROUPS, BW_GROUPS, ATTRIBUTES } from "../../utils/profileStats";
 
 interface Props {
     /** 絞り込む対象の名前。スクリプトはこの名前で対象とチェック欄を結び付ける */
@@ -7,11 +7,17 @@ interface Props {
 }
 
 const { scope } = Astro.props;
-const groups = [
+const groups: { key: string; legend: string; note?: string; options: { value: string; label: string }[] }[] = [
     {
         key: "age",
         legend: "年代",
         options: [...AGE_GROUPS.map((g) => ({ value: g.key, label: g.label })), { value: "unknown", label: "不明" }],
+    },
+    {
+        key: "bw",
+        legend: "B−W（cm）",
+        note: "バストとウエストの差。アンダーバストのデータがないため、カップの代わりに使う推定指標です",
+        options: [...BW_GROUPS.map((g) => ({ value: g.key, label: g.label })), { value: "unknown", label: "不明" }],
     },
     {
         key: "attrs",
@@ -32,6 +38,7 @@ const groups = [
                 </label>
             ))}
             <button type="button" class="stats-tab stats-filter-clear" data-filter-clear>すべて解除</button>
+            {g.note && <p class="body-xs stats-filter-note">{g.note}</p>}
         </fieldset>
     ))}
     <div class="stats-filter-actions">
