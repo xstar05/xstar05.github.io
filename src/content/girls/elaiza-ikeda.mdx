@@ -1,0 +1,283 @@
+---
+title: "池田エライザ（いけだ えらいざ）"
+date: "2026-12-11"
+description: "図書委員で小説家を夢見た福岡の少女が、ニコラのグランプリからCanCamのモデル、そして女優へ。「お芝居は苦手な習い事」と言いながら主演作を重ね、映画監督として『夏、至るころ』を撮り、ELAIZAとして歌う。池田エライザの歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+  - "Model"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+import ProfileFigure from "../../components/monograph/ProfileFigure.astro";
+import WorksIndex from "../../components/monograph/WorksIndex.astro";
+
+export const archiveCategories = [
+  { key: "screen", label: "映画・ドラマ" },
+  { key: "create", label: "監督・音楽" },
+  { key: "model", label: "モデル・転機" },
+];
+
+export const archiveItems = [
+  { year: "2009", cat: "model", catLabel: "オーディション", title: "第13回ニコラモデルオーディションでグランプリ", detail: "同年10月号から『nicola』専属モデルに。在籍中に表紙を7回飾った。" },
+  { year: "2011.04", cat: "screen", catLabel: "映画", title: "映画『高校デビュー』で映画デビュー", detail: "竹本役で出演した。" },
+  { year: "2013.06", cat: "model", catLabel: "モデル", title: "『CanCam』専属モデルに", detail: "このとき名前を「エライザ」表記に変えた。自撮りの上手さから「自撮りの神」とも呼ばれた。" },
+  { year: "2015.09", cat: "screen", catLabel: "映画", title: "映画『みんな!エスパーだよ!』平野美由紀役でヒロイン", detail: "監督は園子温。" },
+  { year: "2018.07", cat: "screen", catLabel: "映画", title: "映画『ルームロンダリング』八雲御子役で主演", detail: "同年3月号で『CanCam』を卒業し、4月からNHK『The Covers』の司会を務めた。" },
+  { year: "2019.05", cat: "screen", catLabel: "映画", title: "映画『貞子』秋川茉優役で主演", detail: "同年は『賭ケグルイ』の桃喰綺羅莉役、『左ききのエレン』の山岸エレン役も演じた。" },
+  { year: "2020.02", cat: "screen", catLabel: "配信ドラマ", title: "Netflix『FOLLOWERS』百田なつめ役", detail: "Netflixの配信シリーズに出演した。" },
+  { year: "2020.12", cat: "create", catLabel: "監督", title: "映画『夏、至るころ』で監督デビュー", detail: "福岡県田川市が舞台。エル シネマアワード2020でエル・ガール ニューディレクター賞を受けた。" },
+  { year: "2021.11", cat: "create", catLabel: "アルバム", title: "ELAIZA名義の1stアルバム『失楽園』", detail: "8月に音楽活動の本格始動を発表し、12月には初のワンマンライブを開いた。" },
+  { year: "2022.01", cat: "screen", catLabel: "映画", title: "映画『真夜中乙女戦争』先輩役", detail: "前年にはNHK『古見さんは、コミュ症です。』で古見硝子役も演じている。" },
+  { year: "2024.02", cat: "screen", catLabel: "ドラマ", title: "NHK BS『舟を編む 〜私、辞書つくります〜』岸辺みどり役で主演", detail: "同年はTBS『海に眠るダイヤモンド』、Netflix『地面師たち』にも出演した。" },
+  { year: "2024.06", cat: "create", catLabel: "楽曲", title: "NHK『みんなのうた』で「Utopia」", detail: "8月には雫（ポルカドットスティングレイ）プロデュースの「FREAK」も配信した。" },
+  { year: "2025.06", cat: "screen", catLabel: "映画", title: "映画『リライト』石田美雪役で主演", detail: "監督は松居大悟。10月には東京国際映画祭エシカル・フィルム賞の審査委員長も務めた。" },
+  { year: "2026.01", cat: "screen", catLabel: "ドラマ", title: "TBS『DREAM STAGE』遠藤水星役", detail: "3月まで放送された。" },
+  { year: "2026.04", cat: "screen", catLabel: "配信ドラマ", title: "Netflix『九条の大罪』薬師前仁美役", detail: "同じ役で出る映画版は2027年1月に公開予定。" },
+];
+
+export const qaCategories = [
+  { key: "root", label: "原点" },
+  { key: "work", label: "仕事" },
+  { key: "mind", label: "価値観" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "root", q: "子どものころの夢は？", a: "文字を書くのが止まらなくて、周りから「小説家になるんだろうね」と言われ、小説家になりたいと思っていました。" },
+  { num: "Q02", cat: "root", q: "好きな小説は？", a: "ジョルジュ・サンドの『愛の妖精』。私のバイブルです。" },
+  { num: "Q03", cat: "root", q: "好きな夏の映画は？", a: "『夏の庭 The Friends』。相米慎二監督にはものすごく影響を受けています。" },
+  { num: "Q04", cat: "work", q: "お芝居とはどう向き合っている？", a: "苦手な習い事をしている感覚。不得意だからこそ勉強になるので続けています。" },
+  { num: "Q05", cat: "work", q: "後輩に伝えたいことは？", a: "お芝居もいいけど、自分の人生も大事にしてね。" },
+  { num: "Q06", cat: "work", q: "『リライト』の脚本を読んだときは？", a: "美雪の目線で読んでいたら、途中から「もうやめてくれ！」という気持ちになりました。" },
+  { num: "Q07", cat: "mind", q: "大人になるとは？", a: "得ることではなく、失っていくことなのかな。感性をオフにしながらも、次の世代に手を差し伸べる余裕を持ちたいです。" },
+  { num: "Q08", cat: "mind", q: "俳優の仕事で大切にしていることは？", a: "人助け。母のカトリックにも父の仏教にも共通する教えで、俳優の仕事のなかでそこにつながる方法を探しています。" },
+  { num: "Q09", cat: "mind", q: "「ギャルマインド」とは？", a: "心に飼っておくと正義感が生まれるもの。私はギャルになろうとあがいています。" },
+  { num: "Q10", cat: "mind", q: "休日の過ごし方は？", a: "スローライフが好きで、休みを大事にします。商店街を散歩する時間が幸せです。" },
+  { num: "Q11", cat: "mind", q: "これからも続けたいことは？", a: "映画、歌、お芝居。どれも続けていきたいです。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · LIBRARY", text: "学生時代の委員会は？", choices: [{ value: "book", label: "図書委員・放送委員タイプ" }, { value: "other", label: "ほかの委員や部活" }], target: "book", note: "学生時代は図書委員と放送委員。赤川次郎で本を読み始め、いちばん好きな作家は寺山修司だそうです。" },
+  { tag: "02 · CROWD", text: "人が大勢いる部屋では？", choices: [{ value: "vanish", label: "いつのまにか消えている" }, { value: "center", label: "輪の中心にいる" }], target: "vanish", note: "自分のことを「人が多い部屋から消えるタイプ」と紹介しています。" },
+  { tag: "03 · SLOW", text: "理想の休日は？", choices: [{ value: "slow", label: "のんびり散歩" }, { value: "packed", label: "予定を詰め込む" }], target: "slow", note: "スローライフが好きで、商店街を散歩する時間が幸せだと話しています。" },
+  { tag: "04 · MAKE", text: "見るのとつくるのでは？", choices: [{ value: "make", label: "自分でもつくりたい" }, { value: "watch", label: "見るほうが好き" }], target: "make", note: "映画好きが高じて、2020年に『夏、至るころ』で監督デビュー。週刊誌のグラビアを撮影したこともあります。" },
+  { tag: "05 · BIRDS", text: "ペットを飼うなら？", choices: [{ value: "bird", label: "小鳥" }, { value: "other", label: "犬や猫" }], target: "bird", note: "キエリボタンインコの「ぴじょん」（愛称「ぴじー」）と暮らしています。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">ELAIZA IKEDA — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 福岡県福岡市出身・1996年4月16日生</span>
+  </div>
+  <h1 class="display">池田エライザ <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS, DIRECTOR &amp; SINGER — ARCHIVE 2009–2026</span>
+  <p class="lede">図書委員で小説家を夢見た福岡の少女が、ニコラのグランプリからCanCamのモデル、そして女優へ。「お芝居は苦手な習い事」と言いながら主演作を重ね、映画監督として『夏、至るころ』を撮り、ELAIZAとして歌う。池田エライザの歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1996.04.16</div>
+      <div class="note">おひつじ座・フィリピン生まれ</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T170</div>
+      <div class="note">公表プロフィールより</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">福岡県 ／ エヴァーグリーン・エンタテイメント</div>
+      <div class="note">2009年 ニコラ グランプリ</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">DIRECTOR</span>
+      <div class="value-ja">『夏、至るころ』</div>
+      <div class="note">2020年、監督デビュー</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>本と映画に育てられて <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="池田エライザ 基本プロフィール">
+        <thead>
+          <tr><th>項目</th><th>記録データ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>名前・読み</th><td>池田エライザ（いけだ・えらいざ / Ikeda Elaiza）※本名は池田依來沙</td></tr>
+          <tr><th>生年月日</th><td>1996年4月16日（おひつじ座）</td></tr>
+          <tr><th>出生地・出身地</th><td>フィリピン生まれ ／ 福岡県福岡市出身</td></tr>
+          <tr><th>身長</th><td>170cm</td></tr>
+          <tr><th>趣味</th><td>読書、映画鑑賞</td></tr>
+          <tr><th>活動</th><td>女優、モデル、映画監督、歌手（ELAIZA名義）</td></tr>
+          <tr><th>所属事務所</th><td>エヴァーグリーン・エンタテイメント</td></tr>
+          <tr><th>公式</th><td>{"オフィシャルサイト elaiza.com ／ 発信は2020年からInstagramに一本化"}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ProfileFigure
+      ariaLabel="池田エライザ 主な主演・監督作とキャリアの推移の図解"
+      left={{ kind: "list", heading: "SELECTED LEADS", title: "主な主演・監督作", items: [
+        { name: "ルームロンダリング", sub: "2018年・映画 主演（八雲御子）" },
+        { name: "夏、至るころ", sub: "2020年・映画 監督" },
+        { name: "舟を編む 〜私、辞書つくります〜", sub: "2024年・NHK BS 主演（岸辺みどり）" },
+        { name: "リライト", sub: "2025年・映画 主演（石田美雪）" },
+      ] }}
+      arcHeading="CAREER ARC (2009–2026)"
+      arcTitle="主な転機と出演作"
+      points={[
+        { year: "2009", label: "ニコラ" },
+        { year: "2013", label: "CanCam" },
+        { year: "2018", label: "主演映画" },
+        { year: "2020", label: "監督" },
+        { year: "2021", label: "ELAIZA" },
+      ]}
+      captionLabel="FIG. 01 — LEADS & TRAJECTORY"
+      caption="読者モデルから始まり、2018年に主演映画、2020年に監督デビュー、2021年にELAIZAとして音楽活動を本格化。演じる、撮る、歌うと、表現の場を広げてきた。"
+    />
+  </div>
+</section>
+
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>モデルから、演じて撮って歌う人へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · 2009–2014</span>
+      <h3>ニコラとCanCam</h3>
+      <p>フィリピンで生まれ、福岡で育った。学生時代は図書委員と放送委員で、作家を志したこともある。2009年、ニコラモデルオーディションでグランプリを取り、『nicola』の専属モデルに。</p>
+      <p>2013年からは『CanCam』の専属モデルになり、名前を「エライザ」表記に変えた。自撮りが評判を呼び、2014年にはクラウドファンディングでモデルブック『@elaiza_ikd』を出した。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2015–2020</span>
+      <h3>女優として、監督として</h3>
+      <p>2015年の『みんな!エスパーだよ!』でヒロインを務め、2018年の『ルームロンダリング』、2019年の『貞子』で主演。『賭ケグルイ』の桃喰綺羅莉役も話題になった。</p>
+      <p>2020年、福岡県田川市を舞台にした『夏、至るころ』で映画監督としてデビュー。同年の『FNS歌謡祭』で地上波で初めて歌声を披露した。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2021–2026</span>
+      <h3>ELAIZA、そして九条の大罪へ</h3>
+      <p>2021年に「ELAIZA」名義で音楽活動を本格的に始め、1stアルバム『失楽園』を発表。女優としては『舟を編む』『海に眠るダイヤモンド』『地面師たち』と話題作が続いた。</p>
+      <p>2025年の映画『リライト』で主演し、東京国際映画祭では審査委員長も務めた。2026年はTBS『DREAM STAGE』、Netflix『九条の大罪』に出演している。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>苦手だから、続ける <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「私自身、お芝居は苦手な習い事をしている感覚があるんですよ。」</div>
+    <div class="quote-source">Real Sound 映画部 インタビュー（2022年1月）より</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>失っていくことを知る大人</h3>
+      <p>理想の大人像を聞かれ、「大人になるってことは、得ることではなく、失っていくことなのかな」と答えた。感性を少しずつオフにしながら、次の世代に手を差し伸べられる余裕を持ちたいという。</p>
+      <p>俳優の仕事でも、軸にあるのは<strong>人助け</strong>。母のカトリックにも父の仏教にも共通する教えだと話し、仕事を通じてそこへつながる道を探している。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">BIBLE</span>
+          <h3>『愛の妖精』</h3>
+          <p class="trait-text">ジョルジュ・サンドの小説を自分の「バイブル」と呼ぶ。本を読み始めたきっかけは赤川次郎、いちばん好きな作家は寺山修司。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">GAL MIND</span>
+          <h3>ギャルになろうとあがく</h3>
+          <p class="trait-text">「ギャルマインド」を心に飼っておくと正義感が生まれる、と話す。自分は「ギャルになろうとあがいています」。</p>
+        </div>
+      </div>
+    </div>
+    <WorksIndex
+      heading="WORKS INDEX — 2009–2026"
+      items={[
+        { label: "映画（本ページ掲載分）", count: 7, unit: "TITLES" },
+        { label: "ドラマ・配信（本ページ掲載分）", count: 8, unit: "TITLES" },
+        { label: "監督作（本ページ掲載分）", count: 1, unit: "FILMS" },
+        { label: "アルバム（ELAIZA名義）", count: 1, unit: "ALBUMS" },
+      ]}
+    />
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">SLOW LIFE</span>
+      <h3>商店街を散歩する幸せ</h3>
+      <p class="trait-text">スローライフが好きで、休みを大事にするタイプ。人が多い部屋からはいつのまにか消えているという。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">FRIENDS</span>
+      <h3>料理と歌の仲間</h3>
+      <p class="trait-text">上白石萌音とは、家で料理をしたり歌ったりして親しくなった。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">PIGEON</span>
+      <h3>インコの「ぴじー」</h3>
+      <p class="trait-text">キエリボタンインコの「ぴじょん」を飼っている。愛称は「ぴじー」。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>本と映画と、人助けのこと <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">Real Sound（2022年1月）、WWDJAPAN の対談（2025年6月）、映画.com の『リライト』インタビュー（2025年6月）で語られた内容を、問答の形で要旨にまとめて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：小説、お芝居、休日）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="池田エライザさんとの「趣味・性格」共通点チェック"
+    intro="プロフィールやインタビューで語られた5つの傾向について、自分に近いほうを選ぶと、池田エライザさんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。池田エライザさんの傾向（図書委員タイプ／大勢の場から消える／のんびり散歩／自分でもつくる／小鳥派）との一致を確認できます。"
+  />
+</section>
+
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されているインタビュー・ニュース報道・公式情報をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典の公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>Real Sound 映画部「池田エライザが目指す理想の“大人像”」（2022年1月25日）</li>
+    <li>WWDJAPAN 池田エライザ×倉悠貴 対談（2025年6月11日）</li>
+    <li>映画.com『リライト』インタビュー（2025年6月12日）</li>
+    <li>Wikipedia「池田エライザ」（2026年12月閲覧。各誌の記事を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

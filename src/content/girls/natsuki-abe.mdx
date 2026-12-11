@@ -1,0 +1,275 @@
+---
+title: "阿部なつき（あべ なつき）"
+date: "2026-12-11"
+description: "原宿を何周も歩いてスカウトを待った高校生が、Popteenのオーディションでグランプリに。コロナ禍のTikTokで火がつき、「令和の峰不二子」として週プレ、FLASHの表紙、そして『キューティーハニー』の主演へ。SNS総フォロワー440万人を超える阿部なつきの歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Model"
+  - "Gravure"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+import ProfileFigure from "../../components/monograph/ProfileFigure.astro";
+import WorksIndex from "../../components/monograph/WorksIndex.astro";
+
+export const archiveCategories = [
+  { key: "model", label: "モデル・SNS" },
+  { key: "gravure", label: "グラビア・写真集" },
+  { key: "screen", label: "テレビ・ドラマ" },
+];
+
+export const archiveItems = [
+  { year: "2015.12", cat: "model", catLabel: "オーディション", title: "Popteenモデルオーディションでグランプリ", detail: "高校生、16歳のとき。以後『Popteen』に毎月レギュラーで掲載された。" },
+  { year: "2020", cat: "model", catLabel: "SNS", title: "コロナ禍の自粛期間にTikTokを始める", detail: "友人と踊った「ポケットからきゅんです!」が初動で300万回を超えて再生された。" },
+  { year: "2022.08", cat: "gravure", catLabel: "写真集", title: "1st写真集『i am natsuki』（KADOKAWA）", detail: "撮影は田中智久。同年は関西コレクションにも2度出演した。" },
+  { year: "2023.07", cat: "screen", catLabel: "テレビ", title: "『FNS27時間テレビ』で「令和の峰不二子」と紹介される", detail: "「明石家さんまのラブメイト10」に電話で生出演した。9月には TOKYO MX で顔を出してテレビに初出演。" },
+  { year: "2023.10", cat: "gravure", catLabel: "グラビア", title: "『週刊プレイボーイ』で初グラビア", detail: "同日にデジタル写真集『なっちゃんは、リアル峰不二子。』（集英社）も出た。" },
+  { year: "2024.05", cat: "screen", catLabel: "ドラマ", title: "朝日放送『ミス・ターゲット』第5話 夢乃役で連続ドラマ初出演", detail: "6月からは『ぺこぱのまるスポ』にレギュラー出演した。" },
+  { year: "2024.08", cat: "gravure", catLabel: "表紙", title: "『FLASH』で初表紙・巻頭10ページ", detail: "週プレで「今年は絶対に表紙を飾りたい」と話していた年に実現した。" },
+  { year: "2024.12", cat: "gravure", catLabel: "受賞", title: "グラジャパ！アワード2024 週プレ プラス！賞", detail: "この年は週プレに3回登場し、TGC 埼玉、TGC 北九州などのランウェイにも立った。" },
+  { year: "2025.01", cat: "gravure", catLabel: "写真集", title: "2nd写真集『追求』（幻冬舎）", detail: "撮影は笠井爾示。同月『ホンマでっか!?TV』で明石家さんまと初めて対面した。" },
+  { year: "2025.10", cat: "gravure", catLabel: "デジタル写真集", title: "デジタル写真集『blooming』（講談社）", detail: "同月、マットピラティスに取り組む様子をSNSで公開している。" },
+  { year: "2025.11", cat: "screen", catLabel: "配信ドラマ", title: "DMMショート『キューティーハニー BELOVED ENEMY』如月ハニー役で主演", detail: "「令和最強ヒロイン」として報じられた。" },
+  { year: "2026.02", cat: "gravure", catLabel: "デジタル写真集", title: "デジタル写真集『Perfect Balance』（小学館）", detail: "同月、海外誌に写真を無断で使われたことを自身のXで公表し、抗議した。" },
+  { year: "2026.06", cat: "model", catLabel: "イベント", title: "ASIA CULTURE FESTIVAL 2026 に出演", detail: "東京ガーデンシアターで行われたイベント。" },
+];
+
+export const qaCategories = [
+  { key: "start", label: "原点" },
+  { key: "work", label: "仕事" },
+  { key: "life", label: "習慣・素顔" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "start", q: "この世界に憧れたきっかけは？", a: "小学生のころから『ニコ☆プチ』『nicola』を愛読していて、表に出る仕事に憧れました。" },
+  { num: "Q02", cat: "start", q: "高校時代はどうしていた？", a: "スカウトされたくて、原宿を何周も歩いていました。そのあとPopteenのオーディションでグランプリをいただきました。" },
+  { num: "Q03", cat: "start", q: "デビューしてすぐ人気が出た？", a: "いいえ。デビュー当時は人気がなく、苦労しました。（2024年10月）" },
+  { num: "Q04", cat: "work", q: "写真集をつくるときに大切にしていることは？", a: "自分が自分のことを好きでいるためのルール。一時的に消費されるのではなく、長く応援されたいと思っています。" },
+  { num: "Q05", cat: "work", q: "2024年の目標は？", a: "ターニングポイントの年なので、絶対に表紙を飾りたい。（同年8月に FLASH で実現）" },
+  { num: "Q06", cat: "work", q: "「令和の峰不二子」と呼ばれることは？", a: "番組で「私が峰不二子！」と宣言して、笑いを取ったこともあります。" },
+  { num: "Q07", cat: "life", q: "モットーは？", a: "「昨日の自分よりも今の自分、今の自分よりも明日の自分」。" },
+  { num: "Q08", cat: "life", q: "自分の性格は？", a: "根は根暗。だからこそ、ポジティブに頑張ろうと自分に言い聞かせています。" },
+  { num: "Q09", cat: "life", q: "朝ごはんは？", a: "豆腐と納豆を必ず食べます。" },
+  { num: "Q10", cat: "life", q: "留学の経験は？", a: "ロンドン芸術大学に留学しましたが、コロナ禍で授業がリモートになり、約1年で帰国しました。" },
+  { num: "Q11", cat: "life", q: "意外な特技は？", a: "剣道初段。兄の影響で始めて、日本武道館の試合に出たこともあります。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · BREAKFAST", text: "朝ごはんは？", choices: [{ value: "same", label: "毎朝ほぼ決まっている" }, { value: "vary", label: "その日の気分で" }], target: "same", note: "朝は必ず豆腐と納豆。約10年、ラーメン・パスタ・パンを口にしなかった時期もあり、憧れがあったからつらくなかったそうです。" },
+  { tag: "02 · KENDO", text: "武道の経験は？", choices: [{ value: "yes", label: "ある" }, { value: "no", label: "ない" }], target: "yes", note: "兄の影響で剣道を始め、初段の腕前。日本武道館での試合にも出場しました。" },
+  { tag: "03 · ABROAD", text: "海外で学んでみたい？", choices: [{ value: "yes", label: "留学してみたい・したことがある" }, { value: "no", label: "国内で十分" }], target: "yes", note: "ロンドン芸術大学に留学。コロナ禍で約1年で帰国しましたが、留学中に10kg太ったというエピソードも。" },
+  { tag: "04 · MINDSET", text: "根っこの性格は？", choices: [{ value: "dark", label: "実は根暗" }, { value: "bright", label: "根っから明るい" }], target: "dark", note: "「根は根暗」と話し、ポジティブに頑張ろうと自分に言い聞かせているそうです。" },
+  { tag: "05 · SNS", text: "ショート動画は？", choices: [{ value: "post", label: "自分でも投稿する" }, { value: "watch", label: "見る専門" }], target: "post", note: "コロナ禍に始めたTikTokから人気に火がつき、SNS総フォロワーは440万人を超えています（2025年12月時点）。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">NATSUKI ABE — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 東京都出身・1999年10月6日生</span>
+  </div>
+  <h1 class="display">阿部なつき <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">MODEL &amp; GRAVURE — ARCHIVE 2015–2026</span>
+  <p class="lede">原宿を何周も歩いてスカウトを待った高校生が、Popteenのオーディションでグランプリに。コロナ禍のTikTokで火がつき、「令和の峰不二子」として週プレ、FLASHの表紙、そして『キューティーハニー』の主演へ。SNS総フォロワー440万人を超える阿部なつきの歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1999.10.06</div>
+      <div class="note">てんびん座・O型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T160</div>
+      <div class="note">2025年10月の公表値</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">東京都 ／ LEAD</div>
+      <div class="note">2015年 Popteenグランプリ</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">FOLLOWERS</span>
+      <div class="value-ja">440万人超</div>
+      <div class="note">SNS総フォロワー（2025年12月）</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>剣道初段、ロンドン帰りの末っ子 <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="阿部なつき 基本プロフィール">
+        <thead>
+          <tr><th>項目</th><th>記録データ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>名前・読み</th><td>阿部なつき（あべ・なつき / Abe Natsuki）</td></tr>
+          <tr><th>生年月日</th><td>1999年10月6日（てんびん座）</td></tr>
+          <tr><th>出身地・血液型</th><td>東京都（以前は埼玉県と公表していた時期もある） ／ O型</td></tr>
+          <tr><th>身長</th><td>160cm（2025年10月公表）</td></tr>
+          <tr><th>特技</th><td>剣道（初段）</td></tr>
+          <tr><th>学歴</th><td>東京学芸大学附属国際中等教育学校を卒業後、ロンドン芸術大学に留学</td></tr>
+          <tr><th>所属事務所</th><td>LEAD</td></tr>
+          <tr><th>公式SNS</th><td>{"YouTube: 阿部なつきチャンネル（@abenatsuki）ほか Instagram・TikTok・X"}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ProfileFigure
+      ariaLabel="阿部なつき プロフィール数値とキャリアの推移の図解"
+      left={{ kind: "sizes", heading: "THREE SIZES (CM)", title: "公称 82 – 54 – 84", values: [82, 54, 84] }}
+      arcHeading="CAREER ARC (2015–2026)"
+      arcTitle="主な転機と活動"
+      points={[
+        { year: "2015", label: "Popteen" },
+        { year: "2020", label: "TikTok" },
+        { year: "2023", label: "峰不二子" },
+        { year: "2024", label: "FLASH表紙" },
+        { year: "2025", label: "ハニー主演" },
+      ]}
+      captionLabel="FIG. 01 — FIGURES & TRAJECTORY"
+      caption="スリーサイズは2025年10月の公称値。読者モデルからSNSで人気を広げ、2023年のテレビ出演をきっかけにグラビアへ。2025年には配信ドラマで主演を務めた。"
+    />
+  </div>
+</section>
+
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>原宿の高校生から「令和の峰不二子」へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · 2015–2021</span>
+      <h3>Popteenとロンドン、そしてTikTok</h3>
+      <p>小学生のころからファッション誌に憧れ、高校時代はスカウトを待って原宿を何周も歩いた。2015年、Popteenのオーディションでグランプリを取り、毎月誌面に載るようになる。</p>
+      <p>卒業後はロンドン芸術大学に留学したが、コロナ禍で約1年で帰国。自粛期間に始めたTikTokの動画が300万回を超えて再生され、人気に火がついた。本人は「デビュー当時は人気がなく苦労した」と振り返る。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2022–2024</span>
+      <h3>「令和の峰不二子」の誕生</h3>
+      <p>2022年に1st写真集『i am natsuki』を出し、2023年夏の『FNS27時間テレビ』で「令和の峰不二子」と紹介されて一気に知られた。同年10月、『週刊プレイボーイ』で初グラビア。</p>
+      <p>2024年は「絶対に表紙を飾りたい」という目標どおり、8月に『FLASH』で初表紙を飾った。連続ドラマ初出演やレギュラー番組も始まり、年末にはグラジャパ！アワードで賞を受けた。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2025–2026</span>
+      <h3>キューティーハニーへ</h3>
+      <p>2025年1月に2nd写真集『追求』を出し、『ホンマでっか!?TV』で「峰不二子」の名付け親ともいえる明石家さんまと初めて対面した。</p>
+      <p>同年11月、DMMショートの『キューティーハニー BELOVED ENEMY』で如月ハニー役の主演を務めた。2026年もデジタル写真集『Perfect Balance』やイベント出演と、活動の場を広げている。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>根は根暗、だから前を向く <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「昨日の自分よりも今の自分、今の自分よりも明日の自分」</div>
+    <div class="quote-source">マイナビのインタビュー（2024年10月）で挙げたモットー</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>消費されないためのルール</h3>
+      <p>1st写真集をつくるとき、大切にしたのは「自分が自分のことを好きでいるためのルール」だったという。一時的に消費されるのではなく、<strong>長く応援される人</strong>でいたい、という考えが根っこにある。</p>
+      <p>自分のことを「根は根暗」と話し、だからこそポジティブに頑張ろうと言い聞かせている。2026年には写真を無断で使われたことを自ら公表して抗議するなど、自分の仕事を守る姿勢もはっきりしている。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">DISCIPLINE</span>
+          <h3>10年続けた食事の習慣</h3>
+          <p class="trait-text">朝は必ず豆腐と納豆。約10年間ラーメン・パスタ・パンを食べなかったが、憧れがあったからつらくなかったという。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">PILATES</span>
+          <h3>体づくり</h3>
+          <p class="trait-text">2025年にはマットピラティスに取り組む様子をSNSで公開した。</p>
+        </div>
+      </div>
+    </div>
+    <WorksIndex
+      heading="WORKS INDEX — 2015–2026"
+      items={[
+        { label: "紙の写真集", count: 2, unit: "BOOKS" },
+        { label: "デジタル写真集（本ページ掲載分）", count: 3, unit: "BOOKS" },
+        { label: "ドラマ（本ページ掲載分）", count: 2, unit: "TITLES" },
+        { label: "主な受賞（本ページ掲載分）", count: 2, unit: "AWARDS" },
+      ]}
+    />
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">KENDO</span>
+      <h3>剣道初段</h3>
+      <p class="trait-text">兄の影響で始め、日本武道館での試合に出たこともある。3きょうだいの末っ子。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">LONDON</span>
+      <h3>ロンドン芸術大学へ</h3>
+      <p class="trait-text">12年間通った中等教育学校を卒業してロンドンへ。コロナ禍で約1年で帰国した。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">FUJIKO</span>
+      <h3>「私が峰不二子！」</h3>
+      <p class="trait-text">呼び名の話題になると、自分から「私が峰不二子！」と宣言して笑いを取る明るさもある。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>ハニー主演のころの素顔 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">インタビューやテレビ・ラジオ出演で語られた内容を、問答の形で要旨にまとめて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：剣道、留学、表紙）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="阿部なつきさんとの「習慣・性格」共通点チェック"
+    intro="インタビューや番組で語られた5つの傾向について、自分に近いほうを選ぶと、阿部なつきさんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。阿部なつきさんの傾向（朝ごはんは固定／武道の経験あり／留学志向／根は根暗／ショート動画を投稿）との一致を確認できます。"
+  />
+</section>
+
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されているインタビュー・ニュース報道・公式情報をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典の公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>クランクイン！「SNS総フォロワー430万超・阿部なつき、令和最強ヒロインに！『キューティーハニー BELOVED ENEMY』配信決定」</li>
+    <li>クランクイン！ 人物ページ「阿部なつき」（2026年12月閲覧）</li>
+    <li>Wikipedia「阿部なつき」（2026年12月閲覧。マイナビ、週プレNEWS、集英社、TBSラジオ『こねくと』などの記事・番組を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

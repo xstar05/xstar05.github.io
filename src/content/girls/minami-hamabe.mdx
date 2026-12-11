@@ -1,0 +1,283 @@
+---
+title: "浜辺美波（はまべ みなみ）"
+date: "2026-12-11"
+description: "歯科医を志していた小学生が、東宝シンデレラのニュージェネレーション賞から女優の道へ。『君の膵臓をたべたい』で新人賞をまとめて受け、朝ドラ『らんまん』、『ゴジラ-1.0』、大河『豊臣兄弟!』へ。「女優は人生をかけるに値する職業」と語る浜辺美波の歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+import ProfileFigure from "../../components/monograph/ProfileFigure.astro";
+import WorksIndex from "../../components/monograph/WorksIndex.astro";
+
+export const archiveCategories = [
+  { key: "drama", label: "ドラマ" },
+  { key: "film", label: "映画" },
+  { key: "other", label: "受賞・写真集・転機" },
+];
+
+export const archiveItems = [
+  { year: "2011", cat: "other", catLabel: "転機", title: "第7回「東宝シンデレラ」オーディション ニュージェネレーション賞", detail: "当時の志望は女優ではなく歯科医だった。同年、映画『アリと恋文』の主演で女優デビュー。" },
+  { year: "2015", cat: "drama", catLabel: "ドラマ", title: "フジテレビ『あの日見た花の名前を僕達はまだ知らない。』本間芽衣子（めんま）役", detail: "同年は朝ドラ『まれ』に出演し、1st写真集『瞬間』も出した。" },
+  { year: "2016.12", cat: "drama", catLabel: "ドラマ", title: "MBS『咲-Saki-』宮永咲役でテレビドラマ初主演", detail: "翌2017年2月には劇場版も公開された。" },
+  { year: "2017.07", cat: "film", catLabel: "映画", title: "映画『君の膵臓をたべたい』山内桜良役", detail: "第41回日本アカデミー賞 新人俳優賞をはじめ、新人賞をまとめて受賞した。" },
+  { year: "2018.01", cat: "drama", catLabel: "ドラマ", title: "MBS『賭ケグルイ』蛇喰夢子役で主演", detail: "2019年に劇場版、2021年に続編映画も公開された。" },
+  { year: "2018.12", cat: "other", catLabel: "転機", title: "大学に進まず、女優業に専念すると表明", detail: "2019年2月に堀越高校を卒業した。" },
+  { year: "2020.08", cat: "drama", catLabel: "ドラマ", title: "日本テレビ『私たちはどうかしている』花岡七桜役", detail: "横浜流星とのW主演。同年はNHK『タリオ 復讐代行の2人』でも主演した。" },
+  { year: "2021.10", cat: "other", catLabel: "写真集", title: "写真集『20』", detail: "20歳の節目に出した写真集。同年2月には第45回エランドール賞 新人賞を受けている。" },
+  { year: "2023.03", cat: "film", catLabel: "映画", title: "映画『シン・仮面ライダー』緑川ルリ子役", detail: "弟の影響で仮面ライダーシリーズが好きだったという。" },
+  { year: "2023.04", cat: "drama", catLabel: "朝ドラ", title: "NHK連続テレビ小説『らんまん』ヒロイン・寿恵子役", detail: "第32回橋田賞 新人賞を受賞。同年末には紅白歌合戦の司会も務めた。" },
+  { year: "2023.11", cat: "film", catLabel: "映画", title: "映画『ゴジラ-1.0』大石典子役", detail: "第47回日本アカデミー賞で優秀主演女優賞（本作）と優秀助演女優賞（『シン・仮面ライダー』）を受賞。" },
+  { year: "2024.11", cat: "film", catLabel: "映画", title: "映画『六人の嘘つきな大学生』", detail: "同年は『もしも徳川家康が総理大臣になったら』で新人記者役も演じた。" },
+  { year: "2026.01", cat: "drama", catLabel: "大河", title: "NHK大河ドラマ『豊臣兄弟!』寧々役", detail: "大河ドラマへの初出演。" },
+  { year: "2026.02", cat: "film", catLabel: "映画", title: "映画『ほどなく、お別れです』清水美空役で主演", detail: "葬祭プランナーを演じた。" },
+  { year: "2026.11", cat: "film", catLabel: "映画", title: "映画『ゴジラ-0.0』典子役", detail: "神木隆之介と再び共演。第51回報知映画賞 助演女優賞を受賞した。" },
+];
+
+export const qaCategories = [
+  { key: "start", label: "原点" },
+  { key: "work", label: "お芝居" },
+  { key: "mind", label: "性格・素顔" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "start", q: "東宝シンデレラに応募したころの夢は？", a: "女優ではなく、歯科医になりたいと思っていました。" },
+  { num: "Q02", cat: "start", q: "本名で活動している理由は？", a: "父がつけてくれた名前だから。「なかなか海っぽい、夏っぽい名前です」。" },
+  { num: "Q03", cat: "work", q: "女優という仕事をどう考えている？", a: "人生をかけるに値する職業。ずっと続けていきたいです。（2019年春）" },
+  { num: "Q04", cat: "mind", q: "自分の性格は？", a: "決断は早いけれど、一度決めるとなかなか譲りません。" },
+  { num: "Q05", cat: "mind", q: "コンプレックスは？", a: "緊張しやすいところ。本番の直前は心臓がバクバクします。" },
+  { num: "Q06", cat: "work", q: "『ゴジラ-0.0』の脚本を読んだ感想は？", a: "「キングギドラが出てくる！」でした。" },
+  { num: "Q07", cat: "work", q: "ゴジラとはどんな存在？", a: "「大主演」。テーマ曲が流れると「会いたかった！」と思います。" },
+  { num: "Q08", cat: "mind", q: "若いころと比べて変わったことは？", a: "肩の力が抜けてきました。（2026年3月）" },
+  { num: "Q09", cat: "mind", q: "休日の過ごし方は？", a: "家でマイペースに過ごすのが活力。友人との食事やお酒も息抜きです。" },
+  { num: "Q10", cat: "mind", q: "苦手なことは？", a: "歌とダンス、それにクイズ番組です。" },
+  { num: "Q11", cat: "work", q: "『ゴジラ-0.0』のおすすめの見方は？", a: "「映画館に行くのが私のおすすめです」。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · INDOOR", text: "休日は？", choices: [{ value: "home", label: "家でゆっくりしたい" }, { value: "out", label: "出かけたい" }], target: "home", note: "かなりのインドア派で、家でマイペースに過ごすのが活力になるそうです。" },
+  { tag: "02 · BOOKS", text: "読書は好き？", choices: [{ value: "love", label: "よく本を読む" }, { value: "no", label: "あまり読まない" }], target: "love", note: "趣味は読書。宝塚歌劇の観劇も好きで、休日によく足を運ぶそうです。" },
+  { tag: "03 · KARAAGE", text: "揚げ物は好き？", choices: [{ value: "love", label: "唐揚げに目がない" }, { value: "no", label: "あまり食べない" }], target: "love", note: "好きな食べ物は揚げ物、とくに唐揚げ。地元・石川の真鱈の卵の煮つけも好物です。" },
+  { tag: "04 · NERVES", text: "本番の前は？", choices: [{ value: "nervous", label: "緊張してしまう" }, { value: "calm", label: "わりと平気" }], target: "nervous", note: "「緊張しやすいところがコンプレックス」と話し、本番直前は心臓がバクバクするそうです。" },
+  { tag: "05 · DOGS", text: "犬は好き？", choices: [{ value: "love", label: "大好き" }, { value: "no", label: "ほかの動物派" }], target: "love", note: "ポメラニアンの「ぽぷ」とポメプーの「こぺ」を飼っています。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">MINAMI HAMABE — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 石川県出身・2000年8月29日生</span>
+  </div>
+  <h1 class="display">浜辺美波 <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS — ARCHIVE 2011–2026</span>
+  <p class="lede">歯科医を志していた小学生が、東宝シンデレラのニュージェネレーション賞から女優の道へ。『君の膵臓をたべたい』で新人賞をまとめて受け、朝ドラ『らんまん』、『ゴジラ-1.0』、大河『豊臣兄弟!』へ。「女優は人生をかけるに値する職業」と語る浜辺美波の歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">2000.08.29</div>
+      <div class="note">おとめ座・B型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T157</div>
+      <div class="note">公表プロフィールより</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">石川県 ／ 東宝芸能</div>
+      <div class="note">2011年 東宝シンデレラ</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">JAPAN ACADEMY</span>
+      <div class="value-ja">優秀主演・助演</div>
+      <div class="note">第47回、2作品でダブル受賞</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>読書と宝塚、インドア派の素顔 <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="浜辺美波 基本プロフィール">
+        <thead>
+          <tr><th>項目</th><th>記録データ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>名前・読み</th><td>浜辺美波（はまべ・みなみ / Hamabe Minami）※本名</td></tr>
+          <tr><th>生年月日</th><td>2000年8月29日（おとめ座）</td></tr>
+          <tr><th>出身地・血液型</th><td>石川県 ／ B型</td></tr>
+          <tr><th>身長</th><td>157cm</td></tr>
+          <tr><th>趣味</th><td>読書、宝塚歌劇の観劇</td></tr>
+          <tr><th>資格・受賞</th><td>普通自動車免許、硬筆習字特選賞（石川県）</td></tr>
+          <tr><th>所属事務所</th><td>東宝芸能</td></tr>
+          <tr><th>公式SNS</th><td>{"Instagram: @minami_hamabe.official ／ X: @minami373hamabe"}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ProfileFigure
+      ariaLabel="浜辺美波 主な受賞とキャリアの推移の図解"
+      left={{ kind: "list", heading: "SELECTED AWARDS", title: "主な受賞", items: [
+        { name: "日本アカデミー賞", sub: "第41回 新人俳優賞（君の膵臓をたべたい）" },
+        { name: "ブルーリボン賞", sub: "第66回 助演女優賞（シン・仮面ライダー、ゴジラ-1.0）" },
+        { name: "日本アカデミー賞", sub: "第47回 優秀主演女優賞・優秀助演女優賞" },
+        { name: "報知映画賞", sub: "第51回 助演女優賞（ゴジラ-0.0）" },
+      ] }}
+      arcHeading="CAREER ARC (2011–2026)"
+      arcTitle="主な転機と出演作"
+      points={[
+        { year: "2011", label: "シンデレラ" },
+        { year: "2017", label: "キミスイ" },
+        { year: "2018", label: "賭ケグルイ" },
+        { year: "2023", label: "らんまん・ゴジラ" },
+        { year: "2026", label: "豊臣兄弟!" },
+      ]}
+      captionLabel="FIG. 01 — AWARDS & TRAJECTORY"
+      caption="2017年の『君の膵臓をたべたい』で新人賞をまとめて受賞。2023年の『シン・仮面ライダー』『ゴジラ-1.0』で日本アカデミー賞の主演・助演をダブル受賞し、2026年は『ゴジラ-0.0』で報知映画賞を受けた。"
+    />
+  </div>
+</section>
+
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>歯科医志望の少女から、ゴジラの典子へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · 2011–2016</span>
+      <h3>シンデレラの「新世代」</h3>
+      <p>2011年、第7回東宝シンデレラでニュージェネレーション賞を受けた。当時の夢は歯科医だったという。同年、映画『アリと恋文』の主演でデビューした。</p>
+      <p>2015年に『あの日見た花の名前を僕達はまだ知らない。』のめんま役で注目され、同年には1st写真集『瞬間』を出した。2016年の『咲-Saki-』でテレビドラマ初主演を果たす。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 2017–2022</span>
+      <h3>キミスイと賭ケグルイ</h3>
+      <p>2017年の映画『君の膵臓をたべたい』の山内桜良役で、日本アカデミー賞新人俳優賞などを受賞。2018年の『賭ケグルイ』では一転して、ギャンブルに狂う蛇喰夢子を演じた。</p>
+      <p>2018年末に大学へは進まず女優に専念すると表明。「女優は人生をかけるに値する職業」と語り、『私たちはどうかしている』『タリオ』『ドクターホワイト』と主演作を重ねた。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 2023–2026</span>
+      <h3>らんまん、ゴジラ、大河へ</h3>
+      <p>2023年は朝ドラ『らんまん』のヒロイン、『シン・仮面ライダー』、『ゴジラ-1.0』と大作が続き、年末には紅白歌合戦の司会も務めた。</p>
+      <p>2026年は大河『豊臣兄弟!』で寧々を演じ、映画『ほどなく、お別れです』で主演。11月の『ゴジラ-0.0』で再び典子を演じ、報知映画賞の助演女優賞を受けた。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>決断は早く、譲らない <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「私にとって女優は人生をかけるに値する職業だと思っているので、ずっと続けていきたい」</div>
+    <div class="quote-source">2019年春のインタビューより</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>緊張しやすさと、頑固さと</h3>
+      <p>自分の性格を「決断は早いけど一度決めてしまうとなかなか譲らない」と話す。一方で、緊張しやすいところがコンプレックスで、本番の直前は今も心臓がバクバクするという。</p>
+      <p>2026年のインタビューでは、若いころより<strong>肩の力が抜けてきた</strong>と語った。大変だと思うことにも一歩を踏み出したい、と新しい年度への意気込みを見せている。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">NAME</span>
+          <h3>「海っぽい、夏っぽい」本名</h3>
+          <p class="trait-text">「みなみ」は『タッチ』の浅倉南から。父がつけた名前なので、芸名にはしなかった。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">RIDER</span>
+          <h3>仮面ライダー好き</h3>
+          <p class="trait-text">弟の影響でシリーズが好きになり、好きな作品は『仮面ライダーウィザード』。のちに『シン・仮面ライダー』に出演した。</p>
+        </div>
+      </div>
+    </div>
+    <WorksIndex
+      heading="WORKS INDEX — 2011–2026"
+      items={[
+        { label: "ドラマ（本ページ掲載分）", count: 9, unit: "TITLES" },
+        { label: "映画（本ページ掲載分）", count: 10, unit: "TITLES" },
+        { label: "主な受賞（本ページ掲載分）", count: 8, unit: "AWARDS" },
+        { label: "写真集（本ページ掲載分）", count: 2, unit: "BOOKS" },
+      ]}
+    />
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">FLUTE</span>
+      <h3>吹奏楽部のフルート</h3>
+      <p class="trait-text">中学時代は吹奏楽部でフルートを担当していた。歌とダンスは10代のころから苦手だという。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">DOGS</span>
+      <h3>ぽぷとこぺ</h3>
+      <p class="trait-text">ポメラニアンの「ぽぷ」と、ポメプーの「こぺ」（本名コペルニクスコッペパン）と暮らしている。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">BALANCE</span>
+      <h3>三半規管が強い</h3>
+      <p class="trait-text">遊園地のコーヒーカップで酔ったことがないそう。一方、舞台挨拶で通路を間違えるなどの天然な一面も。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>『ゴジラ-0.0』公開のころの素顔 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">美的.com（2026年3月）、Oggi の神木隆之介さんとの対談（2026年10月）、過去のインタビューやイベントでの発言を、問答の形で要旨にまとめて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：ゴジラ、緊張、休日）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="浜辺美波さんとの「趣味・性格」共通点チェック"
+    intro="プロフィールやインタビューで語られた5つの傾向について、自分に近いほうを選ぶと、浜辺美波さんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。浜辺美波さんの傾向（インドア派／読書好き／唐揚げ好き／緊張しやすい／犬好き）との一致を確認できます。"
+  />
+</section>
+
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されているインタビュー・ニュース報道・公式情報をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典の公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>美的.com「浜辺美波さん『たくさんの刺激を浴びていろんな経験を重ねたい』」（2026年3月8日）</li>
+    <li>Oggi「神木隆之介×浜辺美波、ふたたびゴジラと対峙」インタビュー前編（2026年10月25日）</li>
+    <li>Oggi『ゴジラ-0.0』インタビュー後編（2026年10月27日）</li>
+    <li>クランクイン！ 人物ページ「浜辺美波」（2026年12月閲覧）</li>
+    <li>Wikipedia「浜辺美波」（2026年12月閲覧。各誌の記事を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

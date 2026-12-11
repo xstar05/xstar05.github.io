@@ -1,0 +1,281 @@
+---
+title: "葉山レイコ（はやま れいこ）"
+date: "2026-12-11"
+description: "小学5年から歌のレッスンに通った名古屋の少女が、『中学生日記』の出演をきっかけに芸能界へ。「ハワイアン族のマドンナ」として歌手デビューし、写真集とVシネマで時代を彩り、主演映画『上方苦界草紙』は海外の映画祭でグランプリに。スペイン語を特技に、今も女優を続ける葉山レイコの歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+  - "Gravure"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+import ProfileFigure from "../../components/monograph/ProfileFigure.astro";
+import WorksIndex from "../../components/monograph/WorksIndex.astro";
+
+export const archiveCategories = [
+  { key: "screen", label: "映画・ドラマ・Vシネマ" },
+  { key: "music", label: "歌手" },
+  { key: "book", label: "写真集・転機" },
+];
+
+export const archiveItems = [
+  { year: "1983.07", cat: "book", catLabel: "転機", title: "「キラキラ美少女コンテスト」でマイアイドル賞", detail: "小学生のころから児童劇団に所属し、小学5年から歌のレッスンに通っていた。" },
+  { year: "1984", cat: "screen", catLabel: "ドラマ", title: "NHK『中学生日記』に生徒役で出演", detail: "出演中にスカウトされ、芸能界入りした。" },
+  { year: "1986.04", cat: "music", catLabel: "シングル", title: "「オフショアの恋人」で歌手デビュー", detail: "キャッチコピーは「ハワイアン族のマドンナ」。デビュー年を1985年とする資料もある。" },
+  { year: "1988.04", cat: "book", catLabel: "写真集", title: "1st写真集『Elan d'or』（白夜書房）", detail: "撮影は高桑常寿。同年は『REIKO HAYAMA IN LONDON』など写真集が3冊続いた。" },
+  { year: "1989.11", cat: "screen", catLabel: "Vシネマ", title: "東映Vシネマ『クライムハンター2 裏切りの銃弾』", detail: "この作品から女優の仕事を本格的に始めた。同年は『仙女一夜』シリーズで主演も務めた。" },
+  { year: "1990.03", cat: "music", catLabel: "シングル", title: "「何、してた?」（ビクター音楽産業）で再デビュー", detail: "同年4月には渡辺達生撮影の写真集『NEO WOMAN』（ワニブックス）も出た。" },
+  { year: "1991.02", cat: "screen", catLabel: "映画", title: "映画『上方苦界草紙』お杉役で主演", detail: "監督は村野鐵太郎。イタリアのサレルノ国際映画祭でグランプリを受けた。" },
+  { year: "1991.05", cat: "book", catLabel: "写真集", title: "『激写文庫21 レイコ&麗奈』（小学館）", detail: "撮影は篠山紀信。" },
+  { year: "1993.09", cat: "screen", catLabel: "映画", title: "香港映画『妖獣都市 〜香港魔界篇〜』", detail: "海外作品にも出演した。" },
+  { year: "1994", cat: "screen", catLabel: "テレビ", title: "テレビ東京『ギルガメッシュないと』にレギュラー出演", detail: "1995年まで出演。番組の挿入歌「Pスポットの誘惑」も歌った。" },
+  { year: "2006", cat: "screen", catLabel: "テレビ", title: "NHK『スペイン語会話』に生徒役で出演", detail: "好成績を続け、年度末のチャンピオン争いでは僅差の2位だった。2007年には名古屋の局でラジオ『葉山レイコのSoy de Nagoya』も担当。" },
+  { year: "2007", cat: "screen", catLabel: "海外ドラマ", title: "韓国SBSドラマ『雪の花』山本サカエ役", detail: "韓国のドラマにも出演した。" },
+  { year: "2015.02", cat: "screen", catLabel: "映画", title: "映画『悼む人』奈儀倖世の母役", detail: "監督は堤幸彦。前年には舞台『天誅』『紅蓮、ふたたび』にも立った。" },
+  { year: "2016.12", cat: "music", catLabel: "ライブ", title: "歌手デビュー30周年のソロライブ", detail: "六本木で開き、自ら作詞した新曲「雪の花」を披露した。" },
+  { year: "2022.06", cat: "screen", catLabel: "ドラマ", title: "日本テレビ『金田一少年の事件簿』巽綾子役", detail: "道枝駿佑主演版の第8〜10話に出演した。" },
+];
+
+export const qaCategories = [
+  { key: "start", label: "原点" },
+  { key: "work", label: "仕事" },
+  { key: "life", label: "暮らし・これから" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "start", q: "歌との出会いは？", a: "幼いころから歌うのが大好きで、小学5年からレッスンに通っていました。" },
+  { num: "Q02", cat: "start", q: "歌手デビューが決まったときは？", a: "本当にうれしかったです。" },
+  { num: "Q03", cat: "start", q: "芸能界に入ったきっかけは？", a: "NHK『中学生日記』に生徒役で出ていたときにスカウトされました。" },
+  { num: "Q04", cat: "work", q: "初めての写真集『Elan d'or』の思い出は？", a: "等身大のポスターが付録につくと聞いて、ちょっと恥ずかしかったかな。" },
+  { num: "Q05", cat: "work", q: "忘れられない出演作は？", a: "主演映画『上方苦界草紙』。クランクインまで入念に準備した作品で、海外の映画祭でグランプリをいただきました。" },
+  { num: "Q06", cat: "life", q: "特技は？", a: "スペイン語。NHK『スペイン語会話』に生徒役で出ていたこともあります。" },
+  { num: "Q07", cat: "life", q: "趣味は？", a: "料理、油絵、書道。若いころはテニスや古寺めぐりも挙げていました。" },
+  { num: "Q08", cat: "life", q: "50歳を迎えて感じることは？", a: "肩の力がふわっと抜けた、不思議な感覚があります。（2019年）" },
+  { num: "Q09", cat: "life", q: "これからの目標は？", a: "仕事も私生活もマイペースに。ゆっくりでも確実にステップアップしていきたいです。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · SPANISH", text: "外国語の勉強は？", choices: [{ value: "yes", label: "続けている・得意な言語がある" }, { value: "no", label: "特にしていない" }], target: "yes", note: "特技はスペイン語。NHK『スペイン語会話』では生徒役で好成績を続け、年度末のチャンピオン争いで僅差の2位でした。" },
+  { tag: "02 · ART", text: "絵や書道は？", choices: [{ value: "yes", label: "筆を持つのが好き" }, { value: "no", label: "見るほうが好き" }], target: "yes", note: "趣味に油絵と書道を挙げています。" },
+  { tag: "03 · KITCHEN", text: "料理は？", choices: [{ value: "cook", label: "自分で作るのが好き" }, { value: "no", label: "食べる専門" }], target: "cook", note: "所属事務所のプロフィールでも、趣味の最初に料理を挙げています。" },
+  { tag: "04 · TEMPLES", text: "旅先で行きたいのは？", choices: [{ value: "temple", label: "古いお寺や名所" }, { value: "city", label: "街なかやショッピング" }], target: "temple", note: "1989年ごろのプロフィールには、趣味として古寺めぐりが書かれていました。" },
+  { tag: "05 · PACE", text: "仕事の進め方は？", choices: [{ value: "mypace", label: "マイペースにこつこつ" }, { value: "fast", label: "一気に駆け上がりたい" }], target: "mypace", note: "「ゆっくりでも確実にステップアップしていきたい」と、マイペースな歩みを大切にしています。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">REIKO HAYAMA — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 愛知県名古屋市出身・1969年7月13日生</span>
+  </div>
+  <h1 class="display">葉山レイコ <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS &amp; SINGER — ARCHIVE 1983–2026</span>
+  <p class="lede">小学5年から歌のレッスンに通った名古屋の少女が、『中学生日記』の出演をきっかけに芸能界へ。「ハワイアン族のマドンナ」として歌手デビューし、写真集とVシネマで時代を彩り、主演映画『上方苦界草紙』は海外の映画祭でグランプリに。スペイン語を特技に、今も女優を続ける葉山レイコの歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1969.07.13</div>
+      <div class="note">かに座・A型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T162</div>
+      <div class="note">事務所プロフィールより</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ORIGINS &amp; AGENCY</span>
+      <div class="value-ja">名古屋市 ／ 浅井企画</div>
+      <div class="note">1986年 歌手デビュー</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">GRAND PRIX</span>
+      <div class="value-ja">『上方苦界草紙』</div>
+      <div class="note">1991年、サレルノ国際映画祭</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>歌が好きな名古屋の少女 <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="葉山レイコ 基本プロフィール">
+        <thead>
+          <tr><th>項目</th><th>記録データ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>名前・読み</th><td>葉山レイコ（はやま・れいこ / Hayama Reiko）※別表記 葉山麗子</td></tr>
+          <tr><th>生年月日</th><td>1969年7月13日（かに座）</td></tr>
+          <tr><th>出身地・血液型</th><td>愛知県名古屋市 ／ A型</td></tr>
+          <tr><th>身長</th><td>162cm（1980年代末のプロフィールでは160cm）</td></tr>
+          <tr><th>趣味</th><td>料理、油絵、書道</td></tr>
+          <tr><th>特技</th><td>スペイン語</td></tr>
+          <tr><th>所属事務所</th><td>浅井企画</td></tr>
+          <tr><th>歌手デビュー</th><td>1986年4月「オフショアの恋人」（1985年とする資料もある）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ProfileFigure
+      ariaLabel="葉山レイコ 主な写真集とキャリアの推移の図解"
+      left={{ kind: "list", heading: "SELECTED BOOKS", title: "主な写真集", items: [
+        { name: "Elan d'or", sub: "1988年・白夜書房（撮影 高桑常寿）" },
+        { name: "Still", sub: "1989年・集英社（撮影 平地勲）" },
+        { name: "NEO WOMAN", sub: "1990年・ワニブックス（撮影 渡辺達生）" },
+        { name: "激写文庫21 レイコ&麗奈", sub: "1991年・小学館（撮影 篠山紀信）" },
+      ] }}
+      arcHeading="CAREER ARC (1983–2026)"
+      arcTitle="主な転機と出演作"
+      points={[
+        { year: "1984", label: "中学生日記" },
+        { year: "1986", label: "歌手デビュー" },
+        { year: "1991", label: "上方苦界草紙" },
+        { year: "2006", label: "スペイン語" },
+        { year: "2022", label: "金田一" },
+      ]}
+      captionLabel="FIG. 01 — BOOKS & TRAJECTORY"
+      caption="1988年から91年にかけて、名だたる写真家と写真集を重ねた。並行してVシネマと映画で女優の道を広げ、1991年の主演映画は海外の映画祭でグランプリを受けた。"
+    />
+  </div>
+</section>
+
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>ハワイアン族のマドンナから、40年の女優人生へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · 1983–1987</span>
+      <h3>児童劇団から歌手デビューへ</h3>
+      <p>小学生のころから児童劇団に入り、小学5年からは歌のレッスンに通った。1983年に美少女コンテストでマイアイドル賞を受け、NHK『中学生日記』に出ていたところをスカウトされる。</p>
+      <p>1986年4月、「ハワイアン族のマドンナ」のキャッチコピーで「オフショアの恋人」を出し、歌手デビュー。本人は、デビューが決まったときは本当にうれしかったと振り返る。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 1988–1995</span>
+      <h3>写真集とVシネマ、そして主演映画</h3>
+      <p>1988年の『Elan d'or』を皮切りに、渡辺達生、篠山紀信らと写真集を重ねた。1989年の『クライムハンター2』から女優の仕事を本格化し、Vシネマで主演を務めていく。</p>
+      <p>1991年の主演映画『上方苦界草紙』は、クランクインまで入念に準備した作品。イタリアのサレルノ国際映画祭でグランプリを受けた。1994年からは『ギルガメッシュないと』にレギュラー出演した。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 1996–2026</span>
+      <h3>スペイン語と、続いていく女優業</h3>
+      <p>1990年代後半からは2時間ドラマや刑事ドラマに数多く出演。2006年にはNHK『スペイン語会話』の生徒役で好成績を収め、2007年には韓国ドラマ『雪の花』にも出た。</p>
+      <p>2015年の映画『悼む人』、2016年の歌手デビュー30周年ライブ、2022年の『金田一少年の事件簿』と、歌と芝居の両方を続けている。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>ゆっくりでも、確実に <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「幼い頃から歌うのが大好きで。」</div>
+    <div class="quote-source">週刊ポスト 創刊50周年企画（2019年10月）より</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>肩の力が抜けた50歳</h3>
+      <p>2019年、同い年の『週刊ポスト』の創刊50周年企画で半生を振り返った。節目の年齢を迎えて、肩の力がふわっと抜けた不思議な感覚があるという。</p>
+      <p>これからは仕事も私生活もマイペースに、<strong>ゆっくりでも確実に</strong>ステップアップしていきたいと話している。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">ESPAÑOL</span>
+          <h3>スペイン語の優等生</h3>
+          <p class="trait-text">NHK『スペイン語会話』では、成績で進級や落第が決まる演出のなか好成績を続け、チャンピオン争いで僅差の2位だった。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">NAGOYA</span>
+          <h3>名古屋を冠したラジオ</h3>
+          <p class="trait-text">2007年にはラジオ『葉山レイコのSoy de Nagoya』でパーソナリティを務めた。番組名はスペイン語で「名古屋出身です」。</p>
+        </div>
+      </div>
+    </div>
+    <WorksIndex
+      heading="WORKS INDEX — 1983–2026"
+      items={[
+        { label: "シングル", count: 6, unit: "SINGLES" },
+        { label: "写真集（本ページ掲載分）", count: 5, unit: "BOOKS" },
+        { label: "映画（本ページ掲載分）", count: 3, unit: "TITLES" },
+        { label: "ドラマ・Vシネマ（本ページ掲載分）", count: 5, unit: "TITLES" },
+      ]}
+    />
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">BRUSH</span>
+      <h3>油絵と書道</h3>
+      <p class="trait-text">趣味は料理、油絵、書道。若いころのプロフィールにはテニスや古寺めぐりも書かれていた。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">SONGWRITER</span>
+      <h3>自ら詞を書く</h3>
+      <p class="trait-text">デビュー30周年のライブでは、自分で作詞した新曲「雪の花」を披露した。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">REISSUE</span>
+      <h3>34年越しの初CD化</h3>
+      <p class="trait-text">1990年の曲「たそがれ時間」が、2024年に編曲家・山川恵津子の作品集で初めてCDになった。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>デビューから50歳までを振り返って <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">週刊ポスト創刊50周年企画（2019年10月）で本人が語った内容を中心に、公表プロフィールの情報を加えて、問答の形で要旨にまとめて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：歌、スペイン語、写真集）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="葉山レイコさんとの「趣味・性格」共通点チェック"
+    intro="プロフィールやインタビューで語られた5つの傾向について、自分に近いほうを選ぶと、葉山レイコさんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。葉山レイコさんの傾向（外国語が得意／絵や書道が好き／料理好き／古寺めぐり／マイペース）との一致を確認できます。"
+  />
+</section>
+
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されているインタビュー・ニュース報道・公式情報をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典の公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>NEWSポストセブン（週刊ポスト 2019年10月18・25日号）創刊50周年企画 葉山レイコ（2019年10月16日）</li>
+    <li>WEBザテレビジョン 人物ページ「葉山レイコ」（2026年12月閲覧）</li>
+    <li>allcinema 人物ページ「葉山レイコ」（2026年12月閲覧）</li>
+    <li>Wikipedia「葉山レイコ」（2026年12月閲覧。浅井企画のプロフィールなどを出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />

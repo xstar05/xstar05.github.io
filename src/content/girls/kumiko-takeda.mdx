@@ -1,0 +1,284 @@
+---
+title: "武田久美子（たけだ くみこ）"
+date: "2026-12-11"
+description: "中学生で東大駒場祭のアイドルコンテストに優勝し、13歳で映画『ハイティーン・ブギ』のヒロインに。アイドル、女優、写真集で時代をつくり、1999年に渡米してサンディエゴで娘を育てた。2026年、23年ぶりの写真集『Sango』を出すまでの歩みを記録したファンアーカイブ。"
+author: "xstar05"
+presentation: monograph
+tags:
+  - "Actress"
+  - "Gravure"
+---
+
+import ArchiveFilter from "../../components/monograph/ArchiveFilter.astro";
+import QAList from "../../components/monograph/QAList.astro";
+import AffinityCheck from "../../components/monograph/AffinityCheck.astro";
+import MonographReveal from "../../components/monograph/MonographReveal.astro";
+import ProfileFigure from "../../components/monograph/ProfileFigure.astro";
+import WorksIndex from "../../components/monograph/WorksIndex.astro";
+
+export const archiveCategories = [
+  { key: "screen", label: "映画・ドラマ" },
+  { key: "music", label: "歌手" },
+  { key: "book", label: "写真集・著書・転機" },
+];
+
+export const archiveItems = [
+  { year: "1981.11", cat: "book", catLabel: "転機", title: "東大駒場祭「東大生が選ぶアイドルコンテスト'81」で優勝", detail: "中学生のとき、雑誌で見た主催サークルに自分で応募し、1263人の中から選ばれた。" },
+  { year: "1982", cat: "screen", catLabel: "映画", title: "映画『ハイティーン・ブギ』宮下桃子役でヒロイン", detail: "主演は近藤真彦。13歳でのデビュー作となった。同年、日本テレビ『陽あたり良好!』にも出演。" },
+  { year: "1983.01", cat: "music", catLabel: "シングル", title: "1stシングル「噂になってもいい」", detail: "作詞は来生えつこ、作曲は加藤和彦。5月には2ndシングル「シャワーホリデー」を出した。" },
+  { year: "1983", cat: "screen", catLabel: "ドラマ", title: "フジテレビ『さよなら三角』星野明日香役で主演", detail: "同年、写真集『TOUCH ME KUMIKO』（近代映画社）も出ている。" },
+  { year: "1983.10", cat: "music", catLabel: "アルバム", title: "アルバム『クミコレクション 15/83』", detail: "3月の『クミコミニケーション』に続く2枚目のアルバム。2007年にはコンプリート盤が出た。" },
+  { year: "1988", cat: "screen", catLabel: "映画", title: "映画『花のあすか組!』（東宝）", detail: "1984年『トロピカルミステリー 青春共和国』、1986年『人間の約束』などに続く出演作。" },
+  { year: "1989", cat: "book", catLabel: "写真集", title: "写真集『My Dear Stephanie』（ワニブックス）", detail: "撮影は渡辺達生。「貝殻ビキニ」で話題になり、30万部のヒットになった。" },
+  { year: "1990", cat: "screen", catLabel: "映画", title: "映画『テクニカル・ヴァージン』で主演", detail: "1996年には『目を閉じて抱いて』でも主演を務めた。" },
+  { year: "1994", cat: "book", catLabel: "写真集", title: "写真集『Lady Casablanca』（スコラ）", detail: "海外ロケの「レディ・シリーズ」三部作の第1弾。翌年『Lady New York』『Lady Malaga』が続いた。" },
+  { year: "1999", cat: "book", catLabel: "転機", title: "結婚し、アメリカ・サンディエゴへ移住", detail: "同年、TBS『天国に一番近い男』に君島春子役で出演している。" },
+  { year: "2003", cat: "book", catLabel: "写真集", title: "写真集『Me』（音楽専科社）", detail: "この後、2026年の『Sango』まで写真集は23年空くことになる。" },
+  { year: "2004", cat: "book", catLabel: "著書", title: "著書『武田久美子という生き方』（小学館）", detail: "翌2005年には『くみこの掟』（講談社）も出した。" },
+  { year: "2015", cat: "screen", catLabel: "ドラマ", title: "TBS金曜ドラマ『ウロボロス』我孫子桐乃役", detail: "22年ぶりの連続ドラマ出演と紹介された。" },
+  { year: "2019", cat: "screen", catLabel: "映画", title: "映画『翔んで埼玉』壇ノ浦恵子役", detail: "大ヒットしたコメディ映画に出演した。" },
+  { year: "2026.09", cat: "book", catLabel: "写真集", title: "23年ぶりの写真集『Sango』（講談社）", detail: "2026年3月上旬に沖縄・石垣島で撮影。撮影は ND CHOW。サンゴを使う案は本人のアイデアだという。" },
+];
+
+export const qaCategories = [
+  { key: "idol", label: "アイドル時代" },
+  { key: "work", label: "写真集・仕事" },
+  { key: "life", label: "暮らし・子育て" },
+];
+
+export const qaItems = [
+  { num: "Q01", cat: "idol", q: "デビューのころの気持ちは？", a: "当時はまだ13歳。ヒロインに選ばれて、あれよあれよという間にデビューしていました。" },
+  { num: "Q02", cat: "idol", q: "アイドル時代の忙しさは？", a: "寝る時間も考える時間もなく、学校にも行けなくなるほどでした。" },
+  { num: "Q03", cat: "idol", q: "いちばん大変だった営業は？", a: "ムツゴロウ動物王国での営業の帰り、飛行機が欠航して空港前のホテルに3日間缶詰めになりました。" },
+  { num: "Q04", cat: "idol", q: "歌の仕事は好きでしたか？", a: "そんなに好きではなかった。お芝居とモデルの仕事が好きでした。" },
+  { num: "Q05", cat: "work", q: "この仕事を続けようと思ったきっかけは？", a: "映画館で、この仕事をずっとやっていきたい、ずっと映る人間でありたいと感じました。" },
+  { num: "Q06", cat: "work", q: "『Sango』のサンゴは誰のアイデア？", a: "私のアイデアです。お告げのようにひらめきました。" },
+  { num: "Q07", cat: "work", q: "『Sango』の撮影はどうでしたか？", a: "3月上旬の石垣島は寒く、砂嵐の中での撮影でした。" },
+  { num: "Q08", cat: "work", q: "体型を保つ理由は？", a: "20歳ごろから見た目を変えたくないと思ってきました。サイズも体重も若いころとほとんど変わらず、出産後もすぐに戻しました。" },
+  { num: "Q09", cat: "life", q: "娘さんにはどんな教育を？", a: "1度も「勉強しなさい」と言ったことがありません。進路も手続きも、本人が自分で決めて進めました。" },
+  { num: "Q10", cat: "life", q: "アメリカでの子育てで大変だったことは？", a: "頼れる人がいなかったこと。本当に大変でした。" },
+  { num: "Q11", cat: "life", q: "英語は？", a: "最初は大変でしたし、今も永遠に勉強です。" },
+];
+
+export const affinityQuestions = [
+  { tag: "01 · BALLET", text: "体を動かす習慣は？", choices: [{ value: "lesson", label: "習いごとやレッスンに通っている" }, { value: "no", label: "特にない" }], target: "lesson", note: "子どものころからバレエを習い、今はレッスンを週3〜4回に増やしています。ウォーキングも続けています。" },
+  { tag: "02 · SUN", text: "日差しへの対策は？", choices: [{ value: "strict", label: "徹底して避ける" }, { value: "loose", label: "あまり気にしない" }], target: "strict", note: "日差しの強い時期は日中に外へ出ない「バンパイアのような生活」。日焼け止め、日傘、手袋が欠かせず、買い物やごみ出しも日が暮れてからだそうです。" },
+  { tag: "03 · MEALS", text: "毎日の食事は？", choices: [{ value: "same", label: "ほぼ同じものを食べる" }, { value: "vary", label: "毎日いろいろ変えたい" }], target: "same", note: "毎日ほぼ同じものを食べることが多く、朝は納豆ご飯。昼は好きなものを食べますが、油ものは控えめです。" },
+  { tag: "04 · NIGHT", text: "疲れて帰った夜は？", choices: [{ value: "wash", label: "シャワーと洗顔は必ずする" }, { value: "sleep", label: "そのまま寝てしまうこともある" }], target: "wash", note: "どんなに疲れていても、シャワーを浴びずに寝たり、顔を洗わずに寝たりすることは「絶対にしない」そうです。" },
+  { tag: "05 · ABROAD", text: "海外での暮らしに興味は？", choices: [{ value: "yes", label: "住んでみたい" }, { value: "no", label: "日本がいい" }], target: "yes", note: "1999年に渡米し、サンディエゴで暮らしています。英語は「永遠に勉強」と話しています。" },
+];
+
+{/* Layout follows luna-sawakita.mdx (ported from public/girls/luna.html). Styles: "MONOGRAPH" section in src/styles/global.css */}
+
+<header class="mono-header">
+  <div class="top-meta-bar">
+    <span class="label">KUMIKO TAKEDA — EDITORIAL FAN MONOGRAPH</span>
+    <span class="label-ja">独立ファン編集アーカイブ ／ 1968年8月12日生・サンディエゴ在住</span>
+  </div>
+  <h1 class="display">武田久美子 <span class="latin-em">Monograph</span></h1>
+  <span class="label kicker">ACTRESS &amp; GRAVURE — ARCHIVE 1981–2026</span>
+  <p class="lede">中学生で東大駒場祭のアイドルコンテストに優勝し、13歳で映画『ハイティーン・ブギ』のヒロインに。アイドル、女優、写真集で時代をつくり、1999年に渡米してサンディエゴで娘を育てた。2026年、23年ぶりの写真集『Sango』を出すまでの歩みを記録したファンアーカイブ。</p>
+  <div class="key-figures-grid">
+    <div class="ruled-top">
+      <span class="label">BIRTHDATE</span>
+      <div class="value">1968.08.12</div>
+      <div class="note">しし座・A型</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">HEIGHT</span>
+      <div class="value">T158</div>
+      <div class="note">公表プロフィールより</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">BASE &amp; AGENCY</span>
+      <div class="value-ja">米サンディエゴ ／ グローバルプロモーション</div>
+      <div class="note">1999年に渡米</div>
+    </div>
+    <div class="ruled-top">
+      <span class="label">LATEST BOOK</span>
+      <div class="value-ja">『Sango』</div>
+      <div class="note">2026年9月、23年ぶりの写真集</div>
+    </div>
+  </div>
+  <nav class="toc-nav" aria-label="ページ内目次">
+    <a class="toc-link" href="#sec-profile">01 Profile</a>
+    <a class="toc-link" href="#sec-career">02 Career &amp; Works</a>
+    <a class="toc-link" href="#sec-personality">03 Personality</a>
+    <a class="toc-link" href="#sec-qa">04 Q&amp;A &amp; Affinity</a>
+    <a class="toc-link" href="#sec-sources">05 Sources</a>
+  </nav>
+</header>
+
+<section id="sec-profile" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 01</span>
+      <span class="label-ja">基本プロフィール</span>
+    </div>
+    <h2>「東大生が選んだアイドル」から <span class="latin-em">Dossier</span></h2>
+  </div>
+  <div class="asymmetric-split">
+    <div>
+      <table class="atelier-table" aria-label="武田久美子 基本プロフィール">
+        <thead>
+          <tr><th>項目</th><th>記録データ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>名前・読み</th><td>武田久美子（たけだ・くみこ / Takeda Kumiko）</td></tr>
+          <tr><th>生年月日</th><td>1968年8月12日（しし座）</td></tr>
+          <tr><th>出身地・血液型</th><td>資料により静岡県生まれ／愛知県生まれと記載が分かれる ／ A型</td></tr>
+          <tr><th>身長</th><td>158cm</td></tr>
+          <tr><th>習慣</th><td>バレエ（週3〜4回）、ウォーキング</td></tr>
+          <tr><th>拠点</th><td>アメリカ・カリフォルニア州サンディエゴ（1999年から）</td></tr>
+          <tr><th>所属事務所</th><td>グローバルプロモーション</td></tr>
+          <tr><th>公式SNS</th><td>{"Instagram: @kumikotakedaofficial ／ ブログ: ameblo.jp/kumikotakeda"}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ProfileFigure
+      ariaLabel="武田久美子 主な写真集とキャリアの推移の図解"
+      left={{ kind: "list", heading: "SELECTED BOOKS", title: "主な写真集", items: [
+        { name: "TOUCH ME KUMIKO", sub: "1983年・近代映画社" },
+        { name: "My Dear Stephanie", sub: "1989年・ワニブックス（貝殻ビキニ）" },
+        { name: "Lady Casablanca", sub: "1994年・スコラ（レディ・シリーズ）" },
+        { name: "Sango", sub: "2026年・講談社（23年ぶり）" },
+      ] }}
+      arcHeading="CAREER ARC (1981–2026)"
+      arcTitle="主な転機と作品"
+      points={[
+        { year: "1981", label: "駒場祭優勝" },
+        { year: "1982", label: "ハイティーン・ブギ" },
+        { year: "1989", label: "貝殻ビキニ" },
+        { year: "1999", label: "渡米" },
+        { year: "2026", label: "Sango" },
+      ]}
+      captionLabel="FIG. 01 — BOOKS & TRAJECTORY"
+      caption="1983年の初写真集から2003年の『Me』まで、ほぼ毎年のように写真集を出した。渡米後は日本での仕事を絞り、2026年に23年ぶりの写真集『Sango』を出した。"
+    />
+  </div>
+</section>
+
+<section id="sec-career" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 02</span>
+      <span class="label-ja">経歴と主要な活動実績</span>
+    </div>
+    <h2>13歳のヒロインから、23年ぶりの写真集へ <span class="latin-em">Chronicle</span></h2>
+  </div>
+  <div class="story-columns">
+    <article class="story-chapter">
+      <span class="label">CHAPTER I · 1981–1988</span>
+      <h3>駒場祭の優勝、そしてアイドルへ</h3>
+      <p>子どものころから目立つのが好きで、いつかタレントの仕事をしたいと考えていた。中学生のとき、雑誌で見た東大駒場祭のアイドルコンテストに自分で応募し、1263人の中から優勝した。</p>
+      <p>1982年、近藤真彦主演の映画『ハイティーン・ブギ』でヒロインに選ばれ、13歳でデビュー。翌年には主演ドラマ『さよなら三角』、シングル「噂になってもいい」「シャワーホリデー」と続き、寝る時間もないほど忙しくなった。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER II · 1989–1998</span>
+      <h3>貝殻ビキニと写真集の時代</h3>
+      <p>1989年の写真集『My Dear Stephanie』で見せた「貝殻ビキニ」が大きな話題になり、30万部のヒットに。撮影はハワイのモロカイ島だった。</p>
+      <p>その後も海外ロケの「レディ・シリーズ」などを毎年のように出し、映画『テクニカル・ヴァージン』『目を閉じて抱いて』では主演を務めた。本人は「私ほどちょっとずつ露出を増やしていった人間はいないんじゃないかな？」と振り返る。</p>
+    </article>
+    <article class="story-chapter">
+      <span class="label">CHAPTER III · 1999–2026</span>
+      <h3>サンディエゴの暮らしと『Sango』</h3>
+      <p>1999年に結婚してサンディエゴへ移り、頼れる人のいない土地で娘を育てた。2015年の『ウロボロス』で22年ぶりに連続ドラマへ出演し、2019年には映画『翔んで埼玉』にも出ている。</p>
+      <p>2026年9月、23年ぶりの写真集『Sango』を講談社から出した。撮影は3月上旬の石垣島。サンゴを使う案は「お告げのようにひらめいた」本人のアイデアだという。</p>
+    </article>
+  </div>
+  <ArchiveFilter items={archiveItems} categories={archiveCategories} />
+</section>
+
+<section id="sec-personality" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 03</span>
+      <span class="label-ja">魅力とパーソナリティ</span>
+    </div>
+    <h2>見た目を変えないという決意 <span class="latin-em">Character</span></h2>
+  </div>
+  <div class="quote-callout">
+    <div class="quote-text">「この仕事をずっとやっていきたい。私はずっと映る人間でありたい」</div>
+    <div class="quote-source">テレ東プラス インタビュー後編（2026年9月）より</div>
+  </div>
+  <div class="asymmetric-split-reverse">
+    <div>
+      <h3>20歳のころからの約束ごと</h3>
+      <p>「見た目を変えたくない」という思いは20歳ごろからあるという。体のサイズも体重も若いころとほとんど変わらず、出産後もすぐに戻した。</p>
+      <p>そのための習慣は地道だ。子どものころから続けるバレエのレッスンを今は<strong>週3〜4回</strong>に増やし、ウォーキングも欠かさない。食事は毎日ほぼ同じで、朝は納豆ご飯、油ものは控えめ。</p>
+      <div class="trait-grid">
+        <div class="ruled-top">
+          <span class="label">VAMPIRE LIFE</span>
+          <h3>日差しを避ける暮らし</h3>
+          <p class="trait-text">日差しの強い時期は日中に外へ出ない「バンパイアのような生活」。買い物やごみ出しも日が暮れてからにしている。</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">NIGHT RULE</span>
+          <h3>洗わずに寝ない</h3>
+          <p class="trait-text">どんなに疲れていても、シャワーを浴びずに、顔を洗わずに寝ることは「絶対にしない」。</p>
+        </div>
+      </div>
+    </div>
+    <WorksIndex
+      heading="WORKS INDEX — 1981–2026"
+      items={[
+        { label: "写真集（本ページ掲載分）", count: 7, unit: "BOOKS" },
+        { label: "映画・ドラマ（本ページ掲載分）", count: 11, unit: "TITLES" },
+        { label: "シングル", count: 5, unit: "SINGLES" },
+        { label: "著書", count: 2, unit: "BOOKS" },
+      ]}
+    />
+  </div>
+  <div class="trait-grid trait-grid-spaced">
+    <div class="ruled-top">
+      <span class="label">HANDS OFF</span>
+      <h3>「勉強しなさい」と言わない</h3>
+      <p class="trait-text">娘には1度も「勉強しなさい」と言ったことがないという。進路も手続きも本人が決め、今はアメリカのメディカルスクールで学んでいる。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">IDEA</span>
+      <h3>自分で考える写真集</h3>
+      <p class="trait-text">『Sango』では、年齢で何かを言う人たちの度肝を抜く作品をめざした。サンゴのアイデアも自分で出している。</p>
+    </div>
+    <div class="ruled-top">
+      <span class="label">ENGLISH</span>
+      <h3>「永遠に勉強です」</h3>
+      <p class="trait-text">渡米から20年以上たっても、英語は最初から大変で、今も「永遠に勉強」と話す。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-qa" class="editorial-section reveal">
+  <div class="section-header">
+    <div class="section-index">
+      <span class="label">SECTION 04</span>
+      <span class="label-ja">一問一答＆パーソナリティ照合</span>
+    </div>
+    <h2>『Sango』発売のころの素顔 <span class="latin-em">Questionnaire</span></h2>
+  </div>
+  <p class="qa-intro">テレ東プラスのインタビュー前後編（2026年9月）で語られた内容を、問答の形で要旨にまとめて収録。カテゴリやキーワードで絞り込めるほか、後半の共通点チェックで自分の傾向との重なりを確かめられる。</p>
+  <QAList items={qaItems} categories={qaCategories} searchLabel="キーワード検索（例：バレエ、Sango、子育て）" />
+  <AffinityCheck
+    questions={affinityQuestions}
+    title="武田久美子さんとの「習慣・暮らし」共通点チェック"
+    intro="インタビューで語られた5つの習慣について、自分に近いほうを選ぶと、武田久美子さんとの一致度と解説が表示されます。"
+    placeholder="ボタンから自分の傾向を選んでください。武田久美子さんの傾向（レッスンに通う／日差しを徹底して避ける／毎日ほぼ同じ食事／夜は必ず洗う／海外暮らし）との一致を確認できます。"
+  />
+</section>
+
+<section id="sec-sources" class="mono-sources reveal">
+  <div>
+    <span class="label">COLOPHON &amp; SOURCES</span>
+    <h3>出典・参考文献</h3>
+    <p>本ページは公開されているインタビュー・ニュース報道・公式情報をもとに構成した非公式のファン編集アーカイブです。掲載データは各出典の公開時点の記録に基づきます。</p>
+  </div>
+  <ul class="source-list">
+    <li>テレ東プラス「武田久美子『サンゴショット』の衝撃！医学生の娘を育て上げた“ノータッチ”教育論」（2026年9月13日）</li>
+    <li>テレ東プラス「武田久美子『ハイティーン・ブギ』秘話…アイドル時代の過酷な営業明かす」（2026年9月24日）</li>
+    <li>GetNavi web「武田久美子、23年ぶりの写真集発売決定 先行カット公開」（2026年6月27日）</li>
+    <li>クランクイン！ 人物ページ「武田久美子」（2026年12月閲覧）</li>
+    <li>Wikipedia「武田久美子」（2026年12月閲覧。各誌の記事を出典とする記述を含む）</li>
+  </ul>
+</section>
+
+<MonographReveal />
