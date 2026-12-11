@@ -18878,13 +18878,17 @@
     "height": 162,
     "weight": null,
     "birthday": "1998-11-11",
-    "instagram": "",
-    "x": "",
+    "instagram": "luna_9811",
+    "x": "luna__gl",
     "youtube": "",
     "official": null,
-    "attributes": [],
-    "memo": "属性: Wikipediaで人物を特定できず未判定",
-    "use": false
+    "attributes": [
+      "グラビアアイドル",
+      "モデル",
+      "アイドル"
+    ],
+    "memo": "",
+    "use": true
   },
   {
     "name": "澤木律沙",
