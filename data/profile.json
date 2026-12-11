@@ -1297,6 +1297,24 @@
     "use": true
   },
   {
+    "name": "阿部なつき",
+    "bust": 82,
+    "waist": 54,
+    "hip": 84,
+    "height": 160,
+    "weight": 42,
+    "birthday": "1999-10-06",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "attributes": [
+      "モデル",
+      "グラビアアイドル"
+    ],
+    "memo": "体重は2025年10月の本人投稿の値。スリーサイズは25歳時点の記事の値",
+    "use": true
+  },
+  {
     "name": "阿部華也子",
     "bust": null,
     "waist": null,
@@ -3224,6 +3242,23 @@
     "use": true
   },
   {
+    "name": "花咲楓香",
+    "bust": 90,
+    "waist": 60,
+    "hip": 85,
+    "height": 160,
+    "weight": null,
+    "birthday": "2001-09-30",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "値は非公式ブログのもので未確認",
+    "use": true
+  },
+  {
     "name": "華原朋美",
     "bust": null,
     "waist": null,
@@ -3712,6 +3747,24 @@
       "アイドル"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "菊地姫奈",
+    "bust": 85,
+    "waist": 58,
+    "hip": 84,
+    "height": 159,
+    "weight": null,
+    "birthday": "2004-10-19",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "attributes": [
+      "俳優",
+      "グラビアアイドル"
+    ],
+    "memo": "スリーサイズは2020年（15歳時点）の記事の値",
     "use": true
   },
   {
@@ -15984,6 +16037,23 @@
     "use": true
   },
   {
+    "name": "芳根京子",
+    "bust": 79,
+    "waist": 55,
+    "hip": 82,
+    "height": 159,
+    "weight": null,
+    "birthday": "1997-02-28",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "attributes": [
+      "俳優"
+    ],
+    "memo": "スリーサイズは非公式の値。身長は158cmとする資料もある",
+    "use": true
+  },
+  {
     "name": "芳本美代子",
     "bust": null,
     "waist": null,
@@ -16036,6 +16106,24 @@
     ],
     "memo": "2025年時点の公称。身長159・160cmとする資料もある",
     "use": false
+  },
+  {
+    "name": "豊島心桜",
+    "bust": 82,
+    "waist": 62,
+    "hip": 88,
+    "height": 167,
+    "weight": null,
+    "birthday": "2003-09-25",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "attributes": [
+      "俳優",
+      "グラビアアイドル"
+    ],
+    "memo": "スリーサイズは2020年頃の資料の値",
+    "use": true
   },
   {
     "name": "北見千賀",
@@ -17034,6 +17122,23 @@
     ],
     "memo": "90-58-85とする資料もある",
     "use": false
+  },
+  {
+    "name": "葉月くれあ",
+    "bust": 84,
+    "waist": 59,
+    "hip": 82,
+    "height": 153,
+    "weight": null,
+    "birthday": "2003-11-19",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "ミスマガジン2024グランプリ",
+    "use": true
   },
   {
     "name": "葉月つばさ",
