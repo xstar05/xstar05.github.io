@@ -1,0 +1,7 @@
+---
+import { boxPlotSvg, type BoxPlotOptions } from "../../utils/statsCharts";
+
+type Props = BoxPlotOptions;
+---
+
+<Fragment set:html={boxPlotSvg(Astro.props)} />

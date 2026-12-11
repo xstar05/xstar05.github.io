@@ -1,0 +1,67 @@
+---
+interface Bar {
+    label: string;
+    value: number;
+    /** ツールチップ（HTML）。省略時はラベルと値 */
+    tip?: string;
+}
+
+interface Props {
+    title?: string;
+    note?: string;
+    unit?: string;
+    bars: Bar[];
+}
+
+const { title, note, unit = "人", bars } = Astro.props;
+
+const W = 640;
+const H = 240;
+const pad = { top: 28, right: 8, bottom: 36, left: 36 };
+const plotW = W - pad.left - pad.right;
+const plotH = H - pad.top - pad.bottom;
+
+const maxV = Math.max(1, ...bars.map((b) => b.value));
+const step = maxV > 120 ? 50 : maxV > 60 ? 20 : maxV > 30 ? 10 : 5;
+const yMax = Math.ceil(maxV / step) * step;
+const yTicks = Array.from({ length: yMax / step + 1 }, (_, i) => i * step);
+const y = (v: number) => pad.top + plotH - (v / yMax) * plotH;
+
+const slot = plotW / bars.length;
+const bw = Math.min(56, slot * 0.62);
+
+function barPath(x0: number, x1: number, y0: number, yBase: number) {
+    const r = Math.min(4, (x1 - x0) / 2, yBase - y0);
+    return `M${x0},${yBase} V${y0 + r} Q${x0},${y0} ${x0 + r},${y0} H${x1 - r} Q${x1},${y0} ${x1},${y0 + r} V${yBase} Z`;
+}
+---
+
+<figure class="stats-figure">
+    {title && (
+        <figcaption class="stats-figcaption">
+            <span class="stats-figtitle">{title}</span>
+            {note && <span class="body-xs">{note}</span>}
+        </figcaption>
+    )}
+    <svg viewBox={`0 0 ${W} ${H}`} class="stats-svg" role="img" aria-label={title ?? "棒グラフ"}>
+        {yTicks.map((t) => (
+            <g>
+                <line x1={pad.left} x2={W - pad.right} y1={y(t)} y2={y(t)} class="stats-grid" />
+                <text x={pad.left - 6} y={y(t)} class="stats-tick" text-anchor="end" dominant-baseline="middle">{t}</text>
+            </g>
+        ))}
+        <text x={pad.left - 6} y={pad.top - 14} class="stats-tick" text-anchor="end">{unit}</text>
+        {bars.map((b, i) => {
+            const cx = pad.left + slot * (i + 0.5);
+            return (
+                <g class="stats-hit" data-tip={b.tip ?? `${b.label}<br><b>${b.value}${unit}</b>`}>
+                    <rect x={pad.left + slot * i} y={pad.top} width={slot} height={plotH} fill="transparent" />
+                    {b.value > 0 && <path d={barPath(cx - bw / 2, cx + bw / 2, y(b.value), y(0))} class="stats-bar" />}
+                    <text x={cx} y={y(b.value) - 6} class="stats-tick" text-anchor="middle">{b.value}</text>
+                    <text x={cx} y={y(0) + 18} class="stats-tick" text-anchor="middle">{b.label}</text>
+                </g>
+            );
+        })}
+        <line x1={pad.left} x2={W - pad.right} y1={y(0)} y2={y(0)} class="stats-axis" />
+    </svg>
+</figure>

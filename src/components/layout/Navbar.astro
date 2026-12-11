@@ -21,7 +21,13 @@ const currentPath = Astro.url.pathname;
                         class={`nav-link ${
                             currentPath === link.href ||
                             (link.href !== "/" &&
-                                currentPath.startsWith(link.href))
+                                currentPath.startsWith(link.href) &&
+                                !NAV_LINKS.some(
+                                    (other) =>
+                                        other.href.length > link.href.length &&
+                                        other.href.startsWith(link.href) &&
+                                        currentPath.startsWith(other.href),
+                                ))
                                 ? "active"
                                 : "inactive"
                         }`}

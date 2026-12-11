@@ -1,0 +1,7 @@
+---
+import { histogramSvg, type HistogramOptions } from "../../utils/statsCharts";
+
+type Props = HistogramOptions;
+---
+
+<Fragment set:html={histogramSvg(Astro.props)} />

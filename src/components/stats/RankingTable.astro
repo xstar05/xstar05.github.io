@@ -1,0 +1,47 @@
+---
+import { ranking, ageAt, fmt, type RankingDef } from "../../utils/profileStats";
+
+interface Props {
+    def: RankingDef;
+    limit?: number;
+}
+
+const { def, limit = 20 } = Astro.props;
+const r = ranking(def, limit);
+
+// 位置バーの範囲：全データの最小〜最大
+const pos = (v: number) => ((v - r.min) / (r.max - r.min || 1)) * 100;
+const f = (v: number) => (def.digits === 3 ? v.toFixed(3) : fmt(v, def.digits));
+---
+
+<div class="stats-rank">
+    <p class="body-xs stats-rank-meta">
+        対象 {r.n}人 ・ 中央値 {f(r.median)}{def.unit} ・ 右のバーは全体（最小 {f(r.min)} 〜 最大 {f(r.max)}）の中での位置で、灰色の帯が中央の50%、縦線が中央値。
+        <span class="stats-flag">要確認</span> は極端な外れ値か、memo に「未確認」などの記述があるデータ。
+    </p>
+    <ol class="stats-rank-list">
+        {r.rows.map((row) => {
+            const age = ageAt(row.birthday);
+            return (
+                <li class="stats-rank-row">
+                    <span class="stats-rank-no">{row.rank}</span>
+                    <span class="stats-rank-name">
+                        {row.name}
+                        {row.suspect && <span class="stats-flag">要確認</span>}
+                        {age !== null && <span class="body-xs">（{age}歳）</span>}
+                    </span>
+                    <span class="stats-rank-value">
+                        {f(row.value)}
+                        <small>{def.unit}</small>
+                    </span>
+                    <span class="stats-rank-track" aria-hidden="true">
+                        <span class="stats-rank-iqr" style={`left:${pos(r.q1)}%;width:${pos(r.q3) - pos(r.q1)}%`}></span>
+                        <span class="stats-rank-median" style={`left:${pos(r.median)}%`}></span>
+                        <span class="stats-rank-dot" style={`left:${pos(row.value)}%`}></span>
+                    </span>
+                </li>
+            );
+        })}
+    </ol>
+    {r.tiedHidden > 0 && <p class="body-xs stats-note">ほかに {r.rows[r.rows.length - 1].rank}位タイが {r.tiedHidden}人います。</p>}
+</div>
