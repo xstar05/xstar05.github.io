@@ -14,17 +14,24 @@ const pos = (v: number) => ((v - r.min) / (r.max - r.min || 1)) * 100;
 const f = (v: number) => (def.digits === 3 ? v.toFixed(3) : fmt(v, def.digits));
 ---
 
-<div class="stats-rank">
+<div class="stats-rank" data-rank data-limit={limit}>
     <p class="body-xs stats-rank-meta">
-        対象 {r.n}人 ・ 中央値 {f(r.median)}{def.unit} ・ 右のバーは全体（最小 {f(r.min)} 〜 最大 {f(r.max)}）の中での位置で、灰色の帯が中央の50%、縦線が中央値。
+        対象 <span data-rank-n>{r.n}</span>人（全体 {r.n}人） ・ 全体の中央値 {f(r.median)}{def.unit} ・ 右のバーは全体（最小 {f(r.min)} 〜 最大 {f(r.max)}）の中での位置で、灰色の帯が中央の50%、縦線が中央値。
         <span class="stats-flag">要確認</span> は極端な外れ値か、memo に「未確認」などの記述があるデータ。
     </p>
     <ol class="stats-rank-list">
-        {r.rows.map((row) => {
+        {r.all.map((row, i) => {
             const age = ageAt(row.birthday);
             return (
-                <li class="stats-rank-row">
-                    <span class="stats-rank-no">{row.rank}</span>
+                <li
+                    class="stats-rank-row"
+                    hidden={i >= limit}
+                    data-rank-row
+                    data-value={row.value}
+                    data-age-group={row.ageGroup ?? "unknown"}
+                    data-attrs={row.attributes.length ? `|${row.attributes.join("|")}|` : "|未判定|"}
+                >
+                    <span class="stats-rank-no" data-rank-no>{row.rank}</span>
                     <span class="stats-rank-name">
                         {row.name}
                         {row.suspect && <span class="stats-flag">要確認</span>}
@@ -43,5 +50,8 @@ const f = (v: number) => (def.digits === 3 ? v.toFixed(3) : fmt(v, def.digits));
             );
         })}
     </ol>
-    {r.tiedHidden > 0 && <p class="body-xs stats-note">ほかに {r.rows[r.rows.length - 1].rank}位タイが {r.tiedHidden}人います。</p>}
+    <p class="body-xs stats-note" data-rank-empty hidden>条件に当てはまる人がいません。</p>
+    <p class="body-xs stats-note" data-rank-note hidden={r.tiedHidden === 0}>
+        {r.tiedHidden > 0 && `ほかに ${r.rows[r.rows.length - 1].rank}位タイが ${r.tiedHidden}人います。`}
+    </p>
 </div>

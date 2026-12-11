@@ -1,0 +1,37 @@
+---
+import { AGE_GROUPS, ATTRIBUTES } from "../../utils/profileStats";
+
+interface Props {
+    /** 絞り込む対象の名前。スクリプトはこの名前で対象とチェック欄を結び付ける */
+    scope: string;
+}
+
+const { scope } = Astro.props;
+const groups = [
+    {
+        key: "age",
+        legend: "年代",
+        options: [...AGE_GROUPS.map((g) => ({ value: g.key, label: g.label })), { value: "unknown", label: "不明" }],
+    },
+    {
+        key: "attrs",
+        legend: "属性",
+        options: [...ATTRIBUTES, "未判定"].map((a) => ({ value: a, label: a })),
+    },
+];
+---
+
+<div class="stats-filters" data-filters={scope}>
+    {groups.map((g) => (
+        <fieldset class="stats-filter" data-filter={g.key}>
+            <legend class="body-xs">{g.legend}</legend>
+            {g.options.map((o) => (
+                <label class="body-sm stats-check">
+                    <input type="checkbox" value={o.value} checked />
+                    {o.label}
+                </label>
+            ))}
+            <button type="button" class="stats-tab stats-filter-clear" data-filter-clear>すべて解除</button>
+        </fieldset>
+    ))}
+</div>

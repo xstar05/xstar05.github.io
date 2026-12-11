@@ -11,10 +11,14 @@ export interface Profile {
     instagram: string;
     x: string;
     youtube: string;
+    /** 属性（複数可）。Wikipedia で人物を特定できなかった人は空配列 */
+    attributes: string[];
     memo: string;
+    /** false のデータは集計から除外。未指定または true なら使う */
+    use?: boolean;
 }
 
-export const PROFILES = raw as Profile[];
+export const PROFILES = (raw as Profile[]).filter((p) => p.use !== false);
 
 export type MetricKey = "height" | "bust" | "waist" | "hip" | "weight";
 
@@ -192,6 +196,22 @@ export function eras(list: Profile[] = PROFILES): Era[] {
     }));
 }
 
+/* ---------- 属性別 ---------- */
+
+export const ATTRIBUTES = ["俳優", "モデル", "グラビアアイドル", "アイドル", "歌手", "AV女優", "その他"] as const;
+
+/** 属性でグループ化。複数の属性を持つ人は、それぞれのグループに入る */
+export function attributeGroups(list: Profile[] = PROFILES): Era[] {
+    return ATTRIBUTES.map((a) => ({
+        key: a,
+        label: a,
+        members: list.filter((p) => p.attributes?.includes(a)),
+    }));
+}
+
+/** 属性が未判定（空配列）の人 */
+export const unclassified = (list: Profile[] = PROFILES) => list.filter((p) => !p.attributes?.length);
+
 /* ---------- ランキング ---------- */
 
 export interface RankingDef {
@@ -234,6 +254,9 @@ export interface RankedRow {
     name: string;
     value: number;
     birthday: string;
+    /** 現在の年齢層（AGE_GROUPS の key）。誕生日が不明なら null */
+    ageGroup: string | null;
+    attributes: string[];
     /** 極端な外れ値（3×IQR の外）か、memo に疑いの記述がある */
     suspect: boolean;
 }
@@ -258,6 +281,8 @@ export function ranking(def: RankingDef, limit = 20, list: Profile[] = PROFILES)
             name: r.p.name,
             value: r.v,
             birthday: r.p.birthday,
+            ageGroup: ageGroup(r.p),
+            attributes: r.p.attributes ?? [],
             suspect: r.v < lo || r.v > hi || isDoubtful(r.p),
         });
     });
@@ -265,7 +290,7 @@ export function ranking(def: RankingDef, limit = 20, list: Profile[] = PROFILES)
     const last = top[top.length - 1];
     // 最下位と同率で表示しきれなかった人数
     const tiedHidden = last ? rows.slice(limit).filter((r) => r.rank === last.rank).length : 0;
-    return { rows: top, tiedHidden, n: all.length, median: s.median, q1: s.q1, q3: s.q3, min: s.min, max: s.max };
+    return { rows: top, all: rows, tiedHidden, n: all.length, median: s.median, q1: s.q1, q3: s.q3, min: s.min, max: s.max };
 }
 
 /** 基準日（JST）時点の満年齢 */
@@ -415,61 +440,6 @@ export function describeR(r: number): string {
     if (a >= 0.4) return `${dir}相関`;
     if (a >= 0.2) return `弱い${dir}相関`;
     return "ほぼ相関なし";
-}
-
-/* ---------- 要確認データ ---------- */
-
-export interface Issue {
-    name: string;
-    item: string;
-    value: string;
-    reason: string;
-}
-
-/** 入力ミスや別人の情報が混ざっている可能性のあるデータを洗い出す */
-export function findIssues(list: Profile[] = PROFILES): Issue[] {
-    const issues: Issue[] = [];
-    for (const m of METRICS) {
-        const pts = points(m.key, list);
-        const [lo, hi] = extremeRange(pts.map((p) => p.value));
-        for (const p of pts) {
-            if (p.value < lo || p.value > hi) {
-                issues.push({
-                    name: p.name,
-                    item: m.label,
-                    value: `${fmt(p.value)}${m.unit}`,
-                    reason: `極端な値（多くの人は ${fmt(Math.max(0, lo), 0)}〜${fmt(hi, 0)}${m.unit} に収まる）`,
-                });
-            }
-        }
-    }
-    for (const p of list) {
-        if (num(p.waist) && num(p.bust) && p.waist >= p.bust) {
-            issues.push({ name: p.name, item: "B・W", value: `B${p.bust} / W${p.waist}`, reason: "ウエストがバスト以上" });
-        }
-        if (num(p.waist) && num(p.hip) && p.waist >= p.hip) {
-            issues.push({ name: p.name, item: "W・H", value: `W${p.waist} / H${p.hip}`, reason: "ウエストがヒップ以上" });
-        }
-        if (num(p.height) && num(p.weight)) {
-            const bmi = p.weight / (p.height / 100) ** 2;
-            if (bmi < 14 || bmi > 32) {
-                issues.push({
-                    name: p.name,
-                    item: "身長・体重",
-                    value: `${p.height}cm / ${p.weight}kg`,
-                    reason: `身長と体重の組み合わせが不自然（BMI ${bmi.toFixed(1)}）`,
-                });
-            }
-        }
-        const y = birthYear(p);
-        if (y !== null && (y < 1920 || y > new Date().getFullYear() - 10)) {
-            issues.push({ name: p.name, item: "誕生日", value: p.birthday, reason: "生年が不自然" });
-        }
-        if (isDoubtful(p)) {
-            issues.push({ name: p.name, item: "memo", value: "", reason: p.memo });
-        }
-    }
-    return issues.sort((a, b) => a.name.localeCompare(b.name, "ja"));
 }
 
 /** 誕生月ごとの人数（月日が分かる人のみ） */

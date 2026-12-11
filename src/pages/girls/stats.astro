@@ -5,6 +5,7 @@ import BoxPlot from "../../components/stats/BoxPlot.astro";
 import BarChart from "../../components/stats/BarChart.astro";
 import RankingTable from "../../components/stats/RankingTable.astro";
 import Scatter from "../../components/stats/Scatter.astro";
+import GroupFilters from "../../components/stats/GroupFilters.astro";
 import { PAGES } from "../../config";
 import {
     PROFILES,
@@ -15,9 +16,12 @@ import {
     points,
     summarize,
     eras,
-    findIssues,
+    attributeGroups,
+    unclassified,
     birthMonths,
     ageAt,
+    ATTRIBUTES,
+    ageGroup,
     fmt,
     pct,
 } from "../../utils/profileStats";
@@ -41,10 +45,9 @@ const complete = PROFILES.filter((p) => p.bust != null && p.waist != null && p.h
 const rowsOf = (keys: string[]) =>
     metricStats.filter((m) => keys.includes(m.key)).map((m) => ({ label: m.label, points: m.pts }));
 
-// 誕生月・要確認・全件
+// 誕生月・全件
 const months = birthMonths();
 const monthTotal = months.reduce((a, b) => a + b, 0);
-const issues = findIssues();
 const tableRows = [...PROFILES].sort((a, b) => a.name.localeCompare(b.name, "ja"));
 const cell = (v: number | null) => (typeof v === "number" ? fmt(v) : "");
 
@@ -56,6 +59,17 @@ const eraTable = eraList.map((e) => ({
     ...e,
     cells: metricStats.map((m) => {
         const pts = points(m.key, e.members);
+        return { n: pts.length, mean: pts.length ? summarize(pts).mean : NaN };
+    }),
+}));
+
+// 属性別（複数の属性を持つ人は重複して数える）
+const attrList = attributeGroups();
+const unclassifiedCount = unclassified().length;
+const attrTable = attrList.map((a) => ({
+    ...a,
+    cells: metricStats.map((m) => {
+        const pts = points(m.key, a.members);
         return { n: pts.length, mean: pts.length ? summarize(pts).mean : NaN };
     }),
 }));
@@ -227,9 +241,75 @@ const eraTable = eraList.map((e) => ({
         </div>
     </section>
 
-    <!-- 4. ランキング -->
+    <!-- 4. 属性別 -->
     <section class="editorial-section">
-        <h2 class="section-title">04 — Ranking</h2>
+        <h2 class="section-title">04 — By Attribute</h2>
+        <p class="body-sm">
+            属性（俳優、グラビアアイドルなど）ごとの比較です。属性は Wikipedia のカテゴリから判定しており、複数の属性を持つ人はそれぞれに数えています。人物を特定できず未判定の {unclassifiedCount}人は含みません。
+        </p>
+        <div class="stats-grid-2">
+            <BarChart
+                title="属性別の人数"
+                note={`未判定 ${unclassifiedCount}人`}
+                bars={attrList.map((a) => ({ label: a.label, value: a.members.length }))}
+            />
+            <div>
+                <h3 class="stats-figtitle">属性別の平均</h3>
+                <div class="stats-table-wrap">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>属性</th>
+                                {metricStats.map((m) => <th>{m.label}</th>)}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {attrTable.map((a) => (
+                                <tr>
+                                    <th>{a.label}</th>
+                                    {a.cells.map((c) => (
+                                        <td>
+                                            {c.n ? fmt(c.mean) : "—"}
+                                            <span class="stats-n">{c.n ? `n=${c.n}` : ""}</span>
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="body-xs stats-note">n は各項目の値がある人数。n が小さい属性の平均は参考程度です。</p>
+            </div>
+        </div>
+
+        <h3 class="stats-subhead">属性別のバラツキ</h3>
+        <div class="stats-tabs" data-tabs>
+            <div class="stats-tablist" role="tablist">
+                {eraMetrics.map((m, i) => (
+                    <button type="button" role="tab" class="stats-tab" data-tab={m.key} aria-selected={i === 0 ? "true" : "false"}>
+                        {m.label}
+                    </button>
+                ))}
+            </div>
+            {eraMetrics.map((m, i) => (
+                <div role="tabpanel" data-panel={m.key} hidden={i !== 0}>
+                    <BoxPlot
+                        title=""
+                        unit={m.unit}
+                        showN
+                        tickStep={m.key === "height" ? 5 : 10}
+                        rows={attrList.map((a) => ({ label: a.label, points: points(m.key, a.members) }))}
+                    />
+                </div>
+            ))}
+            <p class="body-xs">5人未満の属性は箱ひげを描かず、一人ずつ点で表示しています。</p>
+        </div>
+    </section>
+
+    <!-- 5. ランキング -->
+    <section class="editorial-section">
+        <h2 class="section-title">05 — Ranking</h2>
+        <GroupFilters scope="ranking" />
         <div class="stats-tabs" data-tabs>
             <div class="stats-tablist" role="tablist">
                 {RANKINGS.map((d, i) => (
@@ -246,9 +326,9 @@ const eraTable = eraList.map((e) => ({
         </div>
     </section>
 
-    <!-- 5. 相関 -->
+    <!-- 6. 相関 -->
     <section class="editorial-section">
-        <h2 class="section-title">05 — Correlation</h2>
+        <h2 class="section-title">06 — Correlation</h2>
         <p class="body-sm">
             2つの項目の関係を散布図で見ます。相関係数 r は −1〜1 で、1 に近いほど「一方が大きいと他方も大きい」関係が強いことを表します。線は回帰直線です。同じ値の人は1つの点にまとめ、人数が多いほど濃く表示しています。
         </p>
@@ -268,47 +348,14 @@ const eraTable = eraList.map((e) => ({
         </div>
     </section>
 
-    <!-- 6. 誕生月 -->
+    <!-- 7. 誕生月 -->
     <section class="editorial-section">
-        <h2 class="section-title">06 — Birth Month</h2>
+        <h2 class="section-title">07 — Birth Month</h2>
         <BarChart
             title="誕生月別の人数"
             note={`月日が分かる ${monthTotal}人`}
             bars={months.map((n, i) => ({ label: `${i + 1}月`, value: n }))}
         />
-    </section>
-
-    <!-- 7. 要確認データ -->
-    <section class="editorial-section">
-        <h2 class="section-title">07 — Data Check</h2>
-        <p class="body-sm">
-            自動で見つけた、入力ミスや別人の情報が混ざっている可能性のあるデータです（{issues.length}件）。極端な値、ありえない組み合わせ、memo に「未確認」などの記述があるものを拾っています。
-        </p>
-        <details class="stats-details">
-            <summary>一覧を開く</summary>
-            <div class="stats-table-wrap">
-                <table class="stats-table stats-table-left">
-                    <thead>
-                        <tr>
-                            <th>名前</th>
-                            <th>項目</th>
-                            <th>値</th>
-                            <th>理由</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {issues.map((it) => (
-                            <tr>
-                                <th>{it.name}</th>
-                                <td>{it.item}</td>
-                                <td>{it.value}</td>
-                                <td class="stats-wrap">{it.reason}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-        </details>
     </section>
 
     <!-- 8. 全件 -->
@@ -322,6 +369,7 @@ const eraTable = eraList.map((e) => ({
             </label>
             <span class="body-xs" data-table-count></span>
         </div>
+        <GroupFilters scope="table" />
         <div class="stats-table-wrap stats-table-scroll">
             <table class="stats-table stats-table-all" data-table>
                 <thead>
@@ -334,6 +382,7 @@ const eraTable = eraList.map((e) => ({
                         <th><button type="button" data-sort="weight">体重</button></th>
                         <th><button type="button" data-sort="birthday" data-type="text">誕生日</button></th>
                         <th><button type="button" data-sort="age">年齢</button></th>
+                        <th>属性</th>
                         <th>memo</th>
                     </tr>
                 </thead>
@@ -352,6 +401,8 @@ const eraTable = eraList.map((e) => ({
                                 data-birthday={p.birthday}
                                 data-age={age ?? ""}
                                 data-complete={complete ? "1" : "0"}
+                                data-age-group={ageGroup(p) ?? "unknown"}
+                                data-attrs={p.attributes?.length ? `|${p.attributes.join("|")}|` : "|未判定|"}
                             >
                                 <th>{p.name}</th>
                                 <td>{cell(p.height)}</td>
@@ -361,6 +412,7 @@ const eraTable = eraList.map((e) => ({
                                 <td>{cell(p.weight)}</td>
                                 <td>{p.birthday}</td>
                                 <td>{age ?? ""}</td>
+                                <td class="stats-attrs">{p.attributes?.join("・")}</td>
                                 <td class="stats-memo">{p.memo}</td>
                             </tr>
                         );
@@ -416,6 +468,85 @@ const eraTable = eraList.map((e) => ({
     }
     document.addEventListener("astro:page-load", initTabs);
 
+    /**
+     * 年代・属性のチェック欄（GroupFilters）を読む。
+     * 行の data-age-group と data-attrs（|属性|属性| 形式）で判定する。
+     * 欄の中はどれかに当てはまれば OK、欄どうしは両方に当てはまる人だけ。
+     */
+    function groupFilter(scope: string, onChange: () => void) {
+        const root = document.querySelector<HTMLElement>(`[data-filters="${scope}"]`);
+        const checks = (key: string) => [
+            ...(root?.querySelectorAll<HTMLInputElement>(`[data-filter="${key}"] input[type=checkbox]`) ?? []),
+        ];
+        const ageChecks = checks("age");
+        const attrChecks = checks("attrs");
+        const values = (list: HTMLInputElement[]) => list.filter((c) => c.checked).map((c) => c.value);
+
+        [...ageChecks, ...attrChecks].forEach((c) => c.addEventListener("change", onChange));
+        root?.querySelectorAll<HTMLButtonElement>("[data-filter-clear]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                btn.closest("[data-filter]")
+                    ?.querySelectorAll<HTMLInputElement>("input[type=checkbox]")
+                    .forEach((c) => (c.checked = false));
+                onChange();
+            });
+        });
+
+        return {
+            matcher() {
+                if (!root) return () => true;
+                const ages = values(ageChecks);
+                const attrs = values(attrChecks);
+                return (el: HTMLElement) =>
+                    ages.includes(el.dataset.ageGroup ?? "") &&
+                    attrs.some((a) => (el.dataset.attrs ?? "").includes(`|${a}|`));
+            },
+        };
+    }
+
+    function initRanking() {
+        const lists = [...document.querySelectorAll<HTMLElement>("[data-rank]")];
+        if (!lists.length) return;
+        const update = () => {
+            const match = groups.matcher();
+            for (const list of lists) {
+                const limit = Number(list.dataset.limit);
+                const rows = [...list.querySelectorAll<HTMLElement>("[data-rank-row]")];
+                // 絞り込み後に順位を振り直す。同じ値は同順位（1,2,2,4…）
+                const matched: { row: HTMLElement; rank: number }[] = [];
+                for (const row of rows) {
+                    row.hidden = true;
+                    if (!match(row)) continue;
+                    const prev = matched[matched.length - 1];
+                    const rank = prev && prev.row.dataset.value === row.dataset.value ? prev.rank : matched.length + 1;
+                    matched.push({ row, rank });
+                }
+                const top = matched.slice(0, limit);
+                top.forEach(({ row, rank }) => {
+                    row.hidden = false;
+                    const no = row.querySelector("[data-rank-no]");
+                    if (no) no.textContent = String(rank);
+                });
+                const lastRank = top[top.length - 1]?.rank;
+                // 最下位と同率で表示しきれなかった人数
+                const hiddenTies = matched.slice(limit).filter((m) => m.rank === lastRank).length;
+                const shown = matched.length;
+                const n = list.querySelector("[data-rank-n]");
+                if (n) n.textContent = String(shown);
+                const empty = list.querySelector<HTMLElement>("[data-rank-empty]");
+                if (empty) empty.hidden = shown > 0;
+                const note = list.querySelector<HTMLElement>("[data-rank-note]");
+                if (note) {
+                    note.hidden = hiddenTies === 0;
+                    note.textContent = hiddenTies ? `ほかに ${lastRank}位タイが ${hiddenTies}人います。` : "";
+                }
+            }
+        };
+        const groups = groupFilter("ranking", update);
+        update();
+    }
+    document.addEventListener("astro:page-load", initRanking);
+
     function initTable() {
         const table = document.querySelector<HTMLTableElement>("[data-table]");
         if (!table) return;
@@ -424,14 +555,17 @@ const eraTable = eraList.map((e) => ({
         const search = document.querySelector<HTMLInputElement>("[data-table-search]");
         const completeOnly = document.querySelector<HTMLInputElement>("[data-table-complete]");
         const count = document.querySelector<HTMLElement>("[data-table-count]");
+        const groups = groupFilter("table", () => filter());
 
         const filter = () => {
             const q = (search?.value ?? "").trim().toLowerCase();
+            const match = groups.matcher();
             let shown = 0;
             for (const r of rows) {
                 const ok =
                     (!q || (r.dataset.name ?? "").toLowerCase().includes(q)) &&
-                    (!completeOnly?.checked || r.dataset.complete === "1");
+                    (!completeOnly?.checked || r.dataset.complete === "1") &&
+                    match(r);
                 r.hidden = !ok;
                 if (ok) shown++;
             }
