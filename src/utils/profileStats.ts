@@ -223,11 +223,88 @@ export interface RankingDef {
     digits: number;
     order: "desc" | "asc";
     value: (p: Profile) => number | null;
+    /** 計算式などの補足。ランキング表の上に表示する */
+    note?: string;
 }
 
 const num = (v: number | null): v is number => typeof v === "number";
 
+/** スタイル指数の基準（身長に対する理想の比率） */
+const STYLE_IDEAL = { bust: 0.54, waist: 0.38, hip: 0.54 } as const;
+
+interface Bwh {
+    b: number;
+    w: number;
+    h: number;
+    height: number;
+}
+
+/** 身長・B・W・H がすべてそろっていれば取り出す */
+function bwhOf(p: Profile): Bwh | null {
+    if (!num(p.height) || p.height <= 0 || !num(p.bust) || !num(p.waist) || !num(p.hip)) return null;
+    return { b: p.bust, w: p.waist, h: p.hip, height: p.height };
+}
+
+/**
+ * つり合い（100点満点）。B・W・H を身長で割った比率が、
+ * 理想の比率（B＝身長×0.54、W＝身長×0.38、H＝身長×0.54）から何%ずれているかを
+ * 3項目の二乗平均平方根でまとめ、100 から引く
+ */
+function balanceScore(x: Bwh): number {
+    const dev = [
+        (x.b / x.height - STYLE_IDEAL.bust) / STYLE_IDEAL.bust,
+        (x.w / x.height - STYLE_IDEAL.waist) / STYLE_IDEAL.waist,
+        (x.h / x.height - STYLE_IDEAL.hip) / STYLE_IDEAL.hip,
+    ];
+    return 100 - 100 * Math.sqrt(dev.reduce((s, d) => s + d * d, 0) / dev.length);
+}
+
+/** 平均と標準偏差から、z 値に直す関数をつくる */
+function zScorer(values: number[]): (v: number) => number {
+    const n = values.length;
+    const mean = values.reduce((s, v) => s + v, 0) / n;
+    const sd = Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / (n - 1)) || 1;
+    return (v) => (v - mean) / sd;
+}
+
+/**
+ * スタイル指数の計算に使う物差し。絞り込みで点数が変わらないよう、
+ * 絞り込む前の全員（身長・B・W・H がそろう人）を基準にする
+ */
+const styleScale = (() => {
+    const xs = PROFILES.map(bwhOf).filter((x): x is Bwh => x !== null);
+    // メリハリ：(B−W)/身長・(H−W)/身長が大きく、W/身長が小さいほど高い
+    const zBw = zScorer(xs.map((x) => (x.b - x.w) / x.height));
+    const zHw = zScorer(xs.map((x) => (x.h - x.w) / x.height));
+    const zW = zScorer(xs.map((x) => x.w / x.height));
+    const curve = (x: Bwh) => (zBw((x.b - x.w) / x.height) + zHw((x.h - x.w) / x.height) - zW(x.w / x.height)) / 3;
+    const zCurve = zScorer(xs.map(curve));
+    const zBalance = zScorer(xs.map(balanceScore));
+    const mix = (x: Bwh) => (zBalance(balanceScore(x)) + zCurve(curve(x))) / 2;
+    const zMix = zScorer(xs.map(mix));
+    return (x: Bwh) => 50 + 10 * zMix(mix(x));
+})();
+
+/**
+ * スタイル指数（偏差値、平均50）。「つり合い」（理想の比率からのずれの小ささ）と
+ * 「メリハリ」（くびれの大きさ）をそれぞれ偏差値にそろえて半分ずつ平均し、
+ * もう一度偏差値に直したもの。身長・B・W・H のどれかがなければ null
+ */
+export function styleIndex(p: Profile): number | null {
+    const x = bwhOf(p);
+    return x ? styleScale(x) : null;
+}
+
 export const RANKINGS: RankingDef[] = [
+    {
+        key: "style-desc",
+        label: "スタイル指数",
+        unit: "",
+        digits: 1,
+        order: "desc",
+        value: styleIndex,
+        note: "スタイル指数は「つり合い」と「メリハリ」を半分ずつ合わせた偏差値（平均50）。つり合いは、理想の比率（バスト＝身長×0.54、ウエスト＝身長×0.38、ヒップ＝身長×0.54）からのずれの小ささ。メリハリは、(バスト−ウエスト)÷身長・(ヒップ−ウエスト)÷身長の大きさとウエスト÷身長の小ささ。偏差値の基準は、絞り込む前の全員（身長・B・W・H がそろう人）。測れるのはプロポーションだけで、人の魅力そのものではない。",
+    },
     { key: "height-desc", label: "身長が高い", unit: "cm", digits: 1, order: "desc", value: (p) => p.height },
     { key: "height-asc", label: "身長が低い", unit: "cm", digits: 1, order: "asc", value: (p) => p.height },
     { key: "bust-desc", label: "バスト", unit: "cm", digits: 1, order: "desc", value: (p) => p.bust },

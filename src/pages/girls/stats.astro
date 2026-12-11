@@ -26,6 +26,7 @@ import {
     ageGroup,
     fmt,
     pct,
+    styleIndex,
 } from "../../utils/profileStats";
 
 if (PAGES.girls.isActive === false) {
@@ -256,6 +257,7 @@ const attr = attributeParts(PROFILES);
                         <th><button type="button" data-sort="waist">W</button></th>
                         <th><button type="button" data-sort="hip">H</button></th>
                         <th><button type="button" data-sort="weight">体重</button></th>
+                        <th><button type="button" data-sort="style">スタイル指数</button></th>
                         <th><button type="button" data-sort="birthday" data-type="text">誕生日</button></th>
                         <th><button type="button" data-sort="age">年齢</button></th>
                         <th>属性</th>
@@ -266,6 +268,7 @@ const attr = attributeParts(PROFILES);
                     {tableRows.map((p) => {
                         const age = ageAt(p.birthday);
                         const complete = [p.height, p.bust, p.waist, p.hip].every((v) => typeof v === "number");
+                        const style = styleIndex(p);
                         return (
                             <tr
                                 data-name={p.name}
@@ -274,6 +277,7 @@ const attr = attributeParts(PROFILES);
                                 data-waist={p.waist ?? ""}
                                 data-hip={p.hip ?? ""}
                                 data-weight={p.weight ?? ""}
+                                data-style={style ?? ""}
                                 data-birthday={p.birthday}
                                 data-age={age ?? ""}
                                 data-complete={complete ? "1" : "0"}
@@ -292,6 +296,7 @@ const attr = attributeParts(PROFILES);
                                 <td>{cell(p.waist)}</td>
                                 <td>{cell(p.hip)}</td>
                                 <td>{cell(p.weight)}</td>
+                                <td>{cell(style)}</td>
                                 <td>{p.birthday}</td>
                                 <td>{age ?? ""}</td>
                                 <td class="stats-attrs">{p.attributes?.join("・")}</td>
