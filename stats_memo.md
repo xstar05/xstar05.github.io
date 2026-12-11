@@ -44,6 +44,49 @@
 ### ステップ3：残りのセクションの移行 ⏳ 未着手
 By Generation（03）、Ranking（04）、Correlation（05）、Birth Month（06）。Data Check（07）と All Data（08）は絞り込みの対象にするか要相談。
 
+## 年代・属性フィルタをページ全体に効かせる（2026-12-12 JST 決定）
+ユーザー指示：年代・属性のチェック欄を各セクションごとではなく、ページ全体に効かせる。範囲は**全セクション**。
+（それまでは `GroupFilters` が 05 Ranking（scope="ranking"）と 08 All Data（scope="table"）に1つずつあり、それぞれ自分のセクションだけを絞り込んでいた）
+方式は上記ステップ2と同じ（データを埋め込み、ビルド時とブラウザで同じ描画関数を使う）。1段階ずつ報告して OK をもらってから次へ。
+
+1. ✅ **チェック欄を1つにまとめる**（2026-12-12 JST）：ページ見出しの直下に `GroupFilters scope="page"` を1つ置き、05・08 の欄は削除。05 Ranking と 08 All Data がこの欄で絞り込まれるようにする
+   - スクリプトは `groupFilter("page", …)` を Ranking と Table から1回ずつ呼ぶ（同じチェック欄に両方の listener が付く）。「すべて解除」も両方に届く
+   - 欄の下に「05 Ranking と 08 All Data に反映」と注記。手順2以降で対象が増えたら文言を更新する
+   - 確認：`npm run build` 成功、`data-filters` は "page" の1つだけ
+   - **追加指示（2026-12-12）：適用ボタン**。チェックを変えただけでは反映せず、「適用」を押したときに全セクションへ反映する。未適用の変更があるときは「未適用の変更があります」と出す。「すべて解除」もチェックを外すだけで、反映は適用ボタンを押したとき
+2. ✅ **01 Summary・02 Distribution**（2026-12-12 JST）
+   - 新規 `src/utils/statsSections.ts`：`matchGroups(p, sel)`（年代・属性の判定）、`summaryKpisHtml` / `metricRowsHtml` / `coverageHtml` / `histogramsHtml` / `boxPlotsHtml`（HTML 文字列を返す）。ページは `data-render="…"` の枠に `set:html` で入れ、ブラウザでは適用時に同じ関数で innerHTML を差し替える
+   - スクリプト：`createGroupFilter()` がチェック欄と適用ボタンを管理し、`onApply` で登録した関数（initSections / initRanking / initTable）を呼ぶ。`initFilters()` を astro:page-load で1回呼ぶ。ブラウザがチェック状態を復元していたら読み込み時に一度適用する
+   - クライアントは `PROFILES` を import している（profile.json がバンドルに入る。JS 約280KB）
+   - ツールチップをイベント委譲に変更（document の mouseover で `[data-tip]` を探す。astro:before-swap で解除）
+   - KPI の人数は、絞り込み中は「該当人数 75 / 867人」の表示
+   - 確認：全件表示は変更前と同じ出力（包みの div を除いて差分ゼロ）。ブラウザで 30代のみ→288人（01・02・05・08 で一致）、属性すべて解除→0件で「該当するデータがありません」、適用前は表示が変わらないこと、ツールチップが描き直し後も出ること、コンソールエラーなし
+   - 箱ひげ図の説明「背景の薄い点は全データです」は、手順3で「一人ひとりの値です（絞り込み中は該当する人だけ）」に変更
+3. ✅ **03 By Generation・04 By Attribute**（2026-12-12 JST）
+   - `statsCharts.ts` に `barChartSvg(opts)` を追加し、`BarChart.astro` は薄いラッパーに（07 Birth Month も同じ部品）
+   - `statsSections.ts` に `GROUP_METRICS`（体重以外）、`generationParts(list)` / `attributeParts(list)` を追加。返り値は `known`（誕生日あり人数と割合）または `unclassified`、`bar`、`means`（平均表の tbody）、`box`（項目キー → 箱ひげ図）
+   - ページは `data-render="era-bar" / "era-means" / "era-box-<項目>" / "era-known"`、`attr-…` の枠。タブの panel 要素自体に `data-render` を付けているので、描き直してもタブの選択状態は残る
+   - 確認：全件表示は変更前と同じ出力（素の span・div と注記の文言を除いて差分ゼロ）。ブラウザで属性を俳優だけ→誕生日あり 407人、年代別の棒・平均・箱ひげ図が変わる、バストのタブを選んだまま適用してもタブが残る、元に戻すと全件の値に戻る
+4. ✅ **06 Correlation・07 Birth Month**（2026-12-12 JST）
+   - `statsCharts.ts` に `scatterSvg({ xAxis, yAxis, list })` を追加し、`Scatter.astro` は薄いラッパーに。0件なら「該当するデータがありません」、n が `SMALL_N` 未満なら「少人数のため参考値」（全件表示では出ない）
+   - `statsSections.ts` に `scatterParts(list)`（キーは "x-y"）と `birthMonthHtml(list)` を追加
+   - ページは `data-render="scatter-<x>-<y>"`（タブの panel 自体）と `"birth-months"`。注記は「すべてのセクションに反映されます」に
+   - 確認：全件表示は変更前と同じ出力。ブラウザで 60代のみ→身長×体重 n=7 で少人数注記、20代×歌手→n=1 でも r は「—（判定できない）」で NaN なし、0件で「該当するデータがありません」、コンソールエラーなし
+
+→ これで年代・属性フィルタは 01〜08 の全セクションに反映される。残りの論点は下の「未解決・注意点」を参照
+
+※ B−W 区分のフィルタ・URL クエリへの保存（上記ステップ2-3の案）を、この年代・属性フィルタと合わせるかは未決定。
+
+## 公式サイトのリンク（2026-12-12 JST 完了）
+- `profile.json` の各レコードの `youtube` の直後に `official`（URL または null）を追加した。`use: false` の人は null
+- Wikipedia／Wikidata（P856）から取得した。採用：生年月日が一致した人、誕生日なしで記事名が名前と完全一致した人、生年月日の食い違いが精度の問題だけだった人。web.archive.org の URL もそのまま入れている
+- All Data 表で、`official` がある人の名前を `target="_blank"` のリンクにした
+
+## 属性「AV女優」の廃止（2026-12-12 JST）
+- ユーザー指示：AV女優の人は俳優に変更し、AV女優という属性は廃止
+- `profile.json`：「AV女優」を持つ 13人（use: false 5人を含む）を「俳優」に置き換えた。すでに俳優を持つ 9人は AV女優を消しただけ（重複させない・並び順は維持）。ほかの値は変更なし（前後比較で確認）
+- `profileStats.ts` の `ATTRIBUTES` から削除 → 絞り込み欄・04 By Attribute から消えた。ビルド結果（HTML・JS）に「AV女優」の文字列が残っていないことを確認
+
 ## 未解決・注意点
 - **決定（2026-12-12）**：フィルタ条件は URL クエリにも残す（例 `?age=30s&bw=30-&complete=1`）。読み込み時に URL から復元し、変更時は `history.replaceState` で更新する想定。手順3で実装する。
 - `data/profile.json` はユーザーが並行して編集中（件数が変わる）。ビルド結果を前後比較するときは、同じデータで両方ビルドすること（比較前後で `md5 -q data/profile.json` が同じか確認）。

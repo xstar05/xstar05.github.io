@@ -11,6 +11,8 @@ export interface Profile {
     instagram: string;
     x: string;
     youtube: string;
+    /** 公式サイトの URL（Wikipedia／Wikidata から取得）。見つからなければ null */
+    official: string | null;
     /** 属性（複数可）。Wikipedia で人物を特定できなかった人は空配列 */
     attributes: string[];
     memo: string;
@@ -198,7 +200,7 @@ export function eras(list: Profile[] = PROFILES): Era[] {
 
 /* ---------- 属性別 ---------- */
 
-export const ATTRIBUTES = ["俳優", "モデル", "グラビアアイドル", "アイドル", "歌手", "AV女優", "その他"] as const;
+export const ATTRIBUTES = ["俳優", "モデル", "グラビアアイドル", "アイドル", "歌手", "その他"] as const;
 
 /** 属性でグループ化。複数の属性を持つ人は、それぞれのグループに入る */
 export function attributeGroups(list: Profile[] = PROFILES): Era[] {

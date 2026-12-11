@@ -1,11 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Histogram from "../../components/stats/Histogram.astro";
-import BoxPlot from "../../components/stats/BoxPlot.astro";
-import BarChart from "../../components/stats/BarChart.astro";
 import RankingTable from "../../components/stats/RankingTable.astro";
-import Scatter from "../../components/stats/Scatter.astro";
 import GroupFilters from "../../components/stats/GroupFilters.astro";
+import {
+    summaryKpisHtml,
+    metricRowsHtml,
+    coverageHtml,
+    histogramsHtml,
+    boxPlotsHtml,
+    generationParts,
+    attributeParts,
+    scatterParts,
+    birthMonthHtml,
+    GROUP_METRICS,
+} from "../../utils/statsSections";
 import { PAGES } from "../../config";
 import {
     PROFILES,
@@ -13,12 +21,6 @@ import {
     RANKINGS,
     AXES,
     SCATTER_PAIRS,
-    points,
-    summarize,
-    eras,
-    attributeGroups,
-    unclassified,
-    birthMonths,
     ageAt,
     ATTRIBUTES,
     ageGroup,
@@ -31,48 +33,16 @@ if (PAGES.girls.isActive === false) {
 }
 
 const total = PROFILES.length;
-const metricStats = METRICS.map((m) => ({ ...m, pts: points(m.key), s: summarize(points(m.key)) }));
 
-const coverage = [
-    ...metricStats.map((m) => ({ label: m.label, n: m.s.n })),
-    { label: "誕生日", n: PROFILES.filter((p) => p.birthday).length },
-    { label: "Instagram", n: PROFILES.filter((p) => p.instagram).length },
-    { label: "X", n: PROFILES.filter((p) => p.x).length },
-    { label: "YouTube", n: PROFILES.filter((p) => p.youtube).length },
-];
-const complete = PROFILES.filter((p) => p.bust != null && p.waist != null && p.hip != null && p.height != null).length;
-
-const rowsOf = (keys: string[]) =>
-    metricStats.filter((m) => keys.includes(m.key)).map((m) => ({ label: m.label, points: m.pts }));
-
-// 誕生月・全件
-const months = birthMonths();
-const monthTotal = months.reduce((a, b) => a + b, 0);
+// 相関・全件
+const scatters = scatterParts(PROFILES);
 const tableRows = [...PROFILES].sort((a, b) => a.name.localeCompare(b.name, "ja"));
 const cell = (v: number | null) => (typeof v === "number" ? fmt(v) : "");
 
-// 年代別
-const eraList = eras();
-const withBirthday = eraList.reduce((s, e) => s + e.members.length, 0);
-const eraMetrics = metricStats.filter((m) => m.key !== "weight");
-const eraTable = eraList.map((e) => ({
-    ...e,
-    cells: metricStats.map((m) => {
-        const pts = points(m.key, e.members);
-        return { n: pts.length, mean: pts.length ? summarize(pts).mean : NaN };
-    }),
-}));
-
-// 属性別（複数の属性を持つ人は重複して数える）
-const attrList = attributeGroups();
-const unclassifiedCount = unclassified().length;
-const attrTable = attrList.map((a) => ({
-    ...a,
-    cells: metricStats.map((m) => {
-        const pts = points(m.key, a.members);
-        return { n: pts.length, mean: pts.length ? summarize(pts).mean : NaN };
-    }),
-}));
+// 年代別・属性別（複数の属性を持つ人は重複して数える）
+const eraMetrics = GROUP_METRICS;
+const gen = generationParts(PROFILES);
+const attr = attributeParts(PROFILES);
 ---
 
 <BaseLayout title="Data">
@@ -82,29 +52,16 @@ const attrTable = attrList.map((a) => ({
         <p class="page-subtitle">{total}人分のプロフィールから、分布・バラツキを見る。</p>
     </header>
 
+    <!-- 絞り込み（ページ全体） -->
+    <section class="editorial-section" aria-label="絞り込み">
+        <GroupFilters scope="page" />
+        <p class="body-xs">チェックを変えたら「適用」を押してください。すべてのセクションに反映されます。</p>
+    </section>
+
     <!-- 1. サマリー -->
     <section class="editorial-section">
         <h2 class="section-title">01 — Summary</h2>
-        <div class="stats-kpis">
-            <div class="stats-kpi">
-                <span class="stats-kpi-value">{total}</span>
-                <span class="body-xs">登録人数</span>
-            </div>
-            <div class="stats-kpi">
-                <span class="stats-kpi-value">{complete}</span>
-                <span class="body-xs">身長・B・W・H がすべて揃う人数</span>
-            </div>
-            <div class="stats-kpi">
-                <span class="stats-kpi-value">{fmt(metricStats[0].s.mean)}<small>cm</small></span>
-                <span class="body-xs">平均身長（n={metricStats[0].s.n}）</span>
-            </div>
-            <div class="stats-kpi">
-                <span class="stats-kpi-value">
-                    {metricStats.slice(1, 4).map((m) => fmt(m.s.median, 0)).join("-")}
-                </span>
-                <span class="body-xs">B-W-H の中央値</span>
-            </div>
-        </div>
+        <div class="stats-kpis" data-render="kpis" set:html={summaryKpisHtml(PROFILES, total)}></div>
 
         <h3 class="stats-subhead">項目別の統計</h3>
         <div class="stats-table-wrap">
@@ -124,70 +81,34 @@ const attrTable = attrList.map((a) => ({
                         <th>外れ値</th>
                     </tr>
                 </thead>
-                <tbody>
-                    {metricStats.map((m) => (
-                        <tr>
-                            <th>{m.label}<span class="body-xs">（{m.unit}）</span></th>
-                            <td>{m.s.n}</td>
-                            <td>{fmt(m.s.mean)}</td>
-                            <td>{fmt(m.s.median)}</td>
-                            <td>{fmt(m.s.sd)}</td>
-                            <td>{pct(m.s.cv)}</td>
-                            <td>{fmt(m.s.min)}</td>
-                            <td>{fmt(m.s.q1)}</td>
-                            <td>{fmt(m.s.q3)}</td>
-                            <td>{fmt(m.s.max)}</td>
-                            <td>{m.s.outliers.length}</td>
-                        </tr>
-                    ))}
-                </tbody>
+                <tbody data-render="metrics" set:html={metricRowsHtml(PROFILES)}></tbody>
             </table>
         </div>
         <p class="body-xs stats-note">変動係数＝標準偏差÷平均。値が大きいほど、平均に対してバラツキが大きい。外れ値は四分位範囲の1.5倍より外側の値。</p>
 
         <h3 class="stats-subhead">データの入力率</h3>
-        <ul class="stats-meters">
-            {coverage.map((c) => (
-                <li class="stats-meter stats-hit" data-tip={`${c.label}<br><b>${c.n} / ${total}人（${pct(c.n / total)}）</b>`}>
-                    <span class="stats-meter-label">{c.label}</span>
-                    <span class="stats-meter-track">
-                        <span class="stats-meter-fill" style={`width:${(c.n / total) * 100}%`}></span>
-                    </span>
-                    <span class="stats-meter-value">{pct(c.n / total)}</span>
-                </li>
-            ))}
-        </ul>
+        <ul class="stats-meters" data-render="coverage" set:html={coverageHtml(PROFILES)}></ul>
     </section>
 
     <!-- 2. 分布とバラツキ -->
     <section class="editorial-section">
         <h2 class="section-title">02 — Distribution</h2>
         <p class="body-sm">棒にカーソルを合わせると人数が出ます。両端の薄い色の棒には、極端に離れた値（四分位範囲の3倍より外側）もまとめています。</p>
-        <div class="stats-grid-2">
-            {metricStats.map((m) => (
-                <Histogram title={m.label} unit={m.unit} points={m.pts} bin={m.bin} />
-            ))}
-        </div>
+        <div class="stats-grid-2" data-render="histograms" set:html={histogramsHtml(PROFILES)}></div>
 
         <h3 class="stats-subhead">バラツキの比較</h3>
-        <p class="body-sm stats-legend">箱＝中央の50%（第1〜第3四分位）、太線＝中央値、◇＝平均、ひげ＝四分位範囲の1.5倍以内、黒点＝外れ値。背景の薄い点は全データです。黒点にカーソルを合わせると名前が出ます。</p>
-        <BoxPlot title="スリーサイズ" unit="cm" rows={rowsOf(["bust", "waist", "hip"])} />
-        <BoxPlot title="身長" unit="cm" rows={rowsOf(["height"])} tickStep={5} />
-        <BoxPlot title="体重" unit="kg" rows={rowsOf(["weight"])} />
+        <p class="body-sm stats-legend">箱＝中央の50%（第1〜第3四分位）、太線＝中央値、◇＝平均、ひげ＝四分位範囲の1.5倍以内、黒点＝外れ値。背景の薄い点は一人ひとりの値です（絞り込み中は該当する人だけ）。黒点にカーソルを合わせると名前が出ます。</p>
+        <div data-render="boxplots" set:html={boxPlotsHtml(PROFILES)}></div>
     </section>
 
     <!-- 3. 年代別 -->
     <section class="editorial-section">
         <h2 class="section-title">03 — By Generation</h2>
         <p class="body-sm">
-            生まれた年代ごとの比較です。誕生日が分かっているのは {withBirthday}人（{pct(withBirthday / total)}）だけなので、全体の傾向とは異なる可能性があります。人数の少ない両端はまとめています。
+            生まれた年代ごとの比較です。誕生日が分かっているのは <span data-render="era-known">{gen.known}</span>だけなので、全体の傾向とは異なる可能性があります。人数の少ない両端はまとめています。
         </p>
         <div class="stats-grid-2">
-            <BarChart
-                title="年代別の人数"
-                note={`誕生日あり ${withBirthday}人`}
-                bars={eraList.map((e) => ({ label: e.label, value: e.members.length }))}
-            />
+            <div data-render="era-bar" set:html={gen.bar}></div>
             <div>
                 <h3 class="stats-figtitle">年代別の平均</h3>
                 <div class="stats-table-wrap">
@@ -195,22 +116,10 @@ const attrTable = attrList.map((a) => ({
                         <thead>
                             <tr>
                                 <th>年代</th>
-                                {metricStats.map((m) => <th>{m.label}</th>)}
+                                {METRICS.map((m) => <th>{m.label}</th>)}
                             </tr>
                         </thead>
-                        <tbody>
-                            {eraTable.map((e) => (
-                                <tr>
-                                    <th>{e.label}</th>
-                                    {e.cells.map((c) => (
-                                        <td>
-                                            {c.n ? fmt(c.mean) : "—"}
-                                            <span class="stats-n">{c.n ? `n=${c.n}` : ""}</span>
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))}
-                        </tbody>
+                        <tbody data-render="era-means" set:html={gen.means}></tbody>
                     </table>
                 </div>
                 <p class="body-xs stats-note">n は各項目の値がある人数。n が小さい年代の平均は参考程度です。</p>
@@ -227,15 +136,7 @@ const attrTable = attrList.map((a) => ({
                 ))}
             </div>
             {eraMetrics.map((m, i) => (
-                <div role="tabpanel" data-panel={m.key} hidden={i !== 0}>
-                    <BoxPlot
-                        title=""
-                        unit={m.unit}
-                        showN
-                        tickStep={m.key === "height" ? 5 : 10}
-                        rows={eraList.map((e) => ({ label: e.label, points: points(m.key, e.members) }))}
-                    />
-                </div>
+                <div role="tabpanel" data-panel={m.key} hidden={i !== 0} data-render={`era-box-${m.key}`} set:html={gen.box[m.key]}></div>
             ))}
             <p class="body-xs">5人未満の年代は箱ひげを描かず、一人ずつ点で表示しています。</p>
         </div>
@@ -245,14 +146,10 @@ const attrTable = attrList.map((a) => ({
     <section class="editorial-section">
         <h2 class="section-title">04 — By Attribute</h2>
         <p class="body-sm">
-            属性（俳優、グラビアアイドルなど）ごとの比較です。属性は Wikipedia のカテゴリから判定しており、複数の属性を持つ人はそれぞれに数えています。人物を特定できず未判定の {unclassifiedCount}人は含みません。
+            属性（俳優、グラビアアイドルなど）ごとの比較です。属性は Wikipedia のカテゴリから判定しており、複数の属性を持つ人はそれぞれに数えています。人物を特定できず未判定の <span data-render="attr-unclassified">{attr.unclassified}</span>人は含みません。
         </p>
         <div class="stats-grid-2">
-            <BarChart
-                title="属性別の人数"
-                note={`未判定 ${unclassifiedCount}人`}
-                bars={attrList.map((a) => ({ label: a.label, value: a.members.length }))}
-            />
+            <div data-render="attr-bar" set:html={attr.bar}></div>
             <div>
                 <h3 class="stats-figtitle">属性別の平均</h3>
                 <div class="stats-table-wrap">
@@ -260,22 +157,10 @@ const attrTable = attrList.map((a) => ({
                         <thead>
                             <tr>
                                 <th>属性</th>
-                                {metricStats.map((m) => <th>{m.label}</th>)}
+                                {METRICS.map((m) => <th>{m.label}</th>)}
                             </tr>
                         </thead>
-                        <tbody>
-                            {attrTable.map((a) => (
-                                <tr>
-                                    <th>{a.label}</th>
-                                    {a.cells.map((c) => (
-                                        <td>
-                                            {c.n ? fmt(c.mean) : "—"}
-                                            <span class="stats-n">{c.n ? `n=${c.n}` : ""}</span>
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))}
-                        </tbody>
+                        <tbody data-render="attr-means" set:html={attr.means}></tbody>
                     </table>
                 </div>
                 <p class="body-xs stats-note">n は各項目の値がある人数。n が小さい属性の平均は参考程度です。</p>
@@ -292,15 +177,7 @@ const attrTable = attrList.map((a) => ({
                 ))}
             </div>
             {eraMetrics.map((m, i) => (
-                <div role="tabpanel" data-panel={m.key} hidden={i !== 0}>
-                    <BoxPlot
-                        title=""
-                        unit={m.unit}
-                        showN
-                        tickStep={m.key === "height" ? 5 : 10}
-                        rows={attrList.map((a) => ({ label: a.label, points: points(m.key, a.members) }))}
-                    />
-                </div>
+                <div role="tabpanel" data-panel={m.key} hidden={i !== 0} data-render={`attr-box-${m.key}`} set:html={attr.box[m.key]}></div>
             ))}
             <p class="body-xs">5人未満の属性は箱ひげを描かず、一人ずつ点で表示しています。</p>
         </div>
@@ -309,7 +186,6 @@ const attrTable = attrList.map((a) => ({
     <!-- 5. ランキング -->
     <section class="editorial-section">
         <h2 class="section-title">05 — Ranking</h2>
-        <GroupFilters scope="ranking" />
         <div class="stats-tabs" data-tabs>
             <div class="stats-tablist" role="tablist">
                 {RANKINGS.map((d, i) => (
@@ -341,9 +217,14 @@ const attrTable = attrList.map((a) => ({
                 ))}
             </div>
             {SCATTER_PAIRS.map(([xk, yk], i) => (
-                <div role="tabpanel" data-panel={`${xk}-${yk}`} hidden={i !== 0} class="stats-scatter-panel">
-                    <Scatter xAxis={AXES[xk]} yAxis={AXES[yk]} />
-                </div>
+                <div
+                    role="tabpanel"
+                    data-panel={`${xk}-${yk}`}
+                    hidden={i !== 0}
+                    class="stats-scatter-panel"
+                    data-render={`scatter-${xk}-${yk}`}
+                    set:html={scatters[`${xk}-${yk}`]}
+                ></div>
             ))}
         </div>
     </section>
@@ -351,11 +232,7 @@ const attrTable = attrList.map((a) => ({
     <!-- 7. 誕生月 -->
     <section class="editorial-section">
         <h2 class="section-title">07 — Birth Month</h2>
-        <BarChart
-            title="誕生月別の人数"
-            note={`月日が分かる ${monthTotal}人`}
-            bars={months.map((n, i) => ({ label: `${i + 1}月`, value: n }))}
-        />
+        <div data-render="birth-months" set:html={birthMonthHtml(PROFILES)}></div>
     </section>
 
     <!-- 8. 全件 -->
@@ -369,7 +246,6 @@ const attrTable = attrList.map((a) => ({
             </label>
             <span class="body-xs" data-table-count></span>
         </div>
-        <GroupFilters scope="table" />
         <div class="stats-table-wrap stats-table-scroll">
             <table class="stats-table stats-table-all" data-table>
                 <thead>
@@ -404,7 +280,13 @@ const attrTable = attrList.map((a) => ({
                                 data-age-group={ageGroup(p) ?? "unknown"}
                                 data-attrs={p.attributes?.length ? `|${p.attributes.join("|")}|` : "|未判定|"}
                             >
-                                <th>{p.name}</th>
+                                <th>
+                                    {p.official ? (
+                                        <a href={p.official} target="_blank" rel="noopener noreferrer">{p.name}</a>
+                                    ) : (
+                                        p.name
+                                    )}
+                                </th>
                                 <td>{cell(p.height)}</td>
                                 <td>{cell(p.bust)}</td>
                                 <td>{cell(p.waist)}</td>
@@ -427,6 +309,21 @@ const attrTable = attrList.map((a) => ({
 </BaseLayout>
 
 <script>
+    import { PROFILES } from "../../utils/profileStats";
+    import {
+        matchGroups,
+        summaryKpisHtml,
+        metricRowsHtml,
+        coverageHtml,
+        histogramsHtml,
+        boxPlotsHtml,
+        generationParts,
+        attributeParts,
+        scatterParts,
+        birthMonthHtml,
+        type GroupSelection,
+    } from "../../utils/statsSections";
+
     function initTooltip() {
         const tip = document.getElementById("stats-tooltip");
         if (!tip) return;
@@ -446,11 +343,36 @@ const attrTable = attrList.map((a) => ({
             tip.style.left = `${Math.max(8, left)}px`;
             tip.style.top = `${Math.max(8, top)}px`;
         };
-        document.querySelectorAll("[data-tip]").forEach((el) => {
-            el.addEventListener("mouseenter", (e) => show(el, e as MouseEvent));
-            el.addEventListener("mousemove", (e) => move(e as MouseEvent));
-            el.addEventListener("mouseleave", () => (tip.hidden = true));
-        });
+        // 絞り込みで描き直した要素でも出るよう、document で受けて data-tip を探す（イベント委譲）
+        let current: Element | null = null;
+        const find = (e: Event) => (e.target instanceof Element ? e.target.closest("[data-tip]") : null);
+        const onOver = (e: MouseEvent) => {
+            const el = find(e);
+            if (el === current) return;
+            current = el;
+            if (el) show(el, e);
+            else tip.hidden = true;
+        };
+        const onMove = (e: MouseEvent) => {
+            if (current) move(e);
+        };
+        const onLeave = () => {
+            current = null;
+            tip.hidden = true;
+        };
+        document.addEventListener("mouseover", onOver);
+        document.addEventListener("mousemove", onMove);
+        document.documentElement.addEventListener("mouseleave", onLeave);
+        // ClientRouter で別ページへ移ったら外す
+        document.addEventListener(
+            "astro:before-swap",
+            () => {
+                document.removeEventListener("mouseover", onOver);
+                document.removeEventListener("mousemove", onMove);
+                document.documentElement.removeEventListener("mouseleave", onLeave);
+            },
+            { once: true },
+        );
     }
     document.addEventListener("astro:page-load", initTooltip);
 
@@ -469,42 +391,99 @@ const attrTable = attrList.map((a) => ({
     document.addEventListener("astro:page-load", initTabs);
 
     /**
-     * 年代・属性のチェック欄（GroupFilters）を読む。
-     * 行の data-age-group と data-attrs（|属性|属性| 形式）で判定する。
+     * 年代・属性のチェック欄（GroupFilters）。
+     * チェックを変えただけでは反映せず、「適用」を押したときに onApply の関数を呼ぶ。
      * 欄の中はどれかに当てはまれば OK、欄どうしは両方に当てはまる人だけ。
      */
-    function groupFilter(scope: string, onChange: () => void) {
-        const root = document.querySelector<HTMLElement>(`[data-filters="${scope}"]`);
+    function createGroupFilter() {
+        const root = document.querySelector<HTMLElement>('[data-filters="page"]');
         const checks = (key: string) => [
             ...(root?.querySelectorAll<HTMLInputElement>(`[data-filter="${key}"] input[type=checkbox]`) ?? []),
         ];
         const ageChecks = checks("age");
         const attrChecks = checks("attrs");
         const values = (list: HTMLInputElement[]) => list.filter((c) => c.checked).map((c) => c.value);
+        const read = (): GroupSelection => ({ ages: values(ageChecks), attrs: values(attrChecks) });
+        const key = (sel: GroupSelection) => JSON.stringify(sel);
+        const status = root?.querySelector<HTMLElement>("[data-filter-status]");
+        const listeners: (() => void)[] = [];
 
-        [...ageChecks, ...attrChecks].forEach((c) => c.addEventListener("change", onChange));
+        // ブラウザがチェック状態を復元した場合も、表示中の内容（全員）と食い違わないよう初期値は全員
+        const all = (list: HTMLInputElement[]) => list.map((c) => c.value);
+        let applied: GroupSelection = { ages: all(ageChecks), attrs: all(attrChecks) };
+
+        const updateStatus = () => {
+            if (status) status.textContent = key(read()) === key(applied) ? "" : "未適用の変更があります";
+        };
+        [...ageChecks, ...attrChecks].forEach((c) => c.addEventListener("change", updateStatus));
         root?.querySelectorAll<HTMLButtonElement>("[data-filter-clear]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 btn.closest("[data-filter]")
                     ?.querySelectorAll<HTMLInputElement>("input[type=checkbox]")
                     .forEach((c) => (c.checked = false));
-                onChange();
+                updateStatus();
             });
         });
+        const apply = () => {
+            applied = read();
+            updateStatus();
+            listeners.forEach((fn) => fn());
+        };
+        root?.querySelector("[data-filter-apply]")?.addEventListener("click", apply);
 
         return {
+            /** 適用済みの選択 */
+            selection: () => applied,
+            /** 行の data-age-group と data-attrs（|属性|属性| 形式）で判定する関数 */
             matcher() {
-                if (!root) return () => true;
-                const ages = values(ageChecks);
-                const attrs = values(attrChecks);
+                const { ages, attrs } = applied;
                 return (el: HTMLElement) =>
                     ages.includes(el.dataset.ageGroup ?? "") &&
                     attrs.some((a) => (el.dataset.attrs ?? "").includes(`|${a}|`));
             },
+            onApply: (fn: () => void) => listeners.push(fn),
+            /** チェック欄が全員の状態でなければ、読み込み時に一度適用する */
+            applyIfRestored: () => {
+                if (key(read()) !== key(applied)) apply();
+            },
         };
     }
+    type GroupFilter = ReturnType<typeof createGroupFilter>;
 
-    function initRanking() {
+    /** 01〜04・06・07 を、適用済みの条件で描き直す（05・08 は行の表示・非表示で絞り込む） */
+    function initSections(groups: GroupFilter) {
+        const set = (name: string, html: string) => {
+            const el = document.querySelector<HTMLElement>(`[data-render="${name}"]`);
+            if (el) el.innerHTML = html;
+        };
+        groups.onApply(() => {
+            const sel = groups.selection();
+            const list = PROFILES.filter((p) => matchGroups(p, sel));
+            set("kpis", summaryKpisHtml(list, PROFILES.length));
+            set("metrics", metricRowsHtml(list));
+            set("coverage", coverageHtml(list));
+            set("histograms", histogramsHtml(list));
+            set("boxplots", boxPlotsHtml(list));
+            // 03 By Generation・04 By Attribute（タブの表示状態は panel 要素の hidden のまま残る）
+            const gen = generationParts(list);
+            const attr = attributeParts(list);
+            for (const [prefix, parts] of [
+                ["era", gen],
+                ["attr", attr],
+            ] as const) {
+                set(`${prefix}-bar`, parts.bar);
+                set(`${prefix}-means`, parts.means);
+                for (const [key, html] of Object.entries(parts.box)) set(`${prefix}-box-${key}`, html);
+            }
+            set("era-known", gen.known);
+            set("attr-unclassified", attr.unclassified);
+            // 06 Correlation・07 Birth Month
+            for (const [key, html] of Object.entries(scatterParts(list))) set(`scatter-${key}`, html);
+            set("birth-months", birthMonthHtml(list));
+        });
+    }
+
+    function initRanking(groups: GroupFilter) {
         const lists = [...document.querySelectorAll<HTMLElement>("[data-rank]")];
         if (!lists.length) return;
         const update = () => {
@@ -542,12 +521,11 @@ const attrTable = attrList.map((a) => ({
                 }
             }
         };
-        const groups = groupFilter("ranking", update);
+        groups.onApply(update);
         update();
     }
-    document.addEventListener("astro:page-load", initRanking);
 
-    function initTable() {
+    function initTable(groups: GroupFilter) {
         const table = document.querySelector<HTMLTableElement>("[data-table]");
         if (!table) return;
         const tbody = table.tBodies[0];
@@ -555,7 +533,6 @@ const attrTable = attrList.map((a) => ({
         const search = document.querySelector<HTMLInputElement>("[data-table-search]");
         const completeOnly = document.querySelector<HTMLInputElement>("[data-table-complete]");
         const count = document.querySelector<HTMLElement>("[data-table-count]");
-        const groups = groupFilter("table", () => filter());
 
         const filter = () => {
             const q = (search?.value ?? "").trim().toLowerCase();
@@ -597,7 +574,17 @@ const attrTable = attrList.map((a) => ({
 
         search?.addEventListener("input", filter);
         completeOnly?.addEventListener("change", filter);
+        groups.onApply(filter);
         filter();
     }
-    document.addEventListener("astro:page-load", initTable);
+
+    function initFilters() {
+        if (!document.querySelector('[data-filters="page"]')) return;
+        const groups = createGroupFilter();
+        initSections(groups);
+        initRanking(groups);
+        initTable(groups);
+        groups.applyIfRestored();
+    }
+    document.addEventListener("astro:page-load", initFilters);
 </script>
