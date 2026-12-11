@@ -24,7 +24,6 @@ import {
     ageAt,
     ATTRIBUTES,
     ageGroup,
-    bwGroup,
     fmt,
     pct,
 } from "../../utils/profileStats";
@@ -279,7 +278,6 @@ const attr = attributeParts(PROFILES);
                                 data-age={age ?? ""}
                                 data-complete={complete ? "1" : "0"}
                                 data-age-group={ageGroup(p) ?? "unknown"}
-                                data-bw={bwGroup(p) ?? "unknown"}
                                 data-attrs={p.attributes?.length ? `|${p.attributes.join("|")}|` : "|未判定|"}
                             >
                                 <th>
@@ -403,12 +401,10 @@ const attr = attributeParts(PROFILES);
             ...(root?.querySelectorAll<HTMLInputElement>(`[data-filter="${key}"] input[type=checkbox]`) ?? []),
         ];
         const ageChecks = checks("age");
-        const bwChecks = checks("bw");
         const attrChecks = checks("attrs");
         const values = (list: HTMLInputElement[]) => list.filter((c) => c.checked).map((c) => c.value);
         const read = (): GroupSelection => ({
             ages: values(ageChecks),
-            bw: values(bwChecks),
             attrs: values(attrChecks),
         });
         const key = (sel: GroupSelection) => JSON.stringify(sel);
@@ -417,12 +413,12 @@ const attr = attributeParts(PROFILES);
 
         // ブラウザがチェック状態を復元した場合も、表示中の内容（全員）と食い違わないよう初期値は全員
         const all = (list: HTMLInputElement[]) => list.map((c) => c.value);
-        let applied: GroupSelection = { ages: all(ageChecks), bw: all(bwChecks), attrs: all(attrChecks) };
+        let applied: GroupSelection = { ages: all(ageChecks), attrs: all(attrChecks) };
 
         const updateStatus = () => {
             if (status) status.textContent = key(read()) === key(applied) ? "" : "未適用の変更があります";
         };
-        [...ageChecks, ...bwChecks, ...attrChecks].forEach((c) => c.addEventListener("change", updateStatus));
+        [...ageChecks, ...attrChecks].forEach((c) => c.addEventListener("change", updateStatus));
         root?.querySelectorAll<HTMLButtonElement>("[data-filter-clear]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 btn.closest("[data-filter]")
@@ -432,12 +428,11 @@ const attr = attributeParts(PROFILES);
             });
         });
         /*
-         * URL クエリ（?age=30s,40s&bw=30-&attr=俳優）との対応。
+         * URL クエリ（?age=30s,40s&attr=俳優）との対応。
          * 全部チェックされている欄はパラメータなし、全部外した欄は空の値（age=）にする。
          */
         const params: [keyof GroupSelection, string, HTMLInputElement[]][] = [
             ["ages", "age", ageChecks],
-            ["bw", "bw", bwChecks],
             ["attrs", "attr", attrChecks],
         ];
         const writeUrl = (sel: GroupSelection) => {
@@ -471,12 +466,11 @@ const attr = attributeParts(PROFILES);
         return {
             /** 適用済みの選択 */
             selection: () => applied,
-            /** 行の data-age-group・data-bw・data-attrs（|属性|属性| 形式）で判定する関数 */
+            /** 行の data-age-group・data-attrs（|属性|属性| 形式）で判定する関数 */
             matcher() {
-                const { ages, bw, attrs } = applied;
+                const { ages, attrs } = applied;
                 return (el: HTMLElement) =>
                     ages.includes(el.dataset.ageGroup ?? "") &&
-                    bw.includes(el.dataset.bw ?? "") &&
                     attrs.some((a) => (el.dataset.attrs ?? "").includes(`|${a}|`));
             },
             onApply: (fn: () => void) => listeners.push(fn),

@@ -9,7 +9,6 @@ import {
     fmt,
     pct,
     ageGroup,
-    bwGroup,
     eras,
     attributeGroups,
     unclassified,
@@ -22,14 +21,12 @@ import {
 } from "./profileStats";
 import { histogramSvg, boxPlotSvg, barChartSvg, scatterSvg } from "./statsCharts";
 
-/* ---------- 絞り込み（年代・B−W・属性） ---------- */
+/* ---------- 絞り込み（年代・属性） ---------- */
 
-/** 年代・B−W・属性のチェック欄で選ばれている値 */
+/** 年代・属性のチェック欄で選ばれている値 */
 export interface GroupSelection {
     /** AGE_GROUPS のキーと "unknown" */
     ages: string[];
-    /** BW_GROUPS のキーと "unknown" */
-    bw: string[];
     /** ATTRIBUTES の値と "未判定" */
     attrs: string[];
 }
@@ -37,9 +34,8 @@ export interface GroupSelection {
 /** 欄の中はどれかに当てはまれば OK、欄どうしはすべてに当てはまる人だけ */
 export function matchGroups(p: Profile, sel: GroupSelection, today = new Date()): boolean {
     const age = ageGroup(p, today) ?? "unknown";
-    const bw = bwGroup(p) ?? "unknown";
     const attrs = p.attributes?.length ? p.attributes : ["未判定"];
-    return sel.ages.includes(age) && sel.bw.includes(bw) && attrs.some((a) => sel.attrs.includes(a));
+    return sel.ages.includes(age) && attrs.some((a) => sel.attrs.includes(a));
 }
 
 /* ---------- 01 Summary ---------- */

@@ -29,7 +29,6 @@ const f = (v: number) => (def.digits === 3 ? v.toFixed(3) : fmt(v, def.digits));
                     data-rank-row
                     data-value={row.value}
                     data-age-group={row.ageGroup ?? "unknown"}
-                    data-bw={row.bwGroup ?? "unknown"}
                     data-attrs={row.attributes.length ? `|${row.attributes.join("|")}|` : "|未判定|"}
                 >
                     <span class="stats-rank-no" data-rank-no>{row.rank}</span>
