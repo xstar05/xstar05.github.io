@@ -187,7 +187,7 @@ const attr = attributeParts(PROFILES);
     <!-- 5. ランキング -->
     <section class="editorial-section">
         <h2 class="section-title">05 — Ranking</h2>
-        <div class="stats-tabs" data-tabs>
+        <div class="stats-tabs" data-tabs data-tabs-param="rank">
             <div class="stats-tablist" role="tablist">
                 {RANKINGS.map((d, i) => (
                     <button type="button" role="tab" class="stats-tab" data-tab={d.key} aria-selected={i === 0 ? "true" : "false"}>
@@ -385,12 +385,27 @@ const attr = attributeParts(PROFILES);
         document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
             const tabs = root.querySelectorAll<HTMLButtonElement>(":scope > [role=tablist] > [data-tab]");
             const panels = root.querySelectorAll<HTMLElement>(":scope > [data-panel]");
+            // data-tabs-param があるタブは、選択を URL クエリ（?rank=height など）に残す。先頭のタブはパラメータなし
+            const param = root.dataset.tabsParam;
+            const select = (tab: HTMLButtonElement) => {
+                tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+                panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+            };
             tabs.forEach((tab) => {
                 tab.addEventListener("click", () => {
-                    tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-                    panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+                    select(tab);
+                    if (!param) return;
+                    const url = new URL(location.href);
+                    if (tab === tabs[0]) url.searchParams.delete(param);
+                    else url.searchParams.set(param, tab.dataset.tab ?? "");
+                    history.replaceState(history.state, "", url);
                 });
             });
+            if (param) {
+                const value = new URLSearchParams(location.search).get(param);
+                const initial = [...tabs].find((t) => t.dataset.tab === value);
+                if (initial) select(initial);
+            }
         });
     }
     document.addEventListener("astro:page-load", initTabs);
