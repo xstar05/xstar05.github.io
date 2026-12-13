@@ -252,6 +252,85 @@
     "use": true
   },
   {
+    "name": "くりえみ",
+    "bust": 86,
+    "waist": 56,
+    "hip": 82,
+    "height": 162,
+    "weight": null,
+    "birthday": "1994-06-14",
+    "instagram": "kurita__emi",
+    "x": "kurita__emi",
+    "youtube": "KURIEMI / くりえみchannel",
+    "official": "https://kurie.me/",
+    "attributes": [
+      "グラビアアイドル",
+      "俳優",
+      "その他"
+    ],
+    "memo": "サイズは2023年時点の公称。旧芸名栗田恵美",
+    "use": true
+  },
+  {
+    "name": "なな茶",
+    "bust": 97,
+    "waist": 59,
+    "hip": 96,
+    "height": 160,
+    "weight": null,
+    "birthday": "",
+    "instagram": "nanacha_0211",
+    "x": "nanaki_chiba",
+    "youtube": "なな茶 -nanacha-",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル",
+      "その他"
+    ],
+    "memo": "TikToker・YouTuber。サイズは2024年時点の公称。誕生日は2月11日（生年非公表）",
+    "use": true
+  },
+  {
+    "name": "ぱいぱいでか美",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 158.5,
+    "weight": null,
+    "birthday": "1991-05-03",
+    "instagram": "paipaidekami",
+    "x": "paipaidekami",
+    "youtube": "でか美ちゃんねる",
+    "official": "https://www.paipaidekami.com/",
+    "attributes": [
+      "歌手",
+      "その他"
+    ],
+    "memo": "2021年12月に「でか美ちゃん」へ改名。タレント・DJ。スリーサイズは見つからず",
+    "use": true
+  },
+  {
+    "name": "ゆうちゃみ",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 176,
+    "weight": null,
+    "birthday": "2001-09-08",
+    "instagram": "",
+    "x": "yuuna09082424_",
+    "youtube": "ちゃみ姉妹",
+    "official": "http://www.kpoint.net/talent/yuchami",
+    "attributes": [
+      "モデル",
+      "歌手",
+      "俳優",
+      "その他"
+    ],
+    "memo": "ギャルモデル・タレント。身長は2024年10月時点の公称。スリーサイズは見つからず",
+    "use": true
+  },
+  {
     "name": "アグネス・チャン",
     "bust": 85,
     "waist": 60,
@@ -1147,6 +1226,25 @@
       "グラビアアイドル"
     ],
     "memo": "情報見つからず",
+    "use": true
+  },
+  {
+    "name": "メイリ",
+    "bust": 90,
+    "waist": 58,
+    "hip": 90,
+    "height": 154,
+    "weight": null,
+    "birthday": "",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル",
+      "俳優"
+    ],
+    "memo": "サイズは2023年時点の公称。誕生日は12月21日（生年不明）",
     "use": true
   },
   {
@@ -2100,6 +2198,25 @@
     "use": true
   },
   {
+    "name": "井桁弘恵",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 170,
+    "weight": null,
+    "birthday": "1997-02-03",
+    "instagram": "igetahiroe23",
+    "x": "hiroe_igeta23",
+    "youtube": "",
+    "official": "http://www.box-corporation.com/hiroe_igeta",
+    "attributes": [
+      "モデル",
+      "俳優"
+    ],
+    "memo": "身長は2022年時点の公称。スリーサイズは見つからず",
+    "use": true
+  },
+  {
     "name": "井口綾子",
     "bust": null,
     "waist": null,
@@ -2136,6 +2253,24 @@
       "その他"
     ],
     "memo": "声優。スリーサイズは見つからず",
+    "use": true
+  },
+  {
+    "name": "井上咲楽",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 152,
+    "weight": null,
+    "birthday": "1999-10-02",
+    "instagram": "bling2sakura",
+    "x": "bling2sakura",
+    "youtube": "井上 咲楽 Sakura Inoue",
+    "official": "https://www.horipro.co.jp/inouesakura/",
+    "attributes": [
+      "その他"
+    ],
+    "memo": "タレント。身長は2021年時点の公称。スリーサイズは見つからず",
     "use": true
   },
   {
@@ -2654,6 +2789,25 @@
       "グラビアアイドル"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "遠藤さくら",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 164,
+    "weight": null,
+    "birthday": "2001-10-03",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "official": "https://www.nogizaka46.com/s/n46/artist/48006",
+    "attributes": [
+      "アイドル",
+      "モデル"
+    ],
+    "memo": "乃木坂46 4期生。身長は2023年時点の公称。スリーサイズは見つからず",
     "use": true
   },
   {
@@ -3427,6 +3581,24 @@
     "use": true
   },
   {
+    "name": "夏来唯",
+    "bust": 95,
+    "waist": 65,
+    "hip": 93,
+    "height": 163,
+    "weight": 58,
+    "birthday": "1994-01-16",
+    "instagram": "yyy_nnn07",
+    "x": "kiyui_natsu",
+    "youtube": "夏来唯のNOTITLE",
+    "official": "https://natsukiyui.peeeps.jp/",
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズ・体重は2023年時点の公称",
+    "use": true
+  },
+  {
     "name": "河合美智子",
     "bust": 81,
     "waist": 58,
@@ -3499,6 +3671,25 @@
       "グラビアアイドル"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "花咲れあ",
+    "bust": 84,
+    "waist": 53,
+    "hip": 83,
+    "height": 151,
+    "weight": null,
+    "birthday": "1997-05-03",
+    "instagram": "h_rea_0503",
+    "x": "h_rea_0503",
+    "youtube": "花咲れあ",
+    "official": "https://jinya2018.com/talent/%e8%8a%b1%e5%92%b2%e3%82%8c%e3%81%82/",
+    "attributes": [
+      "モデル",
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2023年時点の公称。2024年7月から活動休止",
     "use": true
   },
   {
@@ -3594,6 +3785,24 @@
       "グラビアアイドル"
     ],
     "memo": "サイズは2022年時点の公称",
+    "use": true
+  },
+  {
+    "name": "雅楽代りか",
+    "bust": 100,
+    "waist": 69,
+    "hip": 92,
+    "height": 160,
+    "weight": null,
+    "birthday": "1997-06-14",
+    "instagram": "utashiro_rika",
+    "x": "utashiro_rika",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは週刊アスキー等の記事の値。マグニファイエンタテインメント所属",
     "use": true
   },
   {
@@ -4683,6 +4892,27 @@
     "use": true
   },
   {
+    "name": "宮崎あみさ",
+    "bust": 78,
+    "waist": 54,
+    "hip": 82,
+    "height": 152,
+    "weight": null,
+    "birthday": "2002-10-28",
+    "instagram": "miyazaki_aa",
+    "x": "miyazaki_amisa",
+    "youtube": "",
+    "official": "https://plan-d.jp.net/artist/1483/",
+    "attributes": [
+      "アイドル",
+      "モデル",
+      "グラビアアイドル",
+      "俳優"
+    ],
+    "memo": "元Mystear。サイズは2025年時点の公称",
+    "use": true
+  },
+  {
     "name": "宮崎香蓮",
     "bust": 70,
     "waist": 58,
@@ -5303,6 +5533,24 @@
       "グラビアアイドル"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "原つむぎ",
+    "bust": 101,
+    "waist": 64,
+    "hip": 100,
+    "height": 170,
+    "weight": null,
+    "birthday": "1998-01-06",
+    "instagram": "haratsumugi",
+    "x": "haratsumugi",
+    "youtube": "原つむぎのつむちゃんねる",
+    "official": "https://www.isfield.jp/manegement/haratsumugi",
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2025年時点の公称",
     "use": true
   },
   {
@@ -6243,6 +6491,25 @@
       "モデル"
     ],
     "memo": "2019年時点のプロフィール",
+    "use": true
+  },
+  {
+    "name": "高田里穂",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 167,
+    "weight": null,
+    "birthday": "1994-08-16",
+    "instagram": "riho__takada",
+    "x": "RihoTakada",
+    "youtube": "",
+    "official": "https://www.sma.co.jp/s/sma/artist/57",
+    "attributes": [
+      "モデル",
+      "俳優"
+    ],
+    "memo": "スリーサイズは見つからず",
     "use": true
   },
   {
@@ -7336,6 +7603,25 @@
     "use": true
   },
   {
+    "name": "咲田ゆな",
+    "bust": 89,
+    "waist": 59,
+    "hip": 88,
+    "height": 160,
+    "weight": null,
+    "birthday": "2003-05-28",
+    "instagram": "sakita._.yuna",
+    "x": "sakita_yuna",
+    "youtube": "",
+    "official": "https://leap-projects.jp/idol/profile/leap/sakita-yuna",
+    "attributes": [
+      "グラビアアイドル",
+      "アイドル"
+    ],
+    "memo": "サイズは2023年時点の公称。ミスマガジン2022グランプリ。Project LEAP!メンバー",
+    "use": true
+  },
+  {
     "name": "咲良七海",
     "bust": null,
     "waist": null,
@@ -7392,6 +7678,25 @@
     ],
     "memo": "現在の芸名は白石陽菜。ウエストは58とする資料もあり",
     "use": false
+  },
+  {
+    "name": "桜井木穂",
+    "bust": 102,
+    "waist": 58,
+    "hip": 88,
+    "height": 163,
+    "weight": null,
+    "birthday": "1998-05-31",
+    "instagram": "sakuraikiho",
+    "x": "kiho_sakurai",
+    "youtube": "桜井木穂ちゃんねる",
+    "official": null,
+    "attributes": [
+      "俳優",
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2022年時点の公称",
+    "use": true
   },
   {
     "name": "桜庭あつこ",
@@ -7827,6 +8132,24 @@
     "use": true
   },
   {
+    "name": "山田かな",
+    "bust": 89,
+    "waist": 60,
+    "hip": 94,
+    "height": 156,
+    "weight": 53,
+    "birthday": "1995-09-27",
+    "instagram": "maybe.yamada",
+    "x": "maybe_yamada",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズ・体重は2022年時点の公称",
+    "use": true
+  },
+  {
     "name": "山田まりや",
     "bust": 87,
     "waist": 58,
@@ -7902,6 +8225,25 @@
       "歌手"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "山本ゆう",
+    "bust": 95,
+    "waist": 60,
+    "hip": 90,
+    "height": 160,
+    "weight": null,
+    "birthday": "1998-01-19",
+    "instagram": "yuu.y0119",
+    "x": "n_Yuu_n",
+    "youtube": "",
+    "official": "https://ellapro-official.com/talent/yuuyamamoto/",
+    "attributes": [
+      "グラビアアイドル",
+      "俳優"
+    ],
+    "memo": "サイズは2023年時点の公称",
     "use": true
   },
   {
@@ -9411,6 +9753,26 @@
     "use": true
   },
   {
+    "name": "小日向ゆか",
+    "bust": 87,
+    "waist": 60,
+    "hip": 90,
+    "height": 160,
+    "weight": null,
+    "birthday": "1997-08-26",
+    "instagram": "mogmog_yukappy",
+    "x": "mogmog_yukappy",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル",
+      "モデル",
+      "俳優"
+    ],
+    "memo": "サイズは2023年3月時点の公称",
+    "use": true
+  },
+  {
     "name": "小野愛",
     "bust": 88,
     "waist": 60,
@@ -10367,6 +10729,25 @@
     "use": true
   },
   {
+    "name": "新井遥",
+    "bust": 90,
+    "waist": 58,
+    "hip": 85,
+    "height": 167,
+    "weight": 47,
+    "birthday": "2000-07-31",
+    "instagram": "haruka_arai_ar",
+    "x": "Arai_Haruka",
+    "youtube": "新井遥 Haruka Arai",
+    "official": null,
+    "attributes": [
+      "モデル",
+      "グラビアアイドル"
+    ],
+    "memo": "サイズ・体重は2020年10月時点の公称。ミスマガジン2020グランプリ",
+    "use": true
+  },
+  {
     "name": "新垣結衣",
     "bust": null,
     "waist": null,
@@ -10425,6 +10806,43 @@
     ],
     "memo": "スリーサイズは83-59-85とする資料もあり",
     "use": false
+  },
+  {
+    "name": "新谷真由",
+    "bust": 85,
+    "waist": 60,
+    "hip": 85,
+    "height": 149,
+    "weight": null,
+    "birthday": "2001-04-03",
+    "instagram": "ni_mayu43",
+    "x": "ni__mayu",
+    "youtube": "にいやちゃんねる",
+    "official": null,
+    "attributes": [
+      "アイドル",
+      "グラビアアイドル"
+    ],
+    "memo": "元パラディーク。サイズの時点は不明",
+    "use": true
+  },
+  {
+    "name": "新田あゆな",
+    "bust": 83,
+    "waist": 60,
+    "hip": 88,
+    "height": 159,
+    "weight": null,
+    "birthday": "2002-06-17",
+    "instagram": "ayu.3209",
+    "x": "ayuna74119",
+    "youtube": "あーーゆのおうち",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2021年時点の公称。2022年3月に芸能活動を終了",
+    "use": true
   },
   {
     "name": "新木優子",
@@ -10674,6 +11092,25 @@
       "歌手"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "森日菜美",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 163,
+    "weight": null,
+    "birthday": "2001-03-30",
+    "instagram": "hinami_mori",
+    "x": "hinami__mori",
+    "youtube": "",
+    "official": "https://www.toho-ent.co.jp/actor/1093",
+    "attributes": [
+      "俳優",
+      "グラビアアイドル"
+    ],
+    "memo": "スリーサイズは見つからず",
     "use": true
   },
   {
@@ -11020,6 +11457,25 @@
     "use": false
   },
   {
+    "name": "水瀬ちか",
+    "bust": 81,
+    "waist": 56,
+    "hip": 86,
+    "height": 156,
+    "weight": null,
+    "birthday": "1995-08-05",
+    "instagram": "chika_minase",
+    "x": "chika_minase",
+    "youtube": "ちかちゃんねる",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル",
+      "その他"
+    ],
+    "memo": "コスプレイヤー。サイズは2018年時点の公称（Enpediaの記載）",
+    "use": true
+  },
+  {
     "name": "水川あさみ",
     "bust": 82,
     "waist": 58,
@@ -11133,6 +11589,26 @@
       "その他"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "水湊みお",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 162,
+    "weight": null,
+    "birthday": "1997-06-10",
+    "instagram": "_mm_meow",
+    "x": "_mm_meow",
+    "youtube": "",
+    "official": "https://trustar.co.jp/talents/mio-minato/",
+    "attributes": [
+      "俳優",
+      "アイドル",
+      "グラビアアイドル"
+    ],
+    "memo": "現在の芸名は水湊美緒。元#ババババンビ。スリーサイズは見つからず",
     "use": true
   },
   {
@@ -11404,6 +11880,24 @@
       "歌手"
     ],
     "memo": "スリーサイズは見つからず",
+    "use": true
+  },
+  {
+    "name": "瀬山しろ",
+    "bust": 94,
+    "waist": 62,
+    "hip": 93,
+    "height": 166,
+    "weight": null,
+    "birthday": "",
+    "instagram": "",
+    "x": "",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "元看護師。サイズは2021年時点の公称（オリコン）。誕生日は10月22日（生年非公表）",
     "use": true
   },
   {
@@ -11810,6 +12304,24 @@
       "歌手"
     ],
     "memo": "身長・スリーサイズは推定値しか見つからず",
+    "use": true
+  },
+  {
+    "name": "青井春",
+    "bust": 90,
+    "waist": 55,
+    "hip": 83,
+    "height": 164,
+    "weight": null,
+    "birthday": "1998-03-26",
+    "instagram": "harujjang26",
+    "x": "harujjang26",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2022年時点の公称。2026年7月からG-STAR.PRO所属",
     "use": true
   },
   {
@@ -12300,6 +12812,25 @@
     "use": true
   },
   {
+    "name": "川崎桜",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 155,
+    "weight": null,
+    "birthday": "2003-04-17",
+    "instagram": "sakurakawasaki.official",
+    "x": "",
+    "youtube": "",
+    "official": "https://www.nogizaka46.com/s/n46/artist/55400",
+    "attributes": [
+      "アイドル",
+      "モデル"
+    ],
+    "memo": "乃木坂46 5期生（公式表記は川﨑桜）。身長は2025年時点の公称。スリーサイズは見つからず",
+    "use": true
+  },
+  {
     "name": "川上麻衣子",
     "bust": 86,
     "waist": 60,
@@ -12435,6 +12966,24 @@
     "use": true
   },
   {
+    "name": "川道さら",
+    "bust": 89,
+    "waist": 62,
+    "hip": 86,
+    "height": 157,
+    "weight": null,
+    "birthday": "2005-02-14",
+    "instagram": "hunny_214",
+    "x": "hunny_214",
+    "youtube": "",
+    "official": "https://ndpromotion.co.jp/talent/kawamichi_sara/",
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズはBUBKA Webの記事の値（事務所プロフィールにはなし）。旧名くろがねさら",
+    "use": true
+  },
+  {
     "name": "川奈栞",
     "bust": null,
     "waist": null,
@@ -12491,6 +13040,26 @@
       "アイドル"
     ],
     "memo": "スリーサイズは非公表",
+    "use": true
+  },
+  {
+    "name": "浅倉唯",
+    "bust": 85,
+    "waist": 56,
+    "hip": 82,
+    "height": 157,
+    "weight": null,
+    "birthday": "1996-06-08",
+    "instagram": "hikari_kabashima",
+    "x": "2324hikarisan",
+    "youtube": "",
+    "official": "https://across-ent.com/actor/detail.html?id=37",
+    "attributes": [
+      "俳優",
+      "アイドル",
+      "グラビアアイドル"
+    ],
+    "memo": "2022年12月に「椛島光」へ改名。サイズは2022年時点の公称",
     "use": true
   },
   {
@@ -13003,6 +13572,26 @@
       "モデル"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "村島未悠",
+    "bust": 86,
+    "waist": 58,
+    "hip": 84,
+    "height": 157,
+    "weight": null,
+    "birthday": "1998-08-27",
+    "instagram": "",
+    "x": "",
+    "youtube": "村島未悠 むらみゆ",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル",
+      "アイドル",
+      "その他"
+    ],
+    "memo": "元CHERRSEE。サイズは2019年時点の公称。現在はYouTuber",
     "use": true
   },
   {
@@ -14098,6 +14687,25 @@
     "use": true
   },
   {
+    "name": "竹内星菜",
+    "bust": 78,
+    "waist": 54,
+    "hip": 85,
+    "height": 155,
+    "weight": null,
+    "birthday": "1994-02-27",
+    "instagram": "seina0227",
+    "x": "seinaPhoto",
+    "youtube": "",
+    "official": "https://official.01familia.jp/talent/%E7%AB%B9%E5%86%85%E6%98%9F%E8%8F%9C",
+    "attributes": [
+      "モデル",
+      "その他"
+    ],
+    "memo": "漫画家。サイズは2022年時点の公称",
+    "use": true
+  },
+  {
     "name": "中井りか",
     "bust": null,
     "waist": null,
@@ -14762,6 +15370,25 @@
     "use": true
   },
   {
+    "name": "長野雅",
+    "bust": 91,
+    "waist": 57,
+    "hip": 84,
+    "height": 164,
+    "weight": null,
+    "birthday": "1999-10-03",
+    "instagram": "nagano_miyabi0738",
+    "x": "naganomiyabi",
+    "youtube": "",
+    "official": "https://s-p-j.jp/talents/talents-4099/",
+    "attributes": [
+      "アイドル",
+      "グラビアアイドル"
+    ],
+    "memo": "元HKT48。サイズの時点は不明",
+    "use": true
+  },
+  {
     "name": "長澤まさみ",
     "bust": 83.5,
     "waist": 57,
@@ -14898,6 +15525,24 @@
       "アイドル"
     ],
     "memo": "サイズは2015年時点の公称。旧芸名は森香奈江",
+    "use": true
+  },
+  {
+    "name": "辻りりさ",
+    "bust": 87,
+    "waist": 57,
+    "hip": 87,
+    "height": 157,
+    "weight": null,
+    "birthday": "1997-11-19",
+    "instagram": "t_ririsa",
+    "x": "t_ririsa",
+    "youtube": "",
+    "official": "https://www.magnify.co.jp/tsujililysa",
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2023年時点の公称",
     "use": true
   },
   {
@@ -15215,6 +15860,25 @@
       "俳優"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "田野憂",
+    "bust": 110,
+    "waist": 56,
+    "hip": 89,
+    "height": 158,
+    "weight": null,
+    "birthday": "2003-12-24",
+    "instagram": "tan0.chan",
+    "x": "_yu_8_8",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル",
+      "その他"
+    ],
+    "memo": "サイズは2024年時点の公称。2024年6月からAV女優",
     "use": true
   },
   {
@@ -15716,6 +16380,24 @@
     "use": false
   },
   {
+    "name": "藤乃あおい",
+    "bust": 100,
+    "waist": 62,
+    "hip": 85,
+    "height": 158,
+    "weight": null,
+    "birthday": "1998-09-29",
+    "instagram": "",
+    "x": "Fujino_Aoi",
+    "youtube": "",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2022年時点の公称。2025年に芸能活動を引退。2026年1月5日死去（Wikipediaの記載）",
+    "use": true
+  },
+  {
     "name": "藤本綾",
     "bust": 87,
     "waist": 60,
@@ -16018,6 +16700,25 @@
     "use": false
   },
   {
+    "name": "南みゆか",
+    "bust": 90,
+    "waist": 59,
+    "hip": 92,
+    "height": 164.5,
+    "weight": null,
+    "birthday": "2005-10-10",
+    "instagram": "sophia_miyuka",
+    "x": "sophia_miyuka",
+    "youtube": "",
+    "official": "https://o-star.jp/p_minami_miyuka.php",
+    "attributes": [
+      "グラビアアイドル",
+      "アイドル"
+    ],
+    "memo": "Sophià la Modeメンバー。サイズは2026年時点の公称",
+    "use": true
+  },
+  {
     "name": "南結衣",
     "bust": 88,
     "waist": 59,
@@ -16095,6 +16796,25 @@
     "use": true
   },
   {
+    "name": "南里美希",
+    "bust": 80,
+    "waist": 56,
+    "hip": 85,
+    "height": 164,
+    "weight": null,
+    "birthday": "1988-09-20",
+    "instagram": "mikinanri_japan",
+    "x": "nanri_miki",
+    "youtube": "",
+    "official": "https://www.spacecraft.co.jp/model/profile/nanri.html",
+    "attributes": [
+      "モデル",
+      "俳優"
+    ],
+    "memo": "サイズは2021年時点の公称",
+    "use": true
+  },
+  {
     "name": "南條有香",
     "bust": 77,
     "waist": 57,
@@ -16129,6 +16849,25 @@
       "アイドル"
     ],
     "memo": "2022年以降は楪みゆう名義",
+    "use": true
+  },
+  {
+    "name": "日向葵衣",
+    "bust": 95,
+    "waist": 58,
+    "hip": 100,
+    "height": 154,
+    "weight": null,
+    "birthday": "1993-02-10",
+    "instagram": "aoi_hnta",
+    "x": "hinataaoi_x",
+    "youtube": "ひなぽぽチャンネル",
+    "official": "https://hinataaoi.net/",
+    "attributes": [
+      "グラビアアイドル",
+      "俳優"
+    ],
+    "memo": "サイズは2024年時点の公称",
     "use": true
   },
   {
@@ -16423,6 +17162,24 @@
       "アイドル"
     ],
     "memo": "スリーサイズは1資料のみ（非公式）",
+    "use": true
+  },
+  {
+    "name": "白川愛梨",
+    "bust": 100,
+    "waist": 60,
+    "hip": 86,
+    "height": 158,
+    "weight": null,
+    "birthday": "1998-10-25",
+    "instagram": "shirakawa_airi_",
+    "x": "shirakawa_airi_",
+    "youtube": "",
+    "official": "https://www.pyramid.tokyo/shirakawa_airi/",
+    "attributes": [
+      "グラビアアイドル"
+    ],
+    "memo": "サイズは2026年時点の公称。旧芸名伊川愛梨",
     "use": true
   },
   {
@@ -17602,6 +18359,25 @@
     "use": true
   },
   {
+    "name": "北野瑠華",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 158,
+    "weight": null,
+    "birthday": "1999-05-25",
+    "instagram": "rukakitano0525",
+    "x": "official_ruka25",
+    "youtube": "",
+    "official": "https://kitano-ruka.com/",
+    "attributes": [
+      "俳優",
+      "アイドル"
+    ],
+    "memo": "元SKE48。身長は2025年時点の公称。スリーサイズは見つからず",
+    "use": true
+  },
+  {
     "name": "牧野真莉愛",
     "bust": 86,
     "waist": 62,
@@ -18764,6 +19540,26 @@
     "use": true
   },
   {
+    "name": "立野沙紀",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 154,
+    "weight": null,
+    "birthday": "1994-11-13",
+    "instagram": "tateno_saki_official",
+    "x": "tateno_saki1113",
+    "youtube": "立野沙紀のさきちゅーぶ",
+    "official": null,
+    "attributes": [
+      "俳優",
+      "歌手",
+      "アイドル"
+    ],
+    "memo": "DRAW♡MEメンバー。スリーサイズは見つからず",
+    "use": true
+  },
+  {
     "name": "涼本めぐみ",
     "bust": 93,
     "waist": 58,
@@ -19083,6 +19879,26 @@
       "その他"
     ],
     "memo": "",
+    "use": true
+  },
+  {
+    "name": "鈴木優香",
+    "bust": null,
+    "waist": null,
+    "hip": null,
+    "height": 163,
+    "weight": null,
+    "birthday": "2000-08-15",
+    "instagram": "yuuka_chan815",
+    "x": "SUZUKIYUUKARIN_",
+    "youtube": "鈴木優香",
+    "official": null,
+    "attributes": [
+      "グラビアアイドル",
+      "アイドル",
+      "その他"
+    ],
+    "memo": "YouTuber。元AKB48チーム8。身長は2025年時点の公称。スリーサイズは見つからず",
     "use": true
   },
   {
