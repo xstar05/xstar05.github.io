@@ -5,7 +5,7 @@ export const SITE: SiteConfig = {
     author: "xstar05",
     desc: "Share my personal experiences.",
     title: "xstar05",
-    ogImage: "/shannon.jpg",
+    ogImage: "/og.png",
     postPerPage: 5,
     favicon: "/favicon.svg",
     lang: "en",

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- OGP image source. Export to public/og.png (see README "OGP image"). -->
+  <rect width="1200" height="630" fill="#fafaf8"/>
+
+  <!-- Frame rules (Atelier: ink + stone) -->
+  <line x1="80" y1="96" x2="1120" y2="96" stroke="#111111" stroke-width="2"/>
+  <line x1="80" y1="534" x2="1120" y2="534" stroke="#111111" stroke-width="2"/>
+  <line x1="80" y1="104" x2="1120" y2="104" stroke="#d8d3cb" stroke-width="1"/>
+  <line x1="80" y1="526" x2="1120" y2="526" stroke="#d8d3cb" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="600" y="330" text-anchor="middle" font-family="'Bodoni Moda', 'Bodoni 72', 'Didot', 'Noto Serif JP', serif" font-size="168" fill="#111111">xstar05</text>
+
+  <!-- Accent rule -->
+  <line x1="560" y1="376" x2="640" y2="376" stroke="#7a5c48" stroke-width="2"/>
+
+  <!-- Description -->
+  <text x="600" y="436" text-anchor="middle" font-family="'Bodoni Moda', 'Bodoni 72', 'Didot', 'Noto Serif JP', serif" font-style="italic" font-size="40" fill="#7a5c48">Share my personal experiences.</text>
+
+  <!-- URL -->
+  <text x="600" y="578" text-anchor="middle" font-family="Jost, 'Helvetica Neue', Arial, sans-serif" font-size="22" letter-spacing="5" fill="#111111">XSTAR05.GITHUB.IO</text>
+</svg>

@@ -113,6 +113,17 @@ All standard build commands run through `npm`:
 | `npm run preview` | Previews your production build locally |
 | `npm run format` | Runs Prettier on all files to format code |
 
+## 🖼️ OGP image
+
+The site-wide OGP image is `public/og.png` (1200×630), set via `SITE.ogImage` in `src/config/site.ts`.
+Its source is `design/og.svg` (kept outside `public/` so it is not deployed). Edit the SVG, then re-export the PNG:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+  --screenshot="$PWD/public/og.png" --window-size=1200,630 --hide-scrollbars \
+  "file://$PWD/design/og.svg"
+```
+
 ## 🤝 Contributing & License
 
 Contributions, issues, and feature requests are always welcome! Feel free to check the [issues page](https://github.com/rubzip/academic-portfolio-astro/issues).
